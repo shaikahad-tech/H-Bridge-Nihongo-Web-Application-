@@ -11,7 +11,7 @@ export default function LoginPage() {
       <div className="mx-auto grid max-w-6xl items-center gap-12 py-16 lg:min-h-[calc(100dvh-8rem)] lg:grid-cols-2 lg:gap-24 lg:py-8">
         <div>
           <p className="mb-6 text-sm text-[#777169]">Welcome to H-Bridge</p>
-          <h1 className="max-w-lg font-display text-5xl font-light leading-[1.08] tracking-[-.02em] sm:text-6xl">A little closer to Japanese, every day.</h1>
+          <h1 className="max-w-lg font-display text-5xl font-light leading-[1.08] tracking-[-.02em] text-black sm:text-6xl">A little closer to Japanese, every day.</h1>
           <p className="mt-7 max-w-md text-base leading-7 text-[#5f5b56]">Pick up where you left off, keep your reviews moving, and study at your own pace.</p>
           <div className="mt-10"><GoogleSignIn /></div>
         </div>
