@@ -20,6 +20,11 @@ export default function LoginPage() {
           <div className="orb !m-0 !h-48 !w-48 sm:!h-64 sm:!w-64" data-tone="0" />
         </div>
       </div>
+      <footer className="mx-auto flex max-w-6xl flex-wrap gap-x-5 gap-y-2 border-t border-[#e3dfda] py-5 text-xs text-[#5f5b56]" aria-label="Legal information">
+        <a href="/terms" className="hover:underline">Terms</a>
+        <a href="/privacy" className="hover:underline">Privacy</a>
+        <a href="/cookies" className="hover:underline">Cookies</a>
+      </footer>
     </main>
   );
 }

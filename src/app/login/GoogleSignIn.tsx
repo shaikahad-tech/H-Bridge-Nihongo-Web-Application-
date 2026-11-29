@@ -108,5 +108,6 @@ export function GoogleSignIn() {
     </button>}
     {!configured && <p className="mt-3 text-sm text-[#5f5b56]">Google sign-in is being set up.</p>}
     {error && <p role="alert" className="mt-3 text-sm text-red-700">{error}</p>}
+    <p className="mt-4 text-xs leading-5 text-[#5f5b56]">By continuing, you agree to the <a href="/terms" className="font-medium text-black underline underline-offset-2">Terms of use</a> and acknowledge the <a href="/privacy" className="font-medium text-black underline underline-offset-2">Privacy Policy</a>.</p>
   </div>;
 }
