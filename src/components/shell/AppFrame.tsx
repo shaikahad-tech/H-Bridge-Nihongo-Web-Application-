@@ -14,7 +14,7 @@ import { AssistantPanel } from "./AssistantPanel";
  */
 export function AppFrame({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  if (pathname === "/login" || pathname === "/privacy" || pathname === "/terms" || pathname === "/cookies") return <>{children}</>;
+  if (pathname === "/login" || pathname === "/consent" || pathname === "/privacy" || pathname === "/terms" || pathname === "/cookies") return <>{children}</>;
   return (
     <div className="relative min-h-dvh md:grid md:grid-cols-[var(--nav-width)_minmax(0,1fr)]">
       <NavRail />

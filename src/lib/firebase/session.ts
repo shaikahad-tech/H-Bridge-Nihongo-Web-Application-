@@ -2,6 +2,7 @@ import { importX509, jwtVerify, type JWTPayload } from "jose";
 import { cookies } from "next/headers";
 import { getAuth } from "firebase-admin/auth";
 import { getFirebaseAdminApp } from "./admin";
+import { hasLegalAcceptance } from "./legal-acceptance";
 
 export const ID_COOKIE = "hbridge_id_token";
 export const REFRESH_COOKIE = "hbridge_refresh_token";
@@ -54,7 +55,7 @@ export async function exchangeRefreshToken(refreshToken: string) {
   return { idToken: result.id_token, refreshToken: result.refresh_token };
 }
 
-export async function currentFirebaseSession(checkRevoked = false) {
+export async function currentFirebaseSession(checkRevoked = false, requireLegalAcceptance = true) {
   const cookieStore = await cookies();
   const idToken = cookieStore.get(ID_COOKIE)?.value;
   const refreshToken = cookieStore.get(REFRESH_COOKIE)?.value;
@@ -63,6 +64,7 @@ export async function currentFirebaseSession(checkRevoked = false) {
     if (idToken) {
       const identity = await verifyFirebaseIdToken(idToken);
       if (checkRevoked) await getAuth(getFirebaseAdminApp()).verifyIdToken(idToken, true);
+      if (requireLegalAcceptance && !(await hasLegalAcceptance(identity.sub))) return null;
       return { token: idToken, identity };
     }
   } catch {
@@ -73,6 +75,7 @@ export async function currentFirebaseSession(checkRevoked = false) {
     const refreshed = await exchangeRefreshToken(refreshToken);
     const identity = await verifyFirebaseIdToken(refreshed.idToken);
     if (checkRevoked) await getAuth(getFirebaseAdminApp()).verifyIdToken(refreshed.idToken, true);
+    if (requireLegalAcceptance && !(await hasLegalAcceptance(identity.sub))) return null;
     return { token: refreshed.idToken, identity };
   } catch {
     return null;

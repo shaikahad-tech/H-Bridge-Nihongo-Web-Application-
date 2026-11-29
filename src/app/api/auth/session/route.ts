@@ -5,6 +5,7 @@ import { exchangeRefreshToken, ID_COOKIE, REFRESH_COOKIE, SESSION_MAX_AGE, verif
 import { currentFirebaseSession } from "@/lib/firebase/session";
 import { getAuth } from "firebase-admin/auth";
 import { getFirebaseAdminApp } from "@/lib/firebase/admin";
+import { LEGAL_COOKIE } from "@/lib/legal";
 
 export async function POST(request: NextRequest) {
   try {
@@ -32,7 +33,7 @@ export async function POST(request: NextRequest) {
 export async function DELETE(request: NextRequest) {
   if (!sameOrigin(request)) return NextResponse.json({ error: "Invalid origin" }, { status: 403 });
   try {
-    const session = await currentFirebaseSession();
+    const session = await currentFirebaseSession(false, false);
     if (session) await getAuth(getFirebaseAdminApp()).revokeRefreshTokens(session.identity.sub);
   } catch {
     return NextResponse.json({ error: "Unable to sign out" }, { status: 503 });
@@ -41,5 +42,6 @@ export async function DELETE(request: NextRequest) {
   const options = { httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax" as const, path: "/", maxAge: 0 };
   response.cookies.set(ID_COOKIE, "", options);
   response.cookies.set(REFRESH_COOKIE, "", options);
+  response.cookies.set(LEGAL_COOKIE, "", options);
   return response;
 }
