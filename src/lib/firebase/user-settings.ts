@@ -21,8 +21,8 @@ function documentUrl(uid: string) {
   return `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(projectId)}/databases/(default)/documents/users/${encodeURIComponent(uid)}/settings/preferences`;
 }
 
-export async function readUserSettings(): Promise<UserSettings | null> {
-  const current = await currentFirebaseSession();
+export async function readUserSettings(session = currentFirebaseSession()): Promise<UserSettings | null> {
+  const current = await session;
   if (!current) return null;
   const response = await fetch(documentUrl(current.identity.sub), {
     headers: { Authorization: `Bearer ${current.token}` }, cache: "no-store",

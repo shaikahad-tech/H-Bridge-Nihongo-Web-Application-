@@ -15,11 +15,12 @@ const Learner = z.object({
 });
 
 async function learnerRecords() {
-  const session = await currentFirebaseSession();
+  const sessionRead = currentFirebaseSession();
+  const session = await sessionRead;
   if (!session) return null;
   const root = getFirestore(getFirebaseAdminApp()).collection("users").doc(session.identity.sub);
   const [progress, settings] = await Promise.all([
-    root.collection("state").doc("progress").get(), readUserSettings(),
+    root.collection("state").doc("progress").get(), readUserSettings(sessionRead),
   ]);
   const state = Learner.parse(progress.data()?.learnerState ?? {});
   return {

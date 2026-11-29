@@ -30,6 +30,18 @@ const counts = z.object({
   grades: z.record(z.string(), z.number().int()), kyoiku: z.number().int(), secondary: z.number().int(),
 });
 const metadata = z.object({ counts, revision: z.string().length(64), publishedAt: z.string() });
+const pageCache = new Map<string, { expiresAt: number; value: Promise<unknown> }>();
+
+function cachedDocument<T>(path: string, schema: z.ZodType<T>): Promise<T | null> {
+  const cached = pageCache.get(path);
+  if (cached && cached.expiresAt > Date.now()) return cached.value as Promise<T | null>;
+  const value = readDocument(path, schema).catch((error) => {
+    pageCache.delete(path);
+    throw error;
+  });
+  pageCache.set(path, { expiresAt: Date.now() + 3_600_000, value });
+  return value;
+}
 
 async function readDocument<T>(path: string, schema: z.ZodType<T>): Promise<T | null> {
   const projectId = process.env.FIREBASE_PROJECT_ID;
@@ -49,8 +61,8 @@ export async function getFirestoreKanjiPage(params: ListKanjiParams): Promise<{
 }> {
   const listName = params.level ?? "study";
   const [meta, items] = await Promise.all([
-    readDocument("", metadata),
-    readDocument(`/levels/${listName}`, z.array(summary)),
+    cachedDocument("", metadata),
+    cachedDocument(`/levels/${listName}`, z.array(summary)),
   ]);
   if (!meta || !items) throw new Error("Published kanji catalogue is incomplete");
   const expected = params.level ? meta.counts[params.level] : meta.counts.study;
