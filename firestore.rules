@@ -1,0 +1,90 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{userId} {
+      allow get: if request.auth != null
+        && request.auth.uid == userId
+        && request.auth.token.email_verified == true;
+      allow create, update: if request.auth != null
+        && request.auth.uid == userId
+        && request.auth.token.email_verified == true
+        && request.resource.data.keys().hasOnly(['email', 'displayName', 'avatarUrl', 'updatedAt'])
+        && request.resource.data.keys().hasAll(['email', 'displayName', 'avatarUrl', 'updatedAt'])
+        && request.resource.data.email is string
+        && request.resource.data.email.size() <= 320
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.size() <= 200
+        && (request.resource.data.avatarUrl == null ||
+          (request.resource.data.avatarUrl is string && request.resource.data.avatarUrl.size() <= 2048))
+        && request.resource.data.updatedAt == request.time;
+    }
+
+    match /users/{userId}/settings/preferences {
+      allow get: if request.auth != null
+        && request.auth.uid == userId
+        && request.auth.token.email_verified == true;
+      allow create, update: if request.auth != null
+        && request.auth.uid == userId
+        && request.auth.token.email_verified == true
+        && request.resource.data.keys().hasOnly(['payload'])
+        && request.resource.data.payload is string
+        && request.resource.data.payload.size() <= 4096;
+    }
+
+    // Published catalogue. Only trusted server credentials may write these docs.
+    match /catalog/kanji {
+      allow get: if true;
+    }
+    match /catalog/kanji/levels/{level} {
+      allow get: if true;
+    }
+    match /catalog/kanji/items/{literal} {
+      allow get: if true;
+    }
+    match /catalog/listening/lists/all {
+      allow get: if true;
+    }
+    match /catalog/listening/items/{slug} {
+      allow get: if true;
+    }
+    match /catalog/reading/items/{slug} {
+      allow get: if true;
+    }
+    match /catalog/reading/dashboards/{level} {
+      allow get: if true;
+    }
+    match /catalog/speaking/items/{slug} {
+      allow get: if true;
+    }
+    match /catalog/speaking/dashboards/{level} {
+      allow get: if true;
+    }
+    match /catalog/grammar/items/{slug} {
+      allow get: if true;
+    }
+    match /catalog/grammar/dashboards/{level} {
+      allow get: if true;
+    }
+    match /catalog/grammar/reference/all {
+      allow get: if true;
+    }
+    match /catalog/vocabulary {
+      allow get: if true;
+    }
+    match /catalog/vocabulary/levels/{level} {
+      allow get: if true;
+    }
+    match /catalog/vocabulary/items/{id} {
+      allow get: if true;
+    }
+    match /catalog/vocabulary/untagged/{bucket} {
+      allow get: if true;
+    }
+
+    // Migration chunks and every other collection remain server-only.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

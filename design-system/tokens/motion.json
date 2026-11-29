@@ -1,0 +1,40 @@
+{
+  "$description": "Duração, easing e springs. Motion não é enfeite — é a explicação de causa e efeito.",
+  "$principle": "Toda animação que o usuário pode tocar é interrompível e parte do valor atual na tela, nunca do valor-alvo. Springs por padrão; curvas fixas apenas para transições que ninguém agarra.",
+
+  "duration": {
+    "fast": "130ms",
+    "normal": "200ms",
+    "slow": "320ms"
+  },
+
+  "easing": {
+    "standard": "cubic-bezier(0.2, 0, 0, 1)",
+    "emphasized": "cubic-bezier(0.2, 0, 0, 1.1)",
+    "reverse": "cubic-bezier(1, 0, 0.8, 1)"
+  },
+
+  "spring": {
+    "$description": "Modelo Apple: damping (overshoot; 1.0 = sem bounce) + response (rapidez até o alvo, em s). Mapeado para framer-motion como bounce + duration em src/lib/motion.ts.",
+    "default":  { "damping": 1.0, "response": 0.4,  "bounce": 0,    "use": "entrada e reposicionamento — a maioria da UI" },
+    "snappy":   { "damping": 1.0, "response": 0.28, "bounce": 0,    "use": "UI pequena e frequente: press, toggle" },
+    "momentum": { "damping": 0.8, "response": 0.4,  "bounce": 0.22, "use": "só após momento físico — flick, throw, drag release" },
+    "drawer":   { "damping": 0.8, "response": 0.34, "bounce": 0.18, "use": "sheets, painéis, command palette" }
+  },
+
+  "gesture": {
+    "deceleration-rate": 0.998,
+    "rubberband-constant": 0.55,
+    "commit-threshold": "110px",
+    "$projection": "current + (velocity/1000) * d / (1 - d) — decaimento exponencial, não v²/2a."
+  },
+
+  "rules": [
+    "Feedback no pointer-down, nunca só no release.",
+    "Durante um gesto, a UI acompanha o dedo 1:1 — nunca animar só no fim.",
+    "Entrada e saída pelo mesmo caminho (se entra pela direita, sai pela direita).",
+    "Bounce só quando o gesto carregou momento; overshoot em menu que só apareceu está errado.",
+    "Animar apenas transform e opacity (compositor-friendly).",
+    "prefers-reduced-motion: cross-fade curto no lugar de slide/spring; sem overshoot."
+  ]
+}

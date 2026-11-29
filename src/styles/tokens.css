@@ -1,0 +1,388 @@
+/* ============================================================================
+   H-Bridge — Design Tokens
+   "Quiet Surface, Loud Content", in the colours of the mark.
+
+   Every colour in this file descends from the H-Bridge logo. Its pixels were
+   sampled directly: a teal blue at hue 204° (the swoosh) and a leaf green at
+   hue 124° (the arc). Those two hues generate the accents, the JLPT ramp, and
+   the neutrals — which are tinted toward 200° rather than being pure grey, so
+   nothing in the interface sits outside the family.
+
+   Hairline borders instead of outlines. No hard shadows — depth comes from
+   surface level. Type does the work: tight tracking at display sizes.
+
+   Single source of truth. Tailwind (tailwind.config.ts) maps semantic names onto
+   these variables so utilities and hand-written CSS never drift apart.
+   ============================================================================ */
+
+:root {
+  /* ── H-Bridge palette ────────────────────────────────────────────────
+     Every colour here descends from the logo itself. The mark's pixels were
+     sampled directly: the swoosh is a teal blue at hue 204°, the arc a leaf
+     green at hue 124°. Those two hues generate the whole system — the
+     chromatic accents AND the neutrals, which are tinted toward 200° rather
+     than being pure grey, so the interface reads as one family with the mark
+     instead of a grey app with a coloured logo dropped on it.
+
+     Shades are picked by contrast, not by eye: each was solved against the
+     surface it actually sits on and verified to clear WCAG AA. */
+  --palette-brand-blue: #276087; /* 6.75:1 on card; white on it 6.75:1 */
+  --palette-brand-blue-hover: #1d4a67; /* darker, not lighter — keeps white AA */
+  --palette-brand-green: #38763c; /* 5.49:1 on card; white on it 5.49:1 */
+  --palette-brand-green-hover: #2b5a2e;
+  --palette-brand-lime: #b4cc54; /* the arc's bright edge — decorative only */
+
+  /* Neutrals, tinted toward the mark's blue. */
+  --palette-primary-ink: #16242b;
+  --palette-deep-gray: #3a4e57;
+  --palette-mid-gray: #53676f;
+  --palette-quiet-dot: #7c97a3;
+  --palette-hairline: #d7e3e8;
+  --palette-cool-wash: #e4eef2;
+  --palette-canvas: #f1f6f8;
+  --palette-faded-surface: #fafcfd;
+  --palette-paper: #ffffff;
+
+  --palette-electric-blue: var(--palette-brand-blue);
+  --palette-link-blue: var(--palette-brand-blue);
+  --palette-ember: #9a5a14; /* warmed amber, pulled toward the palette */
+
+  /* Legacy swatch names, re-pointed into the brand family so any straggler
+     reference lands on a colour that belongs here. */
+  --palette-sky: #d3eaee;
+  --palette-citrus: #c0e7e2;
+  --palette-starlight: #e5eff5;
+  --palette-silver: #e4eef2;
+  --palette-blush: #aee0c5;
+  --palette-indigo: #276087;
+  --palette-midnight: #16242b;
+
+  /* ── Core surfaces ──────────────────────────────────────────────────── */
+  --color-background: var(--palette-canvas);
+  --color-foreground: var(--palette-primary-ink);
+  --color-card: var(--palette-paper);
+  --color-input: var(--palette-paper);
+  --color-muted: var(--palette-canvas);
+  --color-muted-foreground: var(--palette-mid-gray);
+  --color-border: var(--palette-hairline);
+  /* No chunky outline in this system — "strong" is just a darker hairline. */
+  --color-border-strong: #6e8b98; /* 3.07:1 on the track — it fills 'Focus' bars */
+  --color-ring: var(--palette-electric-blue);
+
+  /* Surface levels — depth by tone, never by shadow. */
+  --surface-0: var(--palette-paper);
+  --surface-1: var(--palette-canvas);
+  --surface-2: var(--palette-cool-wash);
+  --surface-3: var(--palette-faded-surface);
+
+  /* ── Accent — one chromatic colour, used sparingly ──────────────────── */
+  --color-accent: var(--palette-brand-blue);
+  --color-accent-hover: var(--palette-brand-blue-hover);
+  --color-accent-foreground: var(--palette-paper);
+  /* Tuned so accent-on-accent-soft clears 4.5:1 for badge text. */
+  --color-accent-soft: #e2edf4;
+  --color-link: var(--palette-link-blue);
+
+  /* Progress / attainment — the brand green. Distinct from --color-success,
+     which stays reserved for "this answer was right". */
+  --color-progress: var(--palette-brand-green);
+  --color-progress-hover: var(--palette-brand-green-hover);
+  --color-progress-soft: #e6f0e6;
+
+  /* Supporting tones — quiet neutrals, not a confetti palette. */
+  --color-secondary: var(--palette-deep-gray);
+  --color-secondary-soft: var(--palette-canvas);
+  --color-tertiary: var(--palette-cool-wash);
+  --color-tertiary-soft: var(--palette-faded-surface);
+  --color-quaternary: var(--palette-quiet-dot);
+  --color-quaternary-soft: var(--palette-canvas);
+
+  /* ── Semantic feedback ──────────────────────────────────────────────── */
+  --color-success: var(--palette-brand-green);
+  --color-success-soft: #e6f0e6;
+  --color-warning: var(--palette-ember);
+  --color-warning-soft: #f6eee2;
+  --color-danger: #b23b35; /* stays red — meaning outranks palette */
+  --color-danger-soft: #f7e8e6;
+  --color-info: var(--palette-electric-blue);
+  --color-info-soft: var(--color-accent-soft);
+
+  /* ── JLPT levels — the product finish swatches ──────────────────────────
+     Muted surfaces with ink text, so levels stay scannable without shouting.
+     Each level pairs a soft fill with a readable foreground. */
+  --color-n5: #e5eff5;
+  --color-n5-ink: #143952;
+  --color-n4: #d3eaee;
+  --color-n4-ink: #144752;
+  --color-n3: #c0e7e2;
+  --color-n3-ink: #145249;
+  --color-n2: #aee0c5;
+  --color-n2-ink: #145231;
+  --color-n1: #9bd99f;
+  --color-n1-ink: #145218;
+
+  /* ── Radius — soft, generous, Apple-round ───────────────────────────── */
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 18px;
+  --radius-xl: 28px;
+  --radius-2xl: 32px;
+  --radius-3xl: 36px;
+  --radius-full: 980px;
+
+  /* ── Borders — hairline by default ──────────────────────────────────── */
+  --border-width: 1px;
+
+  /* ── Elevation — barely-there, diffuse, never offset-hard ───────────── */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.07);
+  --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.09);
+  --shadow-nav: 0 1px 0 rgba(0, 0, 0, 0.06);
+  --shadow-focus: 0 0 0 4px rgba(39, 96, 135, 0.32);
+
+  /* Legacy elevation names → mapped onto the soft scale. */
+  --elevation-1: var(--shadow-sm);
+  --elevation-2: var(--shadow-md);
+  --elevation-3: var(--shadow-lg);
+  --elevation-focus: var(--shadow-focus);
+  /* Legacy "pop"/"sticker" names — deliberately flattened to soft elevation
+     so any straggler class name degrades gracefully instead of looking broken. */
+  --shadow-pop: var(--shadow-sm);
+  --shadow-pop-hover: var(--shadow-md);
+  --shadow-pop-active: var(--shadow-xs);
+  --shadow-pop-lg: var(--shadow-lg);
+  --shadow-sticker: var(--shadow-sm);
+  --shadow-sticker-pink: var(--shadow-sm);
+
+  /* ── Type scale — mapped from the SF Pro steps in the spec ──────────── */
+  --text-2xs: 0.75rem; /* 12 */
+  --text-xs: 0.75rem; /* 12 */
+  --text-sm: 0.875rem; /* 14 */
+  --text-base: 1.0625rem; /* 17 — the workhorse body size */
+  --text-md: 1.25rem; /* 20 */
+  --text-lg: 1.3125rem; /* 21 */
+  --text-xl: 1.5rem; /* 24 */
+  --text-2xl: 1.75rem; /* 28 */
+  --text-3xl: 2rem; /* 32 */
+  --text-4xl: 2.5rem; /* 40 */
+  --text-5xl: 3.5rem; /* 56 */
+  --text-display: clamp(2.5rem, 1.6rem + 4vw, 5rem);
+
+  --leading-tight: 1.07;
+  --leading-snug: 1.17;
+  --leading-normal: 1.47;
+  --leading-relaxed: 1.7;
+
+  /* Apple tracks display sizes tight and body slightly negative. */
+  --tracking-display: -0.015em;
+  --tracking-tight: -0.01em;
+  --tracking-normal: -0.022em;
+  --tracking-wide: 0.02em;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* ── Motion — smooth and restrained, no overshoot ───────────────────── */
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-emphasized: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-reverse: cubic-bezier(0.4, 0, 1, 1);
+  /* Legacy name — no longer bounces, by design. */
+  --ease-bounce: var(--ease-emphasized);
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 400ms;
+
+  /* ── Spacing scale (from the spec) ──────────────────────────────────── */
+  --space-unit: 4px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-11: 44px;
+  --space-12: 48px;
+  --space-13: 52px;
+  --space-19: 76px;
+  --space-20: 80px;
+  --space-30: 120px;
+  --space-36: 144px;
+
+  /* ── Patterns — near-invisible in this system ───────────────────────── */
+  --pattern-dot: radial-gradient(var(--color-border) 1px, transparent 1px);
+  --pattern-dot-size: 20px 20px;
+  --pattern-grid:
+    linear-gradient(var(--color-border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-border) 1px, transparent 1px);
+  --pattern-grid-size: 28px 28px;
+  --pattern-stripe: none;
+
+  /* ── Layout ─────────────────────────────────────────────────────────── */
+  --rail-width: 76px;
+  --nav-width: 248px;
+  --assistant-width: 380px;
+  --header-height: 52px; /* Apple global nav height */
+  --content-max: 1024px;
+
+  /* ── Fonts — the system stack, so real SF Pro renders on Apple devices ─ */
+  --font-display:
+    -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, sans-serif;
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial,
+    sans-serif;
+  /* Japanese rides the platform JP face for authentic typesetting. */
+  --font-jp-sans:
+    -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic",
+    "Yu Gothic UI", "Noto Sans JP", "Meiryo", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* ══════════════════════════════════════════════════════════════════════
+     LEGACY ALIASES — kept so the app never breaks mid-migration.
+     ══════════════════════════════════════════════════════════════════════ */
+  --color-paper: var(--color-background);
+  --color-paper-raised: var(--color-card);
+  --color-paper-sunken: var(--color-muted);
+  --color-ink: var(--color-foreground);
+  --color-ink-soft: var(--palette-deep-gray);
+  --color-ink-muted: var(--color-muted-foreground);
+  --color-ink-faint: #8aa4af;
+  --color-line: var(--color-border);
+  --color-line-strong: var(--color-border-strong);
+  --color-indigo: var(--color-accent);
+  --color-indigo-soft: var(--color-accent-soft);
+  --color-vermilion: var(--palette-ember);
+  --color-matcha: var(--color-success);
+  --color-gold: var(--palette-citrus);
+  --color-sky: var(--palette-sky);
+  --color-on-accent: var(--color-accent-foreground);
+  --font-jp-serif: var(--font-jp-sans);
+  --font-serif: var(--font-display);
+}
+
+/* ── Dark theme ───────────────────────────────────────────────────────────
+   Apple's dark mode: near-black canvas, elevated panels a step lighter,
+   the same electric blue (brightened slightly for contrast on dark).
+   ───────────────────────────────────────────────────────────────────────── */
+[data-theme="dark"] {
+  /* Dark is the same two hues, not a grey inversion: the canvas is a very dark
+     teal rather than black, so the mark still belongs to it. */
+  --color-background: #080c0e;
+  --color-foreground: #eef4f6;
+  --color-card: #11181b;
+  --color-input: #11181b;
+  --color-muted: #1a2429;
+  --color-muted-foreground: #9fb2ba;
+  --color-border: #26333a;
+  --color-border-strong: #68808a; /* 3.80:1 on the track — it fills 'Focus' bars */
+
+  --surface-0: #080c0e;
+  --surface-1: #11181b;
+  --surface-2: #1a2429;
+  --surface-3: #222e34;
+
+  /* The mark's hues lifted for dark surfaces. The label on them is near-black,
+     NOT white: white on these lifted tints fails AA outright. */
+  --color-accent: #68a9d4;
+  --color-accent-hover: #88bbdd; /* lighter on hover, mirroring light mode's darker */
+  --color-accent-foreground: #0b1013;
+  --color-accent-soft: #15293a;
+  --color-link: #68a9d4;
+  --color-ring: #68a9d4;
+
+  --color-progress: #7cc181;
+  --color-progress-hover: #97ce9b;
+  --color-progress-soft: #16281a;
+
+  --color-secondary: #9fb2ba;
+  --color-secondary-soft: #11181b;
+  --color-tertiary: #222e34;
+  --color-tertiary-soft: #11181b;
+  --color-quaternary: #7c97a3;
+  --color-quaternary-soft: #11181b;
+
+  --color-success: #7cc181;
+  --color-success-soft: #16281a;
+  --color-warning: #e0a44a;
+  --color-warning-soft: #2b2416;
+  --color-danger: #f1706a;
+  --color-danger-soft: #2d1a19;
+  --color-info: #68a9d4;
+  --color-info-soft: #15293a;
+
+  /* JLPT swatches darken so they carry white text on a black canvas. */
+  --color-n5: #a2c2d7;
+  --color-n5-ink: #0b1013;
+  --color-n4: #8fc4cf;
+  --color-n4-ink: #0b1013;
+  --color-n3: #7bc6bc;
+  --color-n3-ink: #0b1013;
+  --color-n2: #67be90;
+  --color-n2-ink: #0b1013;
+  --color-n1: #54b65a;
+  --color-n1-ink: #0b1013;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.55);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.65);
+  --shadow-nav: 0 1px 0 rgba(255, 255, 255, 0.08);
+  --shadow-focus: 0 0 0 4px rgba(104, 169, 212, 0.4);
+
+  --color-ink-soft: #d1d1d6;
+  --color-ink-faint: #6e6e73;
+  --color-sky: #3c5a6b;
+  --color-gold: #5c5b2e;
+  --color-vermilion: #ff9f0a;
+}
+
+/* Studio palette. The same semantic roles drive lessons, navigation and forms. */
+:root {
+  --font-display: "Hanken Grotesk", sans-serif;
+  --font-sans: Inter, -apple-system, Arial, sans-serif;
+  --text-base: 1rem;
+  --tracking-normal: .01em;
+  --tracking-display: -.02em;
+  --radius-lg: 20px;
+  --palette-brand-blue: #000;
+  --palette-brand-blue-hover: #302e2c;
+  --palette-brand-green: #393632;
+  --palette-brand-green-hover: #171615;
+  --palette-brand-lime: #a59f97;
+  --palette-primary-ink: #000;
+  --palette-deep-gray: #48433f;
+  --palette-mid-gray: #6d6761;
+  --palette-quiet-dot: #716b64;
+  --palette-hairline: #dcd8d4;
+  --palette-cool-wash: #eae7e3;
+  --palette-canvas: #f5f3f1;
+  --palette-faded-surface: #fdfcfc;
+  --palette-paper: #fdfcfc;
+  --color-border-strong: #817b74;
+  --color-accent-soft: #eae7e3;
+  --color-progress-soft: #ebe9e5;
+  --shadow-focus: 0 0 0 3px var(--color-ring);
+}
+[data-theme="dark"] {
+  --color-background: #181715; --color-card: #22211f; --color-input: #22211f;
+  --color-foreground: #faf8f5; --color-muted: #302e2a; --color-muted-foreground: #bcb6af;
+  --color-border: #47443f; --color-border-strong: #8c867f; --color-ring: #f2ede7;
+  --surface-0: #22211f; --surface-1: #292724; --surface-2: #34312e; --surface-3: #3c3935;
+  --color-accent: #f9f7f4; --color-accent-hover: #e2ded8; --color-accent-foreground: #151412;
+  --color-link: #f1efea; --color-accent-soft: #35332f;
+  --color-progress: #c9c3ba; --color-progress-hover: #e4dfd7; --color-progress-soft: #33312e;
+}
+:root, [data-theme="dark"] {
+  --color-n5: var(--surface-2); --color-n4: var(--surface-2); --color-n3: var(--surface-2);
+  --color-n2: var(--surface-2); --color-n1: var(--surface-2);
+  --color-n5-ink: var(--color-foreground); --color-n4-ink: var(--color-foreground);
+  --color-n3-ink: var(--color-foreground); --color-n2-ink: var(--color-foreground); --color-n1-ink: var(--color-foreground);
+}

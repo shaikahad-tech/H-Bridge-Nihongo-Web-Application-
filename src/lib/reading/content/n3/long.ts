@@ -1,0 +1,380 @@
+/**
+ * N3 内容理解（長文） — about 550字, four questions each.
+ * Original AI drafts awaiting editorial sign-off.
+ */
+import { gloss, no, para, passage, q, yes } from "../helpers";
+
+export const N3_LONG = [
+  passage({
+    slug: "n3-long-01-litter-picking",
+    level: "N3",
+    format: "long",
+    mock: 1,
+    title: "Picking up litter",
+    titleJa: "ごみ拾[ひろ]いに参加[さんか]して",
+    purpose: "Read an essay about a neighbourhood clean-up and follow how the writer's view changes.",
+    genre: "essay",
+    segments: [
+      para(
+        "私[わたし]の住[す]んでいる町[まち]では、毎月[まいつき]最初[さいしょ]の日曜日[にちようび]の朝[あさ]に、駅前[えきまえ]の道[みち]のごみを拾[ひろ]う活動[かつどう]がある。町内会[ちょうないかい]の掲示板[けいじばん]にいつもお知[し]らせがはってあったが、私[わたし]は一度[いちど]も参加[さんか]したことがなかった。日曜日[にちようび]の朝[あさ]ぐらいはゆっくり寝[ね]ていたいと思[おも]っていたし、ごみを拾[ひろ]うのは市[し]の仕事[しごと]だと考[かんが]えていたからだ。",
+        "In the town where I live, there is an activity on the morning of the first Sunday of every month: picking up litter along the street in front of the station. A notice was always up on the neighbourhood association's board, but I had never once taken part. I wanted to sleep in on Sunday mornings at least, and I thought picking up litter was the city's job.",
+      ),
+      para(
+        "ところが、去年[きょねん]の春[はる]、となりに住[す]む田中[たなか]さんに「一度[いちど]だけでも来[き]てみませんか」と誘[さそ]われた。田中[たなか]さんにはいつもお世話[せわ]になっているので断[ことわ]れず、参加[さんか]することにした。",
+        "Last spring, however, Tanaka-san from next door invited me: \"Why not come along, even just once?\" Tanaka-san is always helping me out, so I couldn't say no, and I decided to join.",
+      ),
+      para(
+        "その日[ひ]集[あつ]まったのは十五人[じゅうごにん]ほどで、小[ちい]さな子[こ]どもから八十代[はちじゅうだい]の人[ひと]までいた。みんなで一時間[いちじかん]ほど歩[ある]きながら拾[ひろ]うと、大[おお]きなごみ袋[ぶくろ]がいくつもいっぱいになった。たばこや空[あ]き缶[かん]が多[おお]く、私[わたし]は驚[おどろ]いた。毎日[まいにち]歩[ある]いている道[みち]なのに、こんなにたくさんのごみが落[お]ちていることに、まったく気[き]がついていなかったのだ。",
+        "About fifteen people came that day, from small children to people in their eighties. We walked and picked up litter for about an hour, and filled several big rubbish bags. There were lots of cigarette ends and empty cans, and I was surprised. I walk along that road every day, yet I had not noticed at all that so much litter was lying there.",
+      ),
+      para(
+        "活動[かつどう]の後[あと]、田中[たなか]さんが温[あたた]かいお茶[ちゃ]を出[だ]してくれた。そのとき、ある男[おとこ]の子[こ]が「きれいになると、気持[きも]ちがいいね」と言[い]った。私[わたし]はその言葉[ことば]を聞[き]いて、少[すこ]し恥[は]ずかしくなった。きれいな町[まち]に住[す]みたいと思[おも]いながら、自分[じぶん]では何[なに]もしていなかったからだ。",
+        "Afterwards, Tanaka-san gave us hot tea. Then a little boy said, \"It feels nice when it gets clean, doesn't it?\" Hearing that, I felt a little ashamed: I wanted to live in a clean town, yet I had done nothing about it myself.",
+      ),
+      para(
+        "それから私[わたし]は、毎月[まいつき]この活動[かつどう]に参加[さんか]している。最近[さいきん]は、道[みち]にごみが落[お]ちていると、活動[かつどう]の日[ひ]でなくても拾[ひろ]うようになった。町[まち]は、だれかがきれいにしてくれるのを待[ま]つものではなく、そこに住[す]む一人一人[ひとりひとり]がつくっていくものなのだと思[おも]う。",
+        "Since then I have taken part every month. Lately, when I see litter on the road, I pick it up even when it is not a clean-up day. I think a town is not something you wait for someone else to clean; it is something each person who lives there helps to make.",
+      ),
+    ],
+    questions: [
+      q(
+        "q1",
+        "reason",
+        "筆者[ひっしゃ]が、以前[いぜん]この活動[かつどう]に参加[さんか]しなかったのはなぜか。",
+        [
+          no("日曜日[にちようび]の朝[あさ]は、いつも仕事[しごと]があったから", "The writer wanted to sleep in on Sunday mornings; work is never mentioned."),
+          no("活動[かつどう]のお知[し]らせを見[み]たことがなかったから", "The notice was always on the board, so the writer knew about the activity."),
+          yes("朝[あさ]はゆっくり休[やす]みたかったし、ごみを拾[ひろ]うのは市[し]の仕事[しごと]だと思[おも]っていたから", "Right: the first paragraph gives both reasons — wanting a lie-in, and thinking it was the city's job."),
+          no("近所[きんじょ]の人[ひと]とあまり話[はな]したことがなかったから", "The writer is on good terms with the neighbour, Tanaka-san, who often helps them."),
+        ],
+        ["日曜日の朝ぐらいはゆっくり寝ていたいと思っていたし、ごみを拾うのは市の仕事だと考えていたからだ"],
+        "The first paragraph ends with the reason (〜からだ): the writer wanted to rest on Sunday mornings and thought litter was the city's job.",
+      ),
+      q(
+        "q2",
+        "content",
+        "活動[かつどう]の日[ひ]について、正[ただ]しいものはどれか。",
+        [
+          yes("子[こ]どもからお年寄[としよ]りまで、十五人[じゅうごにん]ぐらいが参加[さんか]した。", "Right: about fifteen people came, from small children to people in their eighties."),
+          no("二時間[にじかん]かけて、駅前[えきまえ]の道[みち]を掃除[そうじ]した。", "They walked and picked up litter for about one hour, not two."),
+          no("ごみはあまり落[お]ちていなかったので、すぐに終[お]わった。", "There was so much litter that several big bags were filled."),
+          no("活動[かつどう]の後[あと]、筆者[ひっしゃ]が田中[たなか]さんにお茶[ちゃ]を出[だ]した。", "It was Tanaka-san who served the tea, not the writer."),
+        ],
+        ["集まったのは十五人ほどで、小さな子どもから八十代の人までいた"],
+        "The third paragraph: about fifteen people came, from small children to people in their eighties.",
+      ),
+      q(
+        "q3",
+        "underline",
+        "「①まったく気[き]がついていなかった」とあるが、どういうことか。",
+        [
+          no("毎日[まいにち]同[おな]じ道[みち]を通[とお]っていることを、忘[わす]れていた。", "The writer knows the road well; what went unnoticed was the litter on it."),
+          no("活動[かつどう]に小[ちい]さな子[こ]どもも来[く]ることを、知[し]らなかった。", "The children are mentioned earlier, but they are not what the writer failed to notice."),
+          no("ごみ袋[ぶくろ]がたくさん必要[ひつよう]になることを、知[し]らなかった。", "The bags filled up because of the litter; the bags themselves are not the point."),
+          yes("いつも歩[ある]く道[みち]に、ごみがたくさん落[お]ちていることを知[し]らなかった。", "Right: the writer walks this road every day but had never seen how much litter was on it."),
+        ],
+        ["毎日歩いている道なのに、こんなにたくさんのごみが落ちていることに"],
+        "The same sentence says what was not noticed: so much litter on a road the writer uses every day.",
+        { quote: "まったく気がついていなかった", label: "①" },
+      ),
+      q(
+        "q4",
+        "gist",
+        "この文章[ぶんしょう]で筆者[ひっしゃ]が一番[いちばん]言[い]いたいことは何[なに]か。",
+        [
+          no("町[まち]のごみを拾[ひろ]うのは、市[し]の大切[たいせつ]な仕事[しごと]である。", "That was the writer's old view, which the experience changed."),
+          yes("住[す]みやすい町[まち]は、そこに住[す]む人[ひと]たちがつくるものである。", "Right: the last sentence — a town is made by each person who lives there, not by waiting for someone else."),
+          no("子[こ]どもの言葉[ことば]は、大人[おとな]より正[ただ]しいことが多[おお]い。", "The child's remark moved the writer, but the essay is not about children being right."),
+          no("近所[きんじょ]の人[ひと]に誘[さそ]われたら、断[ことわ]らないほうがいい。", "The invitation started it all, but the conclusion is about the town and the people who live in it."),
+        ],
+        ["町は、だれかがきれいにしてくれるのを待つものではなく、そこに住む一人一人がつくっていくものなのだと思う"],
+        "The essay ends with the writer's conclusion: a town is made by each person who lives there.",
+      ),
+    ],
+    glossary: [
+      gloss("筆者", "ひっしゃ", "the writer (of this text)"),
+      gloss("町内会", "ちょうないかい", "neighbourhood association"),
+      gloss("掲示板", "けいじばん", "notice board"),
+    ],
+  }),
+  passage({
+    slug: "n3-long-02-restaurant-notebook",
+    level: "N3",
+    format: "long",
+    mock: 2,
+    title: "The notebook from my first job",
+    titleJa: "失敗[しっぱい]ノート",
+    purpose: "Read an essay about a student's part-time job and follow what the manager taught the writer.",
+    genre: "essay",
+    segments: [
+      para(
+        "大学[だいがく]一年生[いちねんせい]のとき、駅前[えきまえ]のレストランでアルバイトを始[はじ]めた。仕事[しごと]は料理[りょうり]を運[はこ]んだり、テーブルをふいたりすることだった。簡単[かんたん]だと思[おも]っていたが、昼[ひる]の忙[いそが]しい時間[じかん]には注文[ちゅうもん]を間違[まちが]えたり、客[きゃく]を長[なが]く待[ま]たせたりして、毎日[まいにち]のように失敗[しっぱい]した。",
+        "In my first year at university I started a part-time job at a restaurant near the station. The work was carrying food and wiping tables. I thought it would be easy, but at busy lunchtimes I got orders wrong and kept customers waiting, and I made mistakes almost every day.",
+      ),
+      para(
+        "ある日[ひ]、また注文[ちゅうもん]を間違[まちが]えて元気[げんき]をなくしていると、店長[てんちょう]に呼[よ]ばれた。怒[おこ]られると思[おも]ったが、店長[てんちょう]は「失敗[しっぱい]したことより、同[おな]じ失敗[しっぱい]をくり返[かえ]すほうが問題[もんだい]だよ」と言[い]った。そして、私[わたし]に小[ちい]さなノートを渡[わた]し、その日[ひ]の失敗[しっぱい]とその理由[りゆう]を、仕事[しごと]の後[あと]に書[か]くように言[い]った。",
+        "One day, when I was feeling low after getting an order wrong again, the manager called me over. I expected to be told off, but the manager said, \"Making a mistake is less of a problem than making the same mistake again.\" Then he gave me a small notebook and told me to write down each day's mistakes and their causes after work.",
+      ),
+      para(
+        "書[か]いてみると、自分[じぶん]の失敗[しっぱい]には同[おな]じ原因[げんいん]が多[おお]いことに気[き]がついた。注文[ちゅうもん]を聞[き]くとき、客[きゃく]の顔[かお]を見[み]ないで、メモばかり見[み]ていたのだ。それからは、注文[ちゅうもん]を受[う]けたら、必[かなら]ず客[きゃく]の前[まえ]で読[よ]み上[あ]げて確[たし]かめるようにした。すると、間違[まちが]いはほとんどなくなった。",
+        "When I wrote them down, I noticed that many of my mistakes had the same cause: when taking an order, I looked only at my notepad and not at the customer. From then on, after taking an order I always read it back in front of the customer to check it. After that, my mistakes almost disappeared.",
+      ),
+      para(
+        "あれから十年[じゅうねん]がたち、今[いま]は会社[かいしゃ]で働[はたら]いている。今[いま]でも、うまくいかなかった日[ひ]には、ノートに書[か]いて原因[げんいん]を考[かんが]えている。失敗[しっぱい]は悪[わる]いことではなく、自分[じぶん]を変[か]えるための材料[ざいりょう]なのだと、あのときの店長[てんちょう]が教[おし]えてくれたのだと思[おも]う。",
+        "Ten years have passed, and now I work for a company. Even now, on days when things don't go well, I write in a notebook and think about the cause. I believe the manager back then taught me that mistakes are not bad things but material for changing yourself.",
+      ),
+    ],
+    questions: [
+      q(
+        "q1",
+        "content",
+        "アルバイトを始[はじ]めたころの筆者[ひっしゃ]について、正[ただ]しいものはどれか。",
+        [
+          no("仕事[しごと]が簡単[かんたん]すぎて、つまらないと思[おも]っていた。", "The writer expected it to be easy but kept making mistakes."),
+          no("料理[りょうり]を作[つく]る仕事[しごと]をしていた。", "The job was carrying food and wiping tables, not cooking."),
+          yes("忙[いそが]しい時間[じかん]に、よく失敗[しっぱい]をしていた。", "Right: at busy lunchtimes the writer made mistakes almost every day."),
+          no("店長[てんちょう]に毎日[まいにち]怒[おこ]られていた。", "The writer expected to be scolded once, but the manager gave advice instead."),
+        ],
+        ["昼の忙しい時間には注文を間違えたり、客を長く待たせたりして、毎日のように失敗した"],
+        "The first paragraph describes the start: mistakes at busy times, almost every day.",
+      ),
+      q(
+        "q2",
+        "underline",
+        "「①同[おな]じ失敗[しっぱい]をくり返[かえ]すほうが問題[もんだい]だよ」とあるが、店長[てんちょう]はどういうことを言[い]いたかったのか。",
+        [
+          yes("失敗[しっぱい]したら、その原因[げんいん]を考[かんが]えて次[つぎ]に生[い]かすことが大切[たいせつ]だ。", "Right: the manager has the writer record each mistake and its cause, so it isn't repeated."),
+          no("一度[いちど]失敗[しっぱい]した人[ひと]は、同[おな]じ仕事[しごと]をしないほうがいい。", "The manager keeps the writer on and helps them improve."),
+          no("失敗[しっぱい]をしないように、仕事[しごと]の量[りょう]を減[へ]らしたほうがいい。", "Doing less work is never suggested."),
+          no("失敗[しっぱい]したら、すぐに店長[てんちょう]に伝[つた]えなければならない。", "Reporting to the manager is not the point; reflecting on the cause is."),
+        ],
+        ["その日の失敗とその理由を、仕事の後に書くように言った"],
+        "The manager's next step explains the remark: write down each mistake and its cause, so the same mistake is not made again.",
+        { quote: "同じ失敗をくり返すほうが問題だよ", label: "①" },
+      ),
+      q(
+        "q3",
+        "reason",
+        "筆者[ひっしゃ]の注文[ちゅうもん]の間違[まちが]いがほとんどなくなったのはなぜか。",
+        [
+          no("メモを取[と]るのをやめたから", "The writer still took notes; the change was reading the order back."),
+          no("店長[てんちょう]が代[か]わりに注文[ちゅうもん]を聞[き]くようになったから", "The manager did not take over the orders."),
+          no("忙[いそが]しくない時間[じかん]にだけ働[はたら]くようにしたから", "Working hours did not change."),
+          yes("注文[ちゅうもん]を客[きゃく]の前[まえ]で読[よ]み上[あ]げて確[たし]かめるようにしたから", "Right: すると — after the writer started reading orders back, mistakes almost disappeared."),
+        ],
+        ["必ず客の前で読み上げて確かめるようにした。すると、間違いはほとんどなくなった"],
+        "すると links the new habit (reading the order back) with the result (almost no mistakes).",
+      ),
+      q(
+        "q4",
+        "gist",
+        "この文章[ぶんしょう]で筆者[ひっしゃ]が一番[いちばん]言[い]いたいことは何[なに]か。",
+        [
+          no("アルバイトは、学生[がくせい]のうちにしておいたほうがいい。", "The essay is not advice about student jobs."),
+          no("店長[てんちょう]のような人[ひと]の下[した]で、ずっと働[はたら]きたい。", "The writer now works elsewhere; the point is the lesson learned."),
+          yes("失敗[しっぱい]は、自分[じぶん]を成長[せいちょう]させるきっかけになる。", "Right: the last paragraph — mistakes are material for changing yourself."),
+          no("注文[ちゅうもん]を間違[まちが]えないためには、メモを見[み]ないほうがいい。", "That was one specific fix, not the main message."),
+        ],
+        ["失敗は悪いことではなく、自分を変えるための材料なのだ"],
+        "The essay ends with what the manager taught: mistakes are material for changing yourself.",
+      ),
+    ],
+    glossary: [
+      gloss("筆者", "ひっしゃ", "the writer (of this text)"),
+      gloss("店長", "てんちょう", "store manager"),
+      gloss("くり返す", "くりかえす", "to repeat"),
+      gloss("読み上げる", "よみあげる", "to read out (aloud)"),
+      gloss("生かす", "いかす", "to make use of"),
+      gloss("成長", "せいちょう", "growth; growing as a person"),
+      gloss("きっかけ", "きっかけ", "a chance; what starts something"),
+    ],
+  }),
+
+  passage({
+    slug: "n3-long-03-small-town",
+    level: "N3",
+    format: "long",
+    mock: 3,
+    title: "Moving to a small town",
+    titleJa: "小[ちい]さな町[まち]に住[す]んで",
+    purpose: "Read an essay about moving from Tokyo to a small seaside town and follow how the writer's feelings change.",
+    genre: "essay",
+    segments: [
+      para(
+        "三年前[さんねんまえ]、東京[とうきょう]から人口[じんこう]五千人[ごせんにん]ほどの小[ちい]さな町[まち]に引[ひ]っ越[こ]した。会社[かいしゃ]の仕事[しごと]が家[いえ]でもできるようになったので、前[まえ]から住[す]んでみたかった海[うみ]の近[ちか]くの町[まち]を選[えら]んだのだ。店[みせ]は少[すく]なく、一番[いちばん]近[ちか]いスーパーまで車[くるま]で20分[ぷん]かかるが、窓[まど]から毎日[まいにち]海[うみ]が見[み]える。",
+        "Three years ago I moved from Tokyo to a small town of about five thousand people. My company work could now be done from home, so I chose a town by the sea, where I had long wanted to live. There are few shops, and the nearest supermarket is twenty minutes away by car, but I can see the sea from my window every day.",
+      ),
+      para(
+        "最初[さいしょ]は、町[まち]の人[ひと]たちとの距離[きょり]の近[ちか]さにとまどった。道[みち]を歩[ある]いていると、知[し]らない人[ひと]から「どこから来[き]たの」「仕事[しごと]は何[なに]をしているの」と次々[つぎつぎ]に聞[き]かれる。東京[とうきょう]では、となりの部屋[へや]の人[ひと]の顔[かお]も知[し]らなかった私[わたし]には、それが少[すこ]しうるさく感[かん]じられた。私[わたし]が答[こた]えたことを、次[つぎ]の日[ひ]には町[まち]のみんなが知[し]っていることもあった。",
+        "At first I was taken aback by how close the townspeople were. Walking down the street, people I didn't know would ask one after another, \"Where are you from?\" and \"What do you do for work?\" In Tokyo I hadn't even known the face of the person next door, so it felt a bit intrusive to me. Sometimes, by the next day, everyone in town knew what I had told them.",
+      ),
+      para(
+        "ところが、引[ひ]っ越[こ]して半年[はんとし]ほどたったころ、大雨[おおあめ]で家[いえ]の前[まえ]の道[みち]が通[とお]れなくなったことがある。困[こま]っていると、近所[きんじょ]の人[ひと]たちが次々[つぎつぎ]に来[き]て、食[た]べ物[もの]を持[も]ってきてくれたり、車[くるま]で買[か]い物[もの]に連[つ]れていってくれたりした。そのとき、あの質問[しつもん]は、私[わたし]のことを知[し]ろうとしてくれていたからなのだと分[わ]かった。",
+        "But about six months after I moved, heavy rain made the road in front of my house impassable. While I was struggling, my neighbours came one after another, bringing food and driving me to the shops. Then I understood that those questions had been their way of trying to get to know me.",
+      ),
+      para(
+        "今[いま]では私[わたし]も、町[まち]で新[あたら]しい顔[かお]を見[み]かけると、自分[じぶん]から声[こえ]をかけるようになった。便利[べんり]さでは東京[とうきょう]にかなわないが、人[ひと]と人[ひと]とが助[たす]け合[あ]う暮[く]らしは、何[なに]にも代[か]えられないものだと思[おも]う。",
+        "Now I, too, speak first when I see a new face in town. For convenience it can't compete with Tokyo, but I think a life where people help each other is something nothing can replace.",
+      ),
+    ],
+    questions: [
+      q(
+        "q1",
+        "reason",
+        "筆者[ひっしゃ]がこの町[まち]に引[ひ]っ越[こ]すことができたのはなぜか。",
+        [
+          no("東京[とうきょう]の会社[かいしゃ]をやめたから", "The writer still works for the company, from home."),
+          yes("会社[かいしゃ]の仕事[しごと]が家[いえ]でもできるようになったから", "Right: 〜ので — working from home made the move possible."),
+          no("町[まち]の人[ひと]に誘[さそ]われたから", "Nobody invited the writer; they chose the town themselves."),
+          no("東京[とうきょう]の部屋[へや]がせまかったから", "The size of the Tokyo flat is not mentioned."),
+        ],
+        ["会社の仕事が家でもできるようになったので"],
+        "The first paragraph gives the reason with 〜ので.",
+      ),
+      q(
+        "q2",
+        "underline",
+        "「①町[まち]の人[ひと]たちとの距離[きょり]の近[ちか]さ」とは、どんなことか。",
+        [
+          no("町[まち]の人[ひと]たちの家[いえ]が、筆者[ひっしゃ]の家[いえ]のすぐ近[ちか]くにあること", "距離 here is about how people relate, not physical distance."),
+          no("町[まち]の人[ひと]たちが、東京[とうきょう]の人[ひと]と同[おな]じように静[しず]かなこと", "The townspeople are the opposite of quiet with strangers."),
+          no("町[まち]の人[ひと]たちが、みんな同[おな]じ仕事[しごと]をしていること", "Their jobs are not described."),
+          yes("町[まち]の人[ひと]たちが、知[し]らない人[ひと]にも気軽[きがる]に話[はな]しかけてくること", "Right: the next sentence — strangers ask where you are from and what you do."),
+        ],
+        ["知らない人から「どこから来たの」「仕事は何をしているの」と次々に聞かれる"],
+        "The sentence after the underlined phrase explains it: strangers ask personal questions one after another.",
+        { quote: "町の人たちとの距離の近さ", label: "①" },
+      ),
+      q(
+        "q3",
+        "content",
+        "大雨[おおあめ]のとき、どんなことがあったか。",
+        [
+          no("筆者[ひっしゃ]が近所[きんじょ]の人[ひと]たちに食[た]べ物[もの]を持[も]っていった。", "It was the neighbours who brought food to the writer."),
+          yes("近所[きんじょ]の人[ひと]たちが、困[こま]っている筆者[ひっしゃ]を助[たす]けてくれた。", "Right: neighbours brought food and drove the writer to the shops."),
+          no("筆者[ひっしゃ]は車[くるま]で東京[とうきょう]へ帰[かえ]った。", "The writer stayed in the town."),
+          no("町[まち]の人[ひと]たちは、だれも外[そと]に出[で]なかった。", "Neighbours came one after another."),
+        ],
+        ["近所の人たちが次々に来て、食べ物を持ってきてくれたり、車で買い物に連れていってくれたりした"],
+        "The third paragraph: when the road was blocked, neighbours came to help.",
+      ),
+      q(
+        "q4",
+        "author",
+        "筆者[ひっしゃ]の考[かんが]えに合[あ]うものはどれか。",
+        [
+          no("小[ちい]さな町[まち]は不便[ふべん]なので、若[わか]い人[ひと]には向[む]かない。", "The writer admits it is less convenient but values the life there."),
+          no("知[し]らない人[ひと]に話[はな]しかけるのは、やめたほうがいい。", "The writer now speaks first to new faces."),
+          yes("人[ひと]と人[ひと]とが助[たす]け合[あ]う暮[く]らしには、便利[べんり]さより大[おお]きな価値[かち]がある。", "Right: the last sentence — such a life is irreplaceable, even if less convenient."),
+          no("東京[とうきょう]と小[ちい]さな町[まち]の暮[く]らしは、それほど変[か]わらない。", "The essay is about how different they are."),
+        ],
+        ["人と人とが助け合う暮らしは、何にも代えられないものだと思う"],
+        "The writer's view comes in the last sentence, with 〜が to set convenience against community.",
+      ),
+    ],
+    glossary: [
+      gloss("筆者", "ひっしゃ", "the writer (of this text)"),
+      gloss("人口", "じんこう", "population"),
+      gloss("距離", "きょり", "distance"),
+      gloss("とまどう", "とまどう", "to be puzzled; not know how to react"),
+      gloss("気軽", "きがる", "casually; without hesitation"),
+      gloss("話しかける", "はなしかける", "to start talking to someone"),
+      gloss("かなわない", "かなわない", "can't compete with"),
+      gloss("代えられない", "かえられない", "can't be replaced"),
+    ],
+  }),
+
+  passage({
+    slug: "n3-long-04-being-on-time",
+    level: "N3",
+    format: "long",
+    mock: 4,
+    title: "Being on time",
+    titleJa: "時間[じかん]を守[まも]るということ",
+    purpose: "Read an essay by someone who worked abroad and find out how their view of punctuality changed.",
+    genre: "essay",
+    segments: [
+      para(
+        "日本[にほん]では、電車[でんしゃ]が一分[いっぷん]遅[おく]れただけでも、駅[えき]でおわびのアナウンスが流[なが]れる。待[ま]ち合[あ]わせの時間[じかん]に五分[ごふん]遅[おく]れるなら、先[さき]に連絡[れんらく]するのが当[あ]たり前[まえ]だ。私[わたし]もそういう国[くに]で育[そだ]ったので、時間[じかん]を守[まも]ることは、だれにとっても大切[たいせつ]なことだと思[おも]っていた。",
+        "In Japan, even if a train is one minute late, an apology is announced at the station. If you are going to be five minutes late for a meeting, it is normal to get in touch first. I grew up in such a country, so I thought being on time mattered to everyone.",
+      ),
+      para(
+        "ところが、仕事[しごと]で南米[なんべい]の国[くに]に住[す]んだとき、その考[かんが]えは大[おお]きくゆれた。会議[かいぎ]が予定[よてい]より30分[ぷん]遅[おく]れて始[はじ]まっても、だれも気[き]にしていない。初[はじ]めはいらいらしたが、それには理由[りゆう]があることが分[わ]かってきた。前[まえ]の話[はなし]が長[なが]くなったとき、相手[あいて]の話[はなし]を途中[とちゅう]で終[お]わらせるより、最後[さいご]まで聞[き]くほうを大切[たいせつ]にするのだ。",
+        "But when I lived in a South American country for work, that belief was badly shaken. Even when a meeting started thirty minutes late, nobody minded. At first I was irritated, but I came to see that there was a reason for it. When an earlier conversation runs long, people there would rather hear the other person out than cut them off.",
+      ),
+      para(
+        "もちろん、どちらの考[かんが]え方[かた]が正[ただ]しいということではない。時間[じかん]を守[まも]ることは、相手[あいて]の時間[じかん]を大切[たいせつ]にすることである。一方[いっぽう]、話[はなし]を最後[さいご]まで聞[き]くことは、目[め]の前[まえ]の人[ひと]を大切[たいせつ]にすることだ。大切[たいせつ]にしているものが、少[すこ]し違[ちが]うだけなのだ。",
+        "Of course, neither way of thinking is the right one. Being on time means valuing the other person's time. Listening to the end, on the other hand, means valuing the person in front of you. What each values is just a little different.",
+      ),
+      para(
+        "日本[にほん]に帰[かえ]ってきた今[いま]も、私[わたし]は時間[じかん]を守[まも]るようにしている。しかし、遅[おく]れてきた人[ひと]をすぐに「だらしない」と決[き]めつけることはなくなった。自分[じぶん]にとっての当[あ]たり前[まえ]が、どこでも当[あ]たり前[まえ]だとは限[かぎ]らないからだ。",
+        "Now that I am back in Japan, I still make a point of being on time. But I no longer immediately label someone who arrives late as sloppy. Because what is normal for me is not necessarily normal everywhere.",
+      ),
+    ],
+    questions: [
+      q(
+        "q1",
+        "reference",
+        "「①それ」は何[なに]を指[さ]しているか。",
+        [
+          no("電車[でんしゃ]が遅[おく]れると、おわびのアナウンスが流[なが]れること", "That is about Japan, in the first paragraph."),
+          no("待[ま]ち合[あ]わせに遅[おく]れるときは、先[さき]に連絡[れんらく]すること", "That is also about Japan, not what the writer found abroad."),
+          yes("会議[かいぎ]が予定[よてい]より遅[おく]れて始[はじ]まっても、だれも気[き]にしないこと", "Right: それ refers to the late meetings nobody minded, which had a reason."),
+          no("筆者[ひっしゃ]が、会議[かいぎ]に遅[おく]れていらいらしたこと", "The writer was irritated by others being late, not late themselves."),
+        ],
+        ["会議が予定より30分遅れて始まっても、だれも気にしていない"],
+        "それ points back to the situation just described: meetings starting late without anyone minding.",
+        { quote: "それ", seg: 1, label: "①" },
+      ),
+      q(
+        "q2",
+        "reason",
+        "その国[くに]の人[ひと]たちが、会議[かいぎ]が遅[おく]れても気[き]にしないのはなぜか。",
+        [
+          yes("相手[あいて]の話[はなし]を途中[とちゅう]で終[お]わらせず、最後[さいご]まで聞[き]くことを大切[たいせつ]にするから", "Right: they prefer hearing someone out to cutting them off."),
+          no("時間[じかん]を守[まも]ることは大切[たいせつ]ではないと考[かんが]えているから", "The writer says it is a different priority, not that time does not matter."),
+          no("会議[かいぎ]の時間[じかん]が、いつも短[みじか]いから", "The length of meetings is not discussed."),
+          no("遅[おく]れた人[ひと]が、必[かなら]ず先[さき]に連絡[れんらく]するから", "Getting in touch first is the Japanese custom described in paragraph one."),
+        ],
+        ["相手の話を途中で終わらせるより、最後まで聞くほうを大切にするのだ"],
+        "The end of the second paragraph explains the reason (〜のだ).",
+      ),
+      q(
+        "q3",
+        "content",
+        "時間[じかん]を守[まも]ることについて、筆者[ひっしゃ]はどう説明[せつめい]しているか。",
+        [
+          no("目[め]の前[まえ]の人[ひと]を大切[たいせつ]にすることだ。", "That describes listening to the end, the other way of thinking."),
+          yes("相手[あいて]が使[つか]う時間[じかん]を、むだにしないようにすることだ。", "Right: being on time means valuing the other person's time."),
+          no("日本人[にほんじん]だけが大切[たいせつ]にしていることだ。", "The writer does not claim this."),
+          no("南米[なんべい]では必要[ひつよう]がないことだ。", "The writer says the two places value different things, not that it is unnecessary."),
+        ],
+        ["時間を守ることは、相手の時間を大切にすることである"],
+        "The third paragraph defines both ways: punctuality = valuing the other person's time.",
+      ),
+      q(
+        "q4",
+        "author",
+        "日本[にほん]に帰[かえ]ってきた筆者[ひっしゃ]の考[かんが]えに合[あ]うものはどれか。",
+        [
+          no("時間[じかん]を守[まも]ることは、もう大切[たいせつ]ではない。", "The writer still makes a point of being on time."),
+          no("時間[じかん]に遅[おく]れる人[ひと]は、だらしない人[ひと]だ。", "The writer no longer jumps to that conclusion."),
+          no("日本[にほん]も南米[なんべい]のように、会議[かいぎ]の時間[じかん]を気[き]にしないほうがいい。", "The writer says neither way is right."),
+          yes("自分[じぶん]の常識[じょうしき]が、どこでも通[つう]じるとは限[かぎ]らない。", "Right: what is normal for you is not necessarily normal everywhere."),
+        ],
+        ["自分にとっての当たり前が、どこでも当たり前だとは限らないからだ"],
+        "The last sentence gives the writer's present view.",
+      ),
+    ],
+    glossary: [
+      gloss("筆者", "ひっしゃ", "the writer (of this text)"),
+      gloss("おわび", "おわび", "apology"),
+      gloss("待ち合わせ", "まちあわせ", "arranging to meet someone"),
+      gloss("南米", "なんべい", "South America"),
+      gloss("いらいら", "いらいら", "irritated; impatient"),
+      gloss("だらしない", "だらしない", "sloppy; careless"),
+      gloss("決めつける", "きめつける", "to decide (unfairly) that someone is…"),
+      gloss("常識", "じょうしき", "common sense; what is normal"),
+    ],
+  }),
+];

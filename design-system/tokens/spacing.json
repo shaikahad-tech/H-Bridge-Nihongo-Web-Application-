@@ -1,0 +1,44 @@
+{
+  "$description": "Grid e espaçamento. Escala de 4px — toda medida é múltipla de 4, sem exceção.",
+  "$principle": "Proximidade implica relação. O espaço entre elementos é a principal ferramenta de agrupamento — antes de bordas, antes de cor.",
+
+  "spacing": {
+    "0": "0",
+    "xs": "4px",
+    "sm": "8px",
+    "md": "16px",
+    "lg": "24px",
+    "xl": "32px",
+    "2xl": "48px",
+    "3xl": "64px",
+    "4xl": "96px"
+  },
+
+  "layout": {
+    "rail-width": "76px",
+    "nav-width": "248px",
+    "assistant-width": "360px",
+    "header-height": "60px",
+    "content-max": "1120px",
+    "prose-max": "68ch"
+  },
+
+  "touch": {
+    "$description": "Alvo mínimo de toque (WCAG 2.5.5 / HIG). Inclui padding invisível quando necessário.",
+    "min": "44px",
+    "hysteresis": "10px"
+  },
+
+  "grid": {
+    "columns": 12,
+    "gutter": "16px",
+    "margin-mobile": "16px",
+    "margin-desktop": "32px"
+  },
+
+  "rules": [
+    "Mobile-first: margens de 16px no telefone, 32px no desktop.",
+    "Conteúdo de leitura nunca excede ~68 caracteres por linha.",
+    "Espaçamento em rem/em onde o texto pode escalar, px apenas para chrome fixo."
+  ]
+}

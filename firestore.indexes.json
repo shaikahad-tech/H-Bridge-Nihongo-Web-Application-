@@ -1,0 +1,26 @@
+{
+  "indexes": [
+    { "collectionGroup": "reviewItems", "queryScope": "COLLECTION", "fields": [
+      { "fieldPath": "suspended", "order": "ASCENDING" },
+      { "fieldPath": "dueAt", "order": "ASCENDING" }
+    ] },
+    { "collectionGroup": "reviewItems", "queryScope": "COLLECTION", "fields": [
+      { "fieldPath": "suspended", "order": "ASCENDING" },
+      { "fieldPath": "itemType", "order": "ASCENDING" },
+      { "fieldPath": "dueAt", "order": "ASCENDING" }
+    ] },
+    { "collectionGroup": "reviewItems", "queryScope": "COLLECTION", "fields": [
+      { "fieldPath": "skillArea", "order": "ASCENDING" },
+      { "fieldPath": "mastery", "order": "ASCENDING" }
+    ] },
+    { "collectionGroup": "reviewItems", "queryScope": "COLLECTION", "fields": [
+      { "fieldPath": "itemType", "order": "ASCENDING" },
+      { "fieldPath": "lastReviewedAt", "order": "DESCENDING" }
+    ] },
+    { "collectionGroup": "reviewItems", "queryScope": "COLLECTION", "fields": [
+      { "fieldPath": "itemType", "order": "ASCENDING" },
+      { "fieldPath": "level", "order": "ASCENDING" }
+    ] }
+  ],
+  "fieldOverrides": []
+}

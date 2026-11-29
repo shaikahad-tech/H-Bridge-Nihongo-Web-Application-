@@ -1,0 +1,275 @@
+/**
+ * N4 情報検索 — about 400字 (accepted 320–480) of structured material, two
+ * questions each, spaced between phrases. Every question combines at least
+ * two conditions. One per mock section.
+ * Original AI drafts awaiting editorial sign-off.
+ */
+import { cell, gloss, heading, item, no, para, passage, q, table, yes } from "../helpers";
+
+export const N4_INFO = [
+  passage({
+    slug: "n4-info-01-sports-centre-classes",
+    level: "N4",
+    format: "info",
+    mock: 1,
+    title: "Spring classes at the sports centre",
+    titleJa: "スポーツセンターの　教室[きょうしつ]",
+    purpose: "Use a sports centre's class list to choose a class and work out the fee.",
+    genre: "guide",
+    segments: [
+      heading("みなみスポーツセンター　春[はる]の　教室[きょうしつ]", "Minami Sports Centre — spring classes"),
+      para("4月[がつ]から　6月[がつ]までの　3か月[げつ]の　教室[きょうしつ]です。", "Classes run for three months, April to June."),
+      table({
+        columns: [cell("教室[きょうしつ]", "Class"), cell("日[ひ]・時間[じかん]", "Day and time"), cell("入[はい]れる　人[ひと]", "Who can join"), cell("1か月[げつ]の　料金[りょうきん]", "Fee per month")],
+        rows: [
+          [cell("水泳[すいえい]（子[こ]ども）", "Swimming (children)"), cell("火曜日[かようび]　18:00〜19:00", "Tue 18:00–19:00"), cell("小学生[しょうがくせい]", "Primary-school children"), cell("2,000円[えん]", "2,000 yen")],
+          [cell("水泳[すいえい]（大人[おとな]）", "Swimming (adults)"), cell("木曜日[もくようび]　19:00〜20:30", "Thu 19:00–20:30"), cell("16さい　以上[いじょう]", "16 and over"), cell("3,500円[えん]", "3,500 yen")],
+          [cell("ヨガ", "Yoga"), cell("土曜日[どようび]　10:00〜11:00", "Sat 10:00–11:00"), cell("16さい　以上[いじょう]", "16 and over"), cell("3,000円[えん]", "3,000 yen")],
+          [cell("テニス", "Tennis"), cell("日曜日[にちようび]　9:00〜11:00", "Sun 9:00–11:00"), cell("中学生[ちゅうがくせい]　以上[いじょう]", "Junior high and over"), cell("4,000円[えん]", "4,000 yen")],
+          [cell("ダンス", "Dance"), cell("水曜日[すいようび]　17:00〜18:00", "Wed 17:00–18:00"), cell("小学生[しょうがくせい]・中学生[ちゅうがくせい]", "Primary and junior high"), cell("2,500円[えん]", "2,500 yen")],
+        ],
+        rowHeaders: true,
+      }),
+      item("はじめに、3か月[げつ]分[ぶん]の　料金[りょうきん]を　はらって　ください。", "Please pay three months' fees at the start."),
+      item("センターの　会員[かいいん]は、料金[りょうきん]が　1か月[げつ]　500円[えん]　安[やす]く　なります。", "Centre members pay 500 yen less per month."),
+      item("テニスの　ラケットは　センターで　かす　ことも　できます（1回[かい]　200円[えん]）。", "Tennis rackets can also be rented at the centre (200 yen a time)."),
+      item("水泳[すいえい]の　教室[きょうしつ]では、ぼうしが　必要[ひつよう]です。ヨガと　ダンスは、動[うご]きやすい　服[ふく]で　来[き]て　ください。", "Swimming caps are needed in the swimming classes. For yoga and dance, please come in clothes that are easy to move in."),
+      item("5月[がつ]3日[か]から　5日[か]までは、どの　教室[きょうしつ]も　休[やす]みです。", "All classes are off from 3 to 5 May."),
+      item("3月[がつ]25日[にち]までに、受付[うけつけ]か　電話[でんわ]で　申[もう]し込[こ]んで　ください。", "Apply at reception or by phone by 25 March."),
+    ],
+    questions: [
+      q(
+        "q1",
+        "condition",
+        "高校生[こうこうせい]の　ジョンさん（17さい）は、週末[しゅうまつ]に　運動[うんどう]を　したいです。でも、日曜日[にちようび]は　アルバイトが　あります。ジョンさんが　入[はい]れる　教室[きょうしつ]は　どれですか。",
+        [
+          no("テニス", "Tennis is on Sunday, when John works."),
+          yes("ヨガ", "Right: Saturday morning, for people aged 16 and over."),
+          no("水泳[すいえい]（大人[おとな]）", "It is on Thursday evening, not at the weekend."),
+          no("ダンス", "Dance is on Wednesday and only for primary and junior-high pupils."),
+        ],
+        [{ cell: [2, 1] }, { cell: [2, 2] }],
+        "The weekend classes are yoga (Saturday) and tennis (Sunday); John works on Sundays, and at 17 he can join yoga.",
+      ),
+      q(
+        "q2",
+        "condition",
+        "センターの　会員[かいいん]の　田中[たなか]さんは、水泳[すいえい]（大人[おとな]）の　教室[きょうしつ]に　入[はい]ります。はじめに　いくら　はらいますか。",
+        [
+          no("3,000円[えん]", "That is one month's fee for a member; three months are paid at the start."),
+          no("3,500円[えん]", "That is one month at the full price."),
+          no("10,500円[えん]", "That is three months at the full price; members pay 500 yen less a month."),
+          yes("9,000円[えん]", "Right: (3,500 − 500) × 3 months = 9,000 yen."),
+        ],
+        [{ cell: [1, 3] }, { quote: "センターの　会員は、料金が　1か月　500円　安く　なります" }, { quote: "はじめに、3か月分の　料金を　はらって　ください" }],
+        "A member pays 3,000 yen a month for adult swimming, and three months are paid at the start: 9,000 yen.",
+      ),
+    ],
+    glossary: [
+      gloss("料金", "りょうきん", "fee; charge"),
+      gloss("会員", "かいいん", "member"),
+      gloss("小学生", "しょうがくせい", "primary-school child"),
+      gloss("中学生", "ちゅうがくせい", "junior-high-school student"),
+      gloss("申し込む", "もうしこむ", "to apply; to sign up"),
+    ],
+  }),
+
+  passage({
+    slug: "n4-info-02-museum-bus",
+    level: "N4",
+    format: "info",
+    mock: 2,
+    title: "The bus to the art museum",
+    titleJa: "美術館[びじゅつかん]へ　行[い]く　バス",
+    purpose: "Use a bus timetable and fare list to choose a bus and work out a family's fare.",
+    genre: "guide",
+    segments: [
+      heading("さくら駅[えき]から　市[し]の　美術館[びじゅつかん]へ　行[い]く　バス", "Buses from Sakura Station to the city art museum"),
+      para("駅[えき]の　3番[ばん]の　バスのりばから　乗[の]って　ください。美術館[びじゅつかん]まで　25分[ふん]ぐらい　かかります。", "Board at bus stop 3 at the station. It takes about 25 minutes to the museum."),
+      table({
+        columns: [cell("さくら駅[えき]を　出[で]る　時間[じかん]", "Leaves Sakura Station"), cell("美術館[びじゅつかん]に　着[つ]く　時間[じかん]", "Arrives at the museum"), cell("走[はし]る　日[ひ]", "Runs on")],
+        rows: [
+          [cell("8:40"), cell("9:05"), cell("毎日[まいにち]", "Every day")],
+          [cell("9:10"), cell("9:35"), cell("月曜日[げつようび]〜金曜日[きんようび]", "Mon–Fri")],
+          [cell("9:30"), cell("9:55"), cell("毎日[まいにち]", "Every day")],
+          [cell("10:00"), cell("10:25"), cell("土曜日[どようび]・日曜日[にちようび]", "Sat, Sun")],
+          [cell("10:20"), cell("10:45"), cell("毎日[まいにち]", "Every day")],
+        ],
+      }),
+      item("美術館[びじゅつかん]は　朝[あさ]　10時[じ]に　開[ひら]きます。月曜日[げつようび]は　休[やす]みです。", "The museum opens at 10 a.m. It is closed on Mondays."),
+      item("バスの　料金[りょうきん]：大人[おとな]　250円[えん]、小学生[しょうがくせい]　130円[えん]。小学生[しょうがくせい]より　小[ちい]さい　子[こ]どもは、お金[かね]は　いりません。", "Fares: adults 250 yen, primary-school children 130 yen. Younger children ride free."),
+      item("バスの　料金[りょうきん]は、バスを　おりる　ときに　はらって　ください。", "Pay the fare when you get off the bus."),
+      item("土曜日[どようび]と　日曜日[にちようび]は　道[みち]が　こむので、バスが　10分[ぷん]ぐらい　おくれる　ことが　あります。", "On Saturdays and Sundays the roads are busy, so buses may be about 10 minutes late."),
+      item("美術館[びじゅつかん]の　入[い]り口[ぐち]で、大人[おとな]は　500円[えん]、高校生[こうこうせい]と　大学生[だいがくせい]は　300円[えん]　はらいます。中学生[ちゅうがくせい]より　下[した]の　子[こ]どもは、お金[かね]は　いりません。", "At the museum entrance adults pay 500 yen, and high-school and university students 300 yen. Children of junior-high age and under go in free."),
+      item("帰[かえ]りの　バスは、美術館[びじゅつかん]の　前[まえ]から　1時間[じかん]に　2本[ほん]　出[で]て　います。", "Return buses leave from in front of the museum twice an hour."),
+    ],
+    questions: [
+      q(
+        "q1",
+        "condition",
+        "マリアさんは　土曜日[どようび]に　美術館[びじゅつかん]へ　行[い]きます。美術館[びじゅつかん]が　開[ひら]く　10時[じ]までに　かならず　着[つ]きたいです。どの　バスに　乗[の]りますか。",
+        [
+          yes("8:40の　バス", "Right: on Saturdays a bus may be 10 minutes late — the 8:40 still arrives well before 10."),
+          no("9:10の　バス", "The 9:10 runs only Monday to Friday."),
+          no("9:30の　バス", "It arrives at 9:55, but on a Saturday it may be 10 minutes late — after 10."),
+          no("10:00の　バス", "It arrives at 10:25, after the museum opens."),
+        ],
+        [{ cell: [0, 0] }, { cell: [1, 2] }, { quote: "バスが　10分ぐらい　おくれる　ことが　あります" }],
+        "On Saturday the 9:10 doesn't run and the 9:30 may arrive after 10, so the 8:40 is the one that surely arrives in time.",
+      ),
+      q(
+        "q2",
+        "condition",
+        "大人[おとな]　二人[ふたり]と、小学生[しょうがくせい]　一人[ひとり]と、4さいの　子[こ]ども　一人[ひとり]で　バスに　乗[の]ります。バスの　料金[りょうきん]は　ぜんぶで　いくらですか。",
+        [
+          no("500円[えん]", "That leaves out the primary-school child."),
+          no("760円[えん]", "That charges the four-year-old as a primary-school child; younger children ride free."),
+          yes("630円[えん]", "Right: 250 × 2 + 130 + 0 = 630 yen."),
+          no("1,000円[えん]", "That charges everyone the adult fare."),
+        ],
+        [{ quote: "大人　250円" }, { quote: "小学生　130円" }, { quote: "小学生より　小さい　子どもは、お金は　いりません" }],
+        "Two adults (500 yen) plus one primary-school child (130 yen); the four-year-old is free: 630 yen.",
+      ),
+    ],
+    glossary: [
+      gloss("料金", "りょうきん", "fare; charge"),
+      gloss("小学生", "しょうがくせい", "primary-school child"),
+      gloss("中学生", "ちゅうがくせい", "junior-high-school student"),
+    ],
+  }),
+
+  passage({
+    slug: "n4-info-03-community-centre-rooms",
+    level: "N4",
+    format: "info",
+    mock: 3,
+    title: "Renting a room",
+    titleJa: "へやを　かります",
+    purpose: "Use a community centre's room list to choose a room and work out the cost.",
+    genre: "guide",
+    segments: [
+      heading("あおば公民館[こうみんかん]　へやを　かします", "Aoba Community Centre — rooms for hire"),
+      table({
+        columns: [cell("へや", "Room"), cell("何人[なんにん]まで", "Up to"), cell("できる　こと", "Use"), cell("1時間[じかん]の　料金[りょうきん]", "Fee per hour")],
+        rows: [
+          [cell("和室[わしつ]", "Japanese-style room"), cell("10人[にん]", "10 people"), cell("お茶[ちゃ]、生[い]け花[ばな]など", "Tea ceremony, flower arranging"), cell("400円[えん]", "400 yen")],
+          [cell("会議室[かいぎしつ]Ａ", "Meeting room A"), cell("20人[にん]", "20 people"), cell("会議[かいぎ]、勉強[べんきょう]", "Meetings, study"), cell("600円[えん]", "600 yen")],
+          [cell("会議室[かいぎしつ]Ｂ", "Meeting room B"), cell("40人[にん]", "40 people"), cell("会議[かいぎ]、勉強[べんきょう]", "Meetings, study"), cell("1,000円[えん]", "1,000 yen")],
+          [cell("音楽室[おんがくしつ]", "Music room"), cell("15人[にん]", "15 people"), cell("ピアノが　あります", "Has a piano"), cell("800円[えん]", "800 yen")],
+          [cell("料理室[りょうりしつ]", "Cooking room"), cell("20人[にん]", "20 people"), cell("料理[りょうり]", "Cooking"), cell("900円[えん]", "900 yen")],
+        ],
+        rowHeaders: true,
+      }),
+      item("公民館[こうみんかん]は　朝[あさ]　9時[じ]から　夜[よる]　9時[じ]まで　使[つか]えます。", "The centre can be used from 9 a.m. to 9 p.m."),
+      item("へやは　2時間[じかん]から　かりる　ことが　できます。", "Rooms are hired for two hours or more."),
+      item("夜[よる]　6時[じ]から　あとは、料金[りょうきん]が　1時間[じかん]　200円[えん]　高[たか]く　なります。", "From 6 p.m. the fee is 200 yen an hour higher."),
+      item("使[つか]う　日[ひ]の　1か月[げつ]前[まえ]から、電話[でんわ]で　予約[よやく]が　できます。", "Bookings can be made by phone from a month before."),
+      item("へやを　使[つか]う　前[まえ]に、受付[うけつけ]で　名前[なまえ]を　書[か]いて　ください。", "Please write your name at reception before using a room."),
+      item("使[つか]った　あとは、つくえと　いすを　きれいに　ならべて　ください。", "After use, please line the desks and chairs up neatly."),
+      item("ピアノを　使[つか]う　人[ひと]は、受付[うけつけ]で　かぎを　もらって　ください。", "If you use the piano, please collect the key at reception."),
+      item("料理室[りょうりしつ]の　ごみは、持[も]って　帰[かえ]って　ください。和室[わしつ]では、くつを　ぬいで　ください。", "Please take cooking-room rubbish home. Please take off your shoes in the Japanese-style room."),
+      item("月曜日[げつようび]は　公民館[こうみんかん]の　休[やす]みの　日[ひ]です。", "The centre is closed on Mondays."),
+    ],
+    questions: [
+      q(
+        "q1",
+        "condition",
+        "コーラスの　グループ　12人[にん]で、ピアノを　使[つか]って　歌[うた]の　練習[れんしゅう]を　したいです。どの　へやを　かりますか。",
+        [
+          no("会議室[かいぎしつ]Ａ", "It is big enough, but it has no piano."),
+          no("会議室[かいぎしつ]Ｂ", "It is big enough, but it has no piano."),
+          no("和室[わしつ]", "It holds only 10 people and has no piano."),
+          yes("音楽室[おんがくしつ]", "Right: up to 15 people, and it has a piano."),
+        ],
+        [{ cell: [3, 1] }, { cell: [3, 2] }],
+        "Only the music room has a piano, and it holds up to 15 — enough for 12.",
+      ),
+      q(
+        "q2",
+        "condition",
+        "土曜日[どようび]の　夜[よる]　6時[じ]から　8時[じ]まで、会議室[かいぎしつ]Ａを　かります。料金[りょうきん]は　いくらですか。",
+        [
+          no("1,200円[えん]", "That is the daytime fee; from 6 p.m. each hour costs 200 yen more."),
+          yes("1,600円[えん]", "Right: (600 + 200) × 2 hours = 1,600 yen."),
+          no("800円[えん]", "That is only one hour at the evening fee."),
+          no("2,000円[えん]", "That is meeting room B's daytime fee for two hours."),
+        ],
+        [{ cell: [1, 3] }, { quote: "夜　6時から　あとは、料金が　1時間　200円　高く　なります" }],
+        "Meeting room A is 600 yen an hour, 800 yen in the evening; two hours cost 1,600 yen.",
+      ),
+    ],
+    glossary: [
+      gloss("公民館", "こうみんかん", "community centre"),
+      gloss("料金", "りょうきん", "fee; charge"),
+      gloss("和室", "わしつ", "Japanese-style room"),
+      gloss("生け花", "いけばな", "flower arranging"),
+    ],
+  }),
+
+  passage({
+    slug: "n4-info-04-festival-helpers",
+    level: "N4",
+    format: "info",
+    mock: 4,
+    title: "Helpers wanted for the summer festival",
+    titleJa: "夏[なつ]の　祭[まつ]りの　手伝[てつだ]い",
+    purpose: "Use a notice asking for festival helpers to find a job someone can do and how to apply.",
+    genre: "notice",
+    segments: [
+      heading("みどり町[まち]　夏[なつ]の　祭[まつ]り　手伝[てつだ]って　くれる　人[ひと]を　さがして　います", "Midori Town summer festival — helpers wanted"),
+      para(
+        "8月[がつ]10日[か]（土[ど]）と　11日[にち]（日[にち]）に、みどり公園[こうえん]で　夏[なつ]の　祭[まつ]りが　あります。いっしょに　祭[まつ]りを　手伝[てつだ]って　くれませんか。",
+        "There is a summer festival in Midori Park on Saturday 10 and Sunday 11 August. Would you like to help us run it?",
+      ),
+      table({
+        columns: [cell("仕事[しごと]", "Job"), cell("日[ひ]", "Day"), cell("時間[じかん]", "Time"), cell("できる　人[ひと]", "Who can do it")],
+        rows: [
+          [cell("会場[かいじょう]の　じゅんび", "Setting up"), cell("10日[か]（土[ど]）", "Sat 10"), cell("9:00〜12:00"), cell("18さい　以上[いじょう]", "18 and over")],
+          [cell("子[こ]どもの　ゲームの　店[みせ]", "Children's game stall"), cell("10日[か]（土[ど]）・11日[にち]（日[にち]）", "Sat 10, Sun 11"), cell("14:00〜17:00"), cell("中学生[ちゅうがくせい]　以上[いじょう]", "Junior high and over")],
+          [cell("道[みち]の　案内[あんない]", "Showing the way"), cell("11日[にち]（日[にち]）", "Sun 11"), cell("10:00〜15:00"), cell("18さい　以上[いじょう]で、英語[えいご]が　話[はな]せる　人[ひと]", "18 and over, speaks English")],
+          [cell("会場[かいじょう]の　そうじ", "Clearing up"), cell("11日[にち]（日[にち]）", "Sun 11"), cell("18:00〜20:00"), cell("16さい　以上[いじょう]", "16 and over")],
+        ],
+        rowHeaders: true,
+      }),
+      item("手伝[てつだ]って　くれた　人[ひと]には、お弁当[べんとう]と　祭[まつ]りの　シャツを　あげます。", "Helpers get a packed lunch and a festival shirt."),
+      item("雨[あめ]の　日[ひ]も　祭[まつ]りは　あります。仕事[しごと]の　前[まえ]に、事務所[じむしょ]で　30分[ぷん]ぐらい　説明[せつめい]を　します。", "The festival goes ahead even if it rains. Before your job there is a briefing of about 30 minutes at the office."),
+      item("祭[まつ]りの　日[ひ]は、公園[こうえん]に　車[くるま]を　止[と]める　ことは　できません。", "On festival days you cannot park in the park."),
+      item("7月[がつ]31日[にち]までに、町[まち]の　事務所[じむしょ]へ　来[き]て、名前[なまえ]と　電話番号[でんわばんごう]を　書[か]いて　ください。", "By 31 July, come to the town office and write down your name and phone number."),
+      item("中学生[ちゅうがくせい]と　高校生[こうこうせい]は、家[いえ]の　人[ひと]の　サインが　必要[ひつよう]です。", "Junior-high and high-school students need a signature from a parent."),
+    ],
+    questions: [
+      q(
+        "q1",
+        "condition",
+        "高校[こうこう]1年生[ねんせい]の　ケンさん（16さい）は、土曜日[どようび]の　午後[ごご]だけ　手伝[てつだ]う　ことが　できます。ケンさんが　できる　仕事[しごと]は　どれですか。",
+        [
+          no("会場[かいじょう]の　じゅんび", "It is on Saturday morning, and it is for people aged 18 and over."),
+          no("道[みち]の　案内[あんない]", "It is on Sunday, for people aged 18 and over."),
+          yes("子[こ]どもの　ゲームの　店[みせ]", "Right: Saturday 14:00–17:00, for junior-high pupils and older."),
+          no("会場[かいじょう]の　そうじ", "Ken is old enough, but it is on Sunday evening."),
+        ],
+        [{ cell: [1, 1] }, { cell: [1, 2] }, { cell: [1, 3] }],
+        "Only the children's game stall is on Saturday afternoon and open to a 16-year-old.",
+      ),
+      q(
+        "q2",
+        "condition",
+        "ケンさんは　手伝[てつだ]いに　申[もう]し込[こ]みたいです。どう　しなければ　なりませんか。",
+        [
+          yes("7月[がつ]31日[にち]までに、家[いえ]の　人[ひと]の　サインを　もらって、事務所[じむしょ]へ　行[い]く。", "Right: apply at the town office by 31 July, and as a high-school student he needs a parent's signature."),
+          no("7月[がつ]31日[にち]までに、事務所[じむしょ]に　電話[でんわ]を　かける。", "Applications are made in person at the office, not by phone."),
+          no("祭[まつ]りの　日[ひ]に、公園[こうえん]で　名前[なまえ]を　書[か]く。", "Names are written at the town office by 31 July."),
+          no("家[いえ]の　人[ひと]と　いっしょに　シャツを　取[と]りに　行[い]く。", "The shirt is given to helpers; it isn't part of applying."),
+        ],
+        [{ quote: "7月31日までに、町の　事務所へ　来て、名前と　電話番号を　書いて　ください" }, { quote: "中学生と　高校生は、家の　人の　サインが　必要です" }],
+        "Two conditions apply to Ken: go to the town office by 31 July, and bring a parent's signature because he is in high school.",
+      ),
+    ],
+    glossary: [
+      gloss("祭り", "まつり", "festival"),
+      gloss("手伝い", "てつだい", "help; helping out"),
+      gloss("中学生", "ちゅうがくせい", "junior-high-school student"),
+      gloss("申し込む", "もうしこむ", "to apply; to sign up"),
+    ],
+  }),
+];

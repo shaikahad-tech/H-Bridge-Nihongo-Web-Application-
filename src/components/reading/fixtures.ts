@@ -1,0 +1,145 @@
+/**
+ * View-model fixtures for the reading UI tests (not used by the app).
+ */
+import type { AttemptResult, ReaderPassage } from "@/lib/reading/types";
+
+export function readerFixture(over: Partial<ReaderPassage> = {}): ReaderPassage {
+  return {
+    id: "p1",
+    slug: "n3-mid-90-test",
+    level: "N3",
+    format: "mid",
+    title: "Walking without a map",
+    titleJa: "地図[ちず]を見[み]ないで",
+    titleJaExam: "地図を見ないで",
+    purpose: "Read an essay and find out what the writer learned.",
+    genre: "essay",
+    parts: null,
+    charCount: 40,
+    questionCount: 2,
+    paceSeconds: 300,
+    version: 1,
+    draft: true,
+    preview: false,
+    segments: [
+      {
+        id: "s0",
+        index: 0,
+        kind: "paragraph",
+        part: null,
+        text: "先日[せんじつ]、地図[ちず]を見[み]ないで歩[ある]いた。古[ふる]い看板[かんばん]を見[み]た。",
+        textExam: "先日、地図を見ないで歩いた。古い看板[かんばん]を見た。",
+        translation: "The other day I walked without a map. I saw an old sign.",
+        table: null,
+        underlines: [],
+        tokens: [{ start: 3, end: 5, cell: null, lookup: 0 }],
+      },
+      {
+        id: "s1",
+        index: 1,
+        kind: "paragraph",
+        part: null,
+        text: "それは楽[たの]しかった。",
+        textExam: "それは楽しかった。",
+        translation: "That was fun.",
+        table: null,
+        underlines: [{ id: "u1", label: "①", start: 0, end: 2 }],
+        tokens: [],
+      },
+    ],
+    questions: [
+      {
+        id: "q1",
+        index: 0,
+        type: "reason",
+        prompt: "なぜ地図[ちず]を見[み]なかったか。",
+        promptExam: "なぜ地図を見なかったか。",
+        options: [
+          { id: "a1", text: "電池[でんち]が切[き]れたから", textExam: "電池[でんち]が切れたから" },
+          { id: "a2", text: "雨[あめ]だったから", textExam: "雨だったから" },
+          { id: "a3", text: "急[いそ]いでいたから", textExam: "急いでいたから" },
+          { id: "a4", text: "道[みち]を知[し]っていたから", textExam: "道を知っていたから" },
+        ],
+      },
+      {
+        id: "q2",
+        index: 1,
+        type: "reference",
+        prompt: "「①それ」とは何[なに]か。",
+        promptExam: "「①それ」とは何か。",
+        options: [
+          { id: "b1", text: "歩[ある]いたこと", textExam: "歩いたこと" },
+          { id: "b2", text: "地図[ちず]", textExam: "地図" },
+          { id: "b3", text: "看板[かんばん]", textExam: "看板[かんばん]" },
+          { id: "b4", text: "電池[でんち]", textExam: "電池[でんち]" },
+        ],
+      },
+    ],
+    glossary: [{ id: "g1", word: "看板", reading: "かんばん", meaning: "shop sign", noteJa: null, noteJaExam: null, vocabularyId: null }],
+    lookups: [{ base: "地図", reading: "ちず", vocabularyId: 7, meanings: ["map"], level: "N4", gloss: null }],
+    grammar: [],
+    history: { attempts: 0, best: null, lastAttemptId: null },
+    prev: null,
+    next: { slug: "n3-long-90-next", title: "Next", titleJa: "次[つぎ]", format: "long" },
+    furiganaDefault: true,
+    inReview: [],
+    ...over,
+  };
+}
+
+export function resultFixture(over: Partial<AttemptResult> = {}): AttemptResult {
+  const fb = (s: string) => `${s} — feedback that explains this option.`;
+  return {
+    attemptId: "att1",
+    slug: "n3-mid-90-test",
+    mode: "study",
+    correct: 1,
+    total: 2,
+    seconds: 240,
+    chars: 40,
+    cpm: 10,
+    paceSeconds: 300,
+    paceCpm: 8,
+    timerMode: null,
+    overTime: false,
+    finishedAt: "2026-10-07T12:00:00.000Z",
+    outdated: false,
+    questions: [
+      {
+        id: "q1",
+        index: 0,
+        type: "reason",
+        prompt: "なぜ地図[ちず]を見[み]なかったか。",
+        chosenId: "a1",
+        correctId: "a1",
+        correct: true,
+        explanation: "The battery died, so there was no map.",
+        options: [
+          { id: "a1", text: "電池[でんち]が切[き]れたから", feedback: fb("Right"), isCorrect: true },
+          { id: "a2", text: "雨[あめ]だったから", feedback: fb("Rain"), isCorrect: false },
+          { id: "a3", text: "急[いそ]いでいたから", feedback: fb("Hurry"), isCorrect: false },
+          { id: "a4", text: "道[みち]を知[し]っていたから", feedback: fb("Knew the way"), isCorrect: false },
+        ],
+        proofs: [{ segmentIndex: 0, start: 0, end: 13, row: null, col: null }],
+      },
+      {
+        id: "q2",
+        index: 1,
+        type: "reference",
+        prompt: "「①それ」とは何[なに]か。",
+        chosenId: "b2",
+        correctId: "b1",
+        correct: false,
+        explanation: "それ points back to the walk.",
+        options: [
+          { id: "b1", text: "歩[ある]いたこと", feedback: fb("The walk"), isCorrect: true },
+          { id: "b2", text: "地図[ちず]", feedback: fb("The map"), isCorrect: false },
+          { id: "b3", text: "看板[かんばん]", feedback: fb("The sign"), isCorrect: false },
+          { id: "b4", text: "電池[でんち]", feedback: fb("The battery"), isCorrect: false },
+        ],
+        proofs: [{ segmentIndex: 1, start: 0, end: 2, row: null, col: null }],
+      },
+    ],
+    ...over,
+  };
+}

@@ -1,0 +1,2595 @@
+{
+  "release": true,
+  "levels": [
+    {
+      "level": "N5",
+      "passages": 20,
+      "questions": 25,
+      "reviewed": 0,
+      "completeMockSets": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "formats": [
+        {
+          "format": "short",
+          "passages": 10,
+          "practicePassages": 2
+        },
+        {
+          "format": "mid",
+          "passages": 5,
+          "practicePassages": 1
+        },
+        {
+          "format": "info",
+          "passages": 5,
+          "practicePassages": 1
+        }
+      ]
+    },
+    {
+      "level": "N4",
+      "passages": 24,
+      "questions": 37,
+      "reviewed": 0,
+      "completeMockSets": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "formats": [
+        {
+          "format": "short",
+          "passages": 14,
+          "practicePassages": 2
+        },
+        {
+          "format": "mid",
+          "passages": 5,
+          "practicePassages": 1
+        },
+        {
+          "format": "info",
+          "passages": 5,
+          "practicePassages": 1
+        }
+      ]
+    },
+    {
+      "level": "N3",
+      "passages": 37,
+      "questions": 72,
+      "reviewed": 0,
+      "completeMockSets": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "formats": [
+        {
+          "format": "short",
+          "passages": 18,
+          "practicePassages": 2
+        },
+        {
+          "format": "mid",
+          "passages": 9,
+          "practicePassages": 1
+        },
+        {
+          "format": "long",
+          "passages": 5,
+          "practicePassages": 1
+        },
+        {
+          "format": "info",
+          "passages": 5,
+          "practicePassages": 1
+        }
+      ]
+    },
+    {
+      "level": "N2",
+      "passages": 39,
+      "questions": 73,
+      "reviewed": 0,
+      "completeMockSets": [
+        1,
+        2,
+        3
+      ],
+      "formats": [
+        {
+          "format": "short",
+          "passages": 17,
+          "practicePassages": 2
+        },
+        {
+          "format": "mid",
+          "passages": 10,
+          "practicePassages": 1
+        },
+        {
+          "format": "integrated",
+          "passages": 4,
+          "practicePassages": 1
+        },
+        {
+          "format": "thematic",
+          "passages": 4,
+          "practicePassages": 1
+        },
+        {
+          "format": "info",
+          "passages": 4,
+          "practicePassages": 1
+        }
+      ]
+    },
+    {
+      "level": "N1",
+      "passages": 40,
+      "questions": 91,
+      "reviewed": 0,
+      "completeMockSets": [
+        1,
+        2,
+        3
+      ],
+      "formats": [
+        {
+          "format": "short",
+          "passages": 14,
+          "practicePassages": 2
+        },
+        {
+          "format": "mid",
+          "passages": 10,
+          "practicePassages": 1
+        },
+        {
+          "format": "long",
+          "passages": 4,
+          "practicePassages": 1
+        },
+        {
+          "format": "integrated",
+          "passages": 4,
+          "practicePassages": 1
+        },
+        {
+          "format": "thematic",
+          "passages": 4,
+          "practicePassages": 1
+        },
+        {
+          "format": "info",
+          "passages": 4,
+          "practicePassages": 1
+        }
+      ]
+    }
+  ],
+  "issues": [
+    {
+      "severity": "warning",
+      "code": "vocab.unresolved",
+      "message": "kana phrases with no word found (check the level by hand; no lookup is offered): ゆうこへ",
+      "slug": "n5-short-01-note-from-mum",
+      "level": "N5"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n5-short-01-note-from-mum",
+      "level": "N5"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unresolved",
+      "message": "kana phrases with no word found (check the level by hand; no lookup is offered): けんた",
+      "slug": "n5-short-02-film-tomorrow",
+      "level": "N5"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n5-short-02-film-tomorrow",
+      "level": "N5"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n5-short-03-classroom-change",
+      "level": "N5"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n5-short-04-cold-day",
+      "level": "N5"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n5-short-05-shop-closed",
+      "level": "N5"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n5-short-06-party-saturday",
+      "level": "N5"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n5-short-07-my-room",
+      "level": "N5"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n5-short-08-homework-box",
+      "level": "N5"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n5-mid-01-public-bath",
+      "level": "N5"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n5-mid-02-family-mountain",
+      "level": "N5"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unresolved",
+      "message": "kana phrases with no word found (check the level by hand; no lookup is offered): フランスの",
+      "slug": "n5-mid-03-cooking-class",
+      "level": "N5"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n5-mid-03-cooking-class",
+      "level": "N5"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unresolved",
+      "message": "kana phrases with no word found (check the level by hand; no lookup is offered): ありがとうございました なつまつりです なつまつりを",
+      "slug": "n5-mid-04-thank-you-letter",
+      "level": "N5"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n5-mid-04-thank-you-letter",
+      "level": "N5"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unresolved",
+      "message": "kana phrases with no word found (check the level by hand; no lookup is offered): モモ",
+      "slug": "n5-info-01-cafe-lunch",
+      "level": "N5"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n5-info-01-cafe-lunch",
+      "level": "N5"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unresolved",
+      "message": "kana phrases with no word found (check the level by hand; no lookup is offered): えほんの むかしばなし おりがみ むかしばなしと おりがみは",
+      "slug": "n5-info-02-library-events",
+      "level": "N5"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n5-info-02-library-events",
+      "level": "N5"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n5-info-03-city-pool",
+      "level": "N5"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unresolved",
+      "message": "kana phrases with no word found (check the level by hand; no lookup is offered): マルイ",
+      "slug": "n5-info-04-supermarket-sale",
+      "level": "N5"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n5-info-04-supermarket-sale",
+      "level": "N5"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n4-short-01-borrowed-umbrella",
+      "level": "N4"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n4-short-02-practice-moved",
+      "level": "N4"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n4-short-03-rubbish-days",
+      "level": "N4"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n4-short-04-morning-run",
+      "level": "N4"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): お待ち",
+      "slug": "n4-short-05-reserved-book",
+      "level": "N4"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n4-short-05-reserved-book",
+      "level": "N4"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n4-short-06-kanji-test",
+      "level": "N4"
+    },
+    {
+      "severity": "warning",
+      "code": "reading.check",
+      "message": "q.0.0: reading あ — the analyzer reads ひら; confirm",
+      "slug": "n4-short-07-new-bakery",
+      "level": "N4"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n4-short-07-new-bakery",
+      "level": "N4"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n4-short-08-found-wallet",
+      "level": "N4"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 北口 本屋",
+      "slug": "n4-short-09-new-flat",
+      "level": "N4"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unresolved",
+      "message": "kana phrases with no word found (check the level by hand; no lookup is offered): ともこ",
+      "slug": "n4-short-09-new-flat",
+      "level": "N4"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n4-short-09-new-flat",
+      "level": "N4"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n4-short-10-fathers-cooking",
+      "level": "N4"
+    },
+    {
+      "severity": "warning",
+      "code": "reading.check",
+      "message": "1: reading あ — the analyzer reads ひら; confirm",
+      "slug": "n4-short-11-new-year-hours",
+      "level": "N4"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n4-short-11-new-year-hours",
+      "level": "N4"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n4-short-12-watering-flowers",
+      "level": "N4"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unresolved",
+      "message": "kana phrases with no word found (check the level by hand; no lookup is offered): どんな",
+      "slug": "n4-mid-01-learning-to-ride",
+      "level": "N4"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n4-mid-01-learning-to-ride",
+      "level": "N4"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n4-mid-02-first-part-time-job",
+      "level": "N4"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unresolved",
+      "message": "kana phrases with no word found (check the level by hand; no lookup is offered): ないし ゆっくり",
+      "slug": "n4-mid-03-letters-to-grandmother",
+      "level": "N4"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n4-mid-03-letters-to-grandmother",
+      "level": "N4"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 高山 作り方",
+      "slug": "n4-mid-04-morning-market",
+      "level": "N4"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unresolved",
+      "message": "kana phrases with no word found (check the level by hand; no lookup is offered): わたしたちは つけものや りんごを りんごより どんな りんごに すっぱかった つけものを",
+      "slug": "n4-mid-04-morning-market",
+      "level": "N4"
+    },
+    {
+      "severity": "warning",
+      "code": "reading.check",
+      "message": "0: reading たかやま — the analyzer reads こうざん; confirm",
+      "slug": "n4-mid-04-morning-market",
+      "level": "N4"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n4-mid-04-morning-market",
+      "level": "N4"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 週末",
+      "slug": "n4-info-01-sports-centre-classes",
+      "level": "N4"
+    },
+    {
+      "severity": "warning",
+      "code": "reading.check",
+      "message": "2.h.2: reading はい — the analyzer reads い; confirm",
+      "slug": "n4-info-01-sports-centre-classes",
+      "level": "N4"
+    },
+    {
+      "severity": "warning",
+      "code": "reading.check",
+      "message": "q.0: reading はい — the analyzer reads い; confirm",
+      "slug": "n4-info-01-sports-centre-classes",
+      "level": "N4"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n4-info-01-sports-centre-classes",
+      "level": "N4"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n4-info-02-museum-bus",
+      "level": "N4"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n4-info-03-community-centre-rooms",
+      "level": "N4"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n4-info-04-festival-helpers",
+      "level": "N4"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 社員 皆様 社内 山田",
+      "slug": "n3-short-01-meeting-room",
+      "level": "N3"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n3-short-01-meeting-room",
+      "level": "N3"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 皆様",
+      "slug": "n3-short-02-water-stop",
+      "level": "N3"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n3-short-02-water-stop",
+      "level": "N3"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 書き方 山下",
+      "slug": "n3-short-03-class-cancelled",
+      "level": "N3"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n3-short-03-class-cancelled",
+      "level": "N3"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n3-short-04-phone-message",
+      "level": "N3"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 持ち歩く 本当に めくる 古く",
+      "slug": "n3-short-05-paper-books",
+      "level": "N3"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n3-short-05-paper-books",
+      "level": "N3"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 毎回",
+      "slug": "n3-short-06-point-card",
+      "level": "N3"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n3-short-06-point-card",
+      "level": "N3"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): もったいない もう少し",
+      "slug": "n3-short-07-walking-to-work",
+      "level": "N3"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n3-short-07-walking-to-work",
+      "level": "N3"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): どおり ない",
+      "slug": "n3-short-08-self-checkout",
+      "level": "N3"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n3-short-08-self-checkout",
+      "level": "N3"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 北口",
+      "slug": "n3-short-09-barbecue",
+      "level": "N3"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n3-short-09-barbecue",
+      "level": "N3"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): それなのに 当たり前",
+      "slug": "n3-short-10-thank-you",
+      "level": "N3"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n3-short-10-thank-you",
+      "level": "N3"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 朝食 お客様 どおり",
+      "slug": "n3-short-11-breakfast-room",
+      "level": "N3"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n3-short-11-breakfast-room",
+      "level": "N3"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): ばらばら 皿洗い",
+      "slug": "n3-short-12-chores",
+      "level": "N3"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n3-short-12-chores",
+      "level": "N3"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 本日 持ち帰る",
+      "slug": "n3-short-13-missed-delivery",
+      "level": "N3"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n3-short-13-missed-delivery",
+      "level": "N3"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 手書き 顔",
+      "slug": "n3-short-14-new-year-cards",
+      "level": "N3"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n3-short-14-new-year-cards",
+      "level": "N3"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): まずは",
+      "slug": "n3-short-15-tennis-club",
+      "level": "N3"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n3-short-15-tennis-club",
+      "level": "N3"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): すっきり",
+      "slug": "n3-short-16-phone-in-bed",
+      "level": "N3"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n3-short-16-phone-in-bed",
+      "level": "N3"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 画面 迷う 気がつく",
+      "slug": "n3-mid-01-without-a-map",
+      "level": "N3"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n3-mid-01-without-a-map",
+      "level": "N3"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): きちんと ところが 使い切る ない どんな",
+      "slug": "n3-mid-02-grandmother-keeps-things",
+      "level": "N3"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n3-mid-02-grandmother-keeps-things",
+      "level": "N3"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): ない",
+      "slug": "n3-mid-03-osaki-ni",
+      "level": "N3"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n3-mid-03-osaki-ni",
+      "level": "N3"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): ない 買い方 どんな 並べ方 表れる",
+      "slug": "n3-mid-04-by-the-register",
+      "level": "N3"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n3-mid-04-by-the-register",
+      "level": "N3"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 人前 ずっと 何より どんな",
+      "slug": "n3-mid-05-choir",
+      "level": "N3"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n3-mid-05-choir",
+      "level": "N3"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 半年 どんな ない ところが 本当に",
+      "slug": "n3-mid-06-the-dog",
+      "level": "N3"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n3-mid-06-the-dog",
+      "level": "N3"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 多く 携帯 たって 気がつく ない",
+      "slug": "n3-mid-07-lost-property",
+      "level": "N3"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n3-mid-07-lost-property",
+      "level": "N3"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 駅前 本屋 それなのに 並べ方",
+      "slug": "n3-mid-08-small-bookshop",
+      "level": "N3"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n3-mid-08-small-bookshop",
+      "level": "N3"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 駅前 ない ゆっくり ところが 空き缶 こんなに 気がつく 温かい どういう",
+      "slug": "n3-long-01-litter-picking",
+      "level": "N3"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n3-long-01-litter-picking",
+      "level": "N3"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 駅前 待たす 気がつく 顔 どういう 次に ずっと",
+      "slug": "n3-long-02-restaurant-notebook",
+      "level": "N3"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n3-long-02-restaurant-notebook",
+      "level": "N3"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 顔 ところが 半年 大雨 見かける 助け合う どんな",
+      "slug": "n3-long-03-small-town",
+      "level": "N3"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n3-long-03-small-town",
+      "level": "N3"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 当たり前 そういう ところが 終わらせる 考え方",
+      "slug": "n3-long-04-being-on-time",
+      "level": "N3"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n3-long-04-being-on-time",
+      "level": "N3"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 英会話 市内 中学生 お返し",
+      "slug": "n3-info-01-autumn-classes",
+      "level": "N3"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n3-info-01-autumn-classes",
+      "level": "N3"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 週末",
+      "slug": "n3-info-02-sports-club",
+      "level": "N3"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n3-info-02-sports-club",
+      "level": "N3"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 東口 何時",
+      "slug": "n3-info-03-airport-bus",
+      "level": "N3"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n3-info-03-airport-bus",
+      "level": "N3"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): おすすめ ぴったり 青葉 分",
+      "slug": "n3-info-04-flats",
+      "level": "N3"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n3-info-04-flats",
+      "level": "N3"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 社員 各位 経理 社内 画像 添付 原本 ない",
+      "slug": "n2-short-01-expense-claims",
+      "level": "N2"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n2-short-01-expense-claims",
+      "level": "N2"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 当たり前 入力 翌日 買い方",
+      "slug": "n2-short-02-bookshop-shelves",
+      "level": "N2"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n2-short-02-bookshop-shelves",
+      "level": "N2"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 入居 皆様 点検 下記 洗面 一部 不在 お預け 係員 立ち会う 申し出る",
+      "slug": "n2-short-03-drain-inspection",
+      "level": "N2"
+    },
+    {
+      "severity": "warning",
+      "code": "reading.check",
+      "message": "1: reading せんめんじょ — the analyzer reads せんめんしょ; confirm",
+      "slug": "n2-short-03-drain-inspection",
+      "level": "N2"
+    },
+    {
+      "severity": "warning",
+      "code": "reading.check",
+      "message": "1: reading ひとへや — the analyzer reads いちぶや; confirm",
+      "slug": "n2-short-03-drain-inspection",
+      "level": "N2"
+    },
+    {
+      "severity": "warning",
+      "code": "reading.check",
+      "message": "1: reading あず — the analyzer reads あづ; confirm",
+      "slug": "n2-short-03-drain-inspection",
+      "level": "N2"
+    },
+    {
+      "severity": "warning",
+      "code": "reading.check",
+      "message": "1: reading あず — the analyzer reads あづ; confirm",
+      "slug": "n2-short-03-drain-inspection",
+      "level": "N2"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n2-short-03-drain-inspection",
+      "level": "N2"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 新人 ところが 後で ない",
+      "slug": "n2-short-04-asking-questions",
+      "level": "N2"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n2-short-04-asking-questions",
+      "level": "N2"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): お客様 各位 弊社 一部 付け根 下記 ない",
+      "slug": "n2-short-05-kettle-recall",
+      "level": "N2"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n2-short-05-kettle-recall",
+      "level": "N2"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 後で 検索 当然 手書き 読み返す",
+      "slug": "n2-short-06-handwritten-notes",
+      "level": "N2"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n2-short-06-handwritten-notes",
+      "level": "N2"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 株式会社 商事 件 終日 社外 翌週",
+      "slug": "n2-short-07-another-date",
+      "level": "N2"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n2-short-07-another-date",
+      "level": "N2"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 使い方 距離",
+      "slug": "n2-short-08-politeness-and-distance",
+      "level": "N2"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n2-short-08-politeness-and-distance",
+      "level": "N2"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 点検 後期 履修 登録 翌朝 教務",
+      "slug": "n2-short-09-registration-deadline",
+      "level": "N2"
+    },
+    {
+      "severity": "warning",
+      "code": "reading.check",
+      "message": "q.0.2: reading いちにちじゅう — the analyzer reads いちにちちゅう; confirm",
+      "slug": "n2-short-09-registration-deadline",
+      "level": "N2"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n2-short-09-registration-deadline",
+      "level": "N2"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 待たす もったいない そうした 待ち時間 ぼんやり 考え事 そういう 空白",
+      "slug": "n2-short-10-waiting-time",
+      "level": "N2"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n2-short-10-waiting-time",
+      "level": "N2"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 各位 納期 当初 一部 ない お送り",
+      "slug": "n2-short-11-translation-deadline",
+      "level": "N2"
+    },
+    {
+      "severity": "warning",
+      "code": "kanji.density",
+      "message": "13 of 39 kanji words are above N2 (they get furigana in Exam mode; consider kana or easier words)",
+      "slug": "n2-short-11-translation-deadline",
+      "level": "N2"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n2-short-11-translation-deadline",
+      "level": "N2"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 動画 おすすめ 表示 心地よい ときには",
+      "slug": "n2-short-12-recommendations",
+      "level": "N2"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n2-short-12-recommendations",
+      "level": "N2"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 皆様 年末年始 休館 返却 傷む 開館 お返し",
+      "slug": "n2-short-13-library-closure",
+      "level": "N2"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n2-short-13-library-closure",
+      "level": "N2"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): ない 証拠 互いに ある程度 受け入れる",
+      "slug": "n2-short-14-children-in-the-park",
+      "level": "N2"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n2-short-14-children-in-the-park",
+      "level": "N2"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): せっかち どんな ずっと 前向き どういう",
+      "slug": "n2-short-15-two-sides",
+      "level": "N2"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n2-short-15-two-sides",
+      "level": "N2"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 職場 在宅 勤務 顔 そのもの 成果 部署 そもそも どんな 助け 共有 そうした 切り捨てる",
+      "slug": "n2-mid-01-small-talk",
+      "level": "N2"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n2-mid-01-small-talk",
+      "level": "N2"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 賞味 迷う 見た目 ない 生 傷む つまり 表示 そうした 第一歩 もったいない",
+      "slug": "n2-mid-02-best-before",
+      "level": "N2"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n2-mid-02-best-before",
+      "level": "N2"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 仕事場 きちんと どんなに 研ぐ 包丁 切れ味 切り口 そのまま 表れる 向き合う どんな 買い替える ない 出来",
+      "slug": "n2-mid-03-fathers-tools",
+      "level": "N2"
+    },
+    {
+      "severity": "warning",
+      "code": "reading.check",
+      "message": "2: reading りょうりにん — the analyzer reads りょうりじん; confirm",
+      "slug": "n2-mid-03-fathers-tools",
+      "level": "N2"
+    },
+    {
+      "severity": "warning",
+      "code": "reading.check",
+      "message": "q.2: reading りょうりにん — the analyzer reads りょうりじん; confirm",
+      "slug": "n2-mid-03-fathers-tools",
+      "level": "N2"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n2-mid-03-fathers-tools",
+      "level": "N2"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 多く ゆっくり 動き 心地よい どんな 一文",
+      "slug": "n2-mid-04-reading-slowly",
+      "level": "N2"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n2-mid-04-reading-slowly",
+      "level": "N2"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 多く 在宅 勤務 導入 自宅 社員 すれ違う 立ち話 議題 こうした 画面 ない 部署 生かす 欠く 知り合う 取り組み",
+      "slug": "n2-mid-05-chance-conversations",
+      "level": "N2"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n2-mid-05-chance-conversations",
+      "level": "N2"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): ずっと 半年 ところが つまずく 振り返る ない",
+      "slug": "n2-mid-06-piano-at-forty",
+      "level": "N2"
+    },
+    {
+      "severity": "warning",
+      "code": "reading.check",
+      "message": "1: reading ひ — the analyzer reads はじ; confirm",
+      "slug": "n2-mid-06-piano-at-forty",
+      "level": "N2"
+    },
+    {
+      "severity": "warning",
+      "code": "reading.check",
+      "message": "2: reading ひ — the analyzer reads はじ; confirm",
+      "slug": "n2-mid-06-piano-at-forty",
+      "level": "N2"
+    },
+    {
+      "severity": "warning",
+      "code": "reading.check",
+      "message": "q.1.0: reading ひ — the analyzer reads はじ; confirm",
+      "slug": "n2-mid-06-piano-at-forty",
+      "level": "N2"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n2-mid-06-piano-at-forty",
+      "level": "N2"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): ところが 駅前 煮物 主人 後で 多く ときには",
+      "slug": "n2-mid-07-ratings",
+      "level": "N2"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n2-mid-07-ratings",
+      "level": "N2"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 察す 職場 やり方 乱す 発言 無用 対立 役立つ 本当 賛成 進め方",
+      "slug": "n2-mid-08-reading-the-air",
+      "level": "N2"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n2-mid-08-reading-the-air",
+      "level": "N2"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 多く 駆けつける 何より 尊い 大雨 現地 それなのに 大量 置き場 支援 本当に 役立つ 第一歩 ない",
+      "slug": "n2-mid-09-helping-after-disasters",
+      "level": "N2"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n2-mid-09-helping-after-disasters",
+      "level": "N2"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 賛成 使い ある程度 使い方 ない 緊急 それなら 通話 携帯 動画 やり取り 巻き込む 役立つ 不公平",
+      "slug": "n2-integrated-01-phones-for-children",
+      "level": "N2"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n2-integrated-01-phones-for-children",
+      "level": "N2"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 導入 高まる 社員 人手 子育て 職場 分 ない かかわり 解消 役立つ 賛成",
+      "slug": "n2-integrated-02-four-day-week",
+      "level": "N2"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n2-integrated-02-four-day-week",
+      "level": "N2"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): ない 持ち家 こうした 得 その間 それぞれ",
+      "slug": "n2-integrated-03-buy-or-rent",
+      "level": "N2"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n2-integrated-03-buy-or-rent",
+      "level": "N2"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 略 目当て 歩き回る ない 後に 考え方 検索 遠回り たどり着く 迷う だからこそ 一見 多く",
+      "slug": "n2-thematic-01-time-well-wasted",
+      "level": "N2"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n2-thematic-01-time-well-wasted",
+      "level": "N2"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 頑張る その後 多く ところが 描く 中学生 自体 そのもの ない",
+      "slug": "n2-thematic-02-what-to-praise",
+      "level": "N2"
+    },
+    {
+      "severity": "warning",
+      "code": "reading.check",
+      "message": "2: reading か — the analyzer reads えが; confirm",
+      "slug": "n2-thematic-02-what-to-praise",
+      "level": "N2"
+    },
+    {
+      "severity": "warning",
+      "code": "reading.check",
+      "message": "2: reading か — the analyzer reads えが; confirm",
+      "slug": "n2-thematic-02-what-to-praise",
+      "level": "N2"
+    },
+    {
+      "severity": "warning",
+      "code": "reading.check",
+      "message": "2: reading か — the analyzer reads えが; confirm",
+      "slug": "n2-thematic-02-what-to-praise",
+      "level": "N2"
+    },
+    {
+      "severity": "warning",
+      "code": "reading.check",
+      "message": "2: reading か — the analyzer reads えが; confirm",
+      "slug": "n2-thematic-02-what-to-praise",
+      "level": "N2"
+    },
+    {
+      "severity": "warning",
+      "code": "reading.check",
+      "message": "q.1: reading か — the analyzer reads えが; confirm",
+      "slug": "n2-thematic-02-what-to-praise",
+      "level": "N2"
+    },
+    {
+      "severity": "warning",
+      "code": "reading.check",
+      "message": "q.1.0: reading か — the analyzer reads えが; confirm",
+      "slug": "n2-thematic-02-what-to-praise",
+      "level": "N2"
+    },
+    {
+      "severity": "warning",
+      "code": "reading.check",
+      "message": "q.1.1: reading か — the analyzer reads えが; confirm",
+      "slug": "n2-thematic-02-what-to-praise",
+      "level": "N2"
+    },
+    {
+      "severity": "warning",
+      "code": "reading.check",
+      "message": "q.1.2: reading か — the analyzer reads えが; confirm",
+      "slug": "n2-thematic-02-what-to-praise",
+      "level": "N2"
+    },
+    {
+      "severity": "warning",
+      "code": "reading.check",
+      "message": "q.1.3: reading か — the analyzer reads えが; confirm",
+      "slug": "n2-thematic-02-what-to-praise",
+      "level": "N2"
+    },
+    {
+      "severity": "warning",
+      "code": "reading.check",
+      "message": "q.1.3: reading か — the analyzer reads えが; confirm",
+      "slug": "n2-thematic-02-what-to-praise",
+      "level": "N2"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n2-thematic-02-what-to-praise",
+      "level": "N2"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 動画 公開 たって 見返す 分け合う そのもの 翌日 後で ところが ない それどころか 画面 ゆっくり どういう",
+      "slug": "n2-thematic-03-record-and-memory",
+      "level": "N2"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n2-thematic-03-record-and-memory",
+      "level": "N2"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 講座 市内 中国語 親子 初回 半額 翌週 小学 それぞれ",
+      "slug": "n2-info-01-citizens-college",
+      "level": "N2"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n2-info-01-citizens-college",
+      "level": "N2"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 学業 支援 人数 市内 月額 理工 理学部 工学部 同時に 市役所 翌年 口座",
+      "slug": "n2-info-02-scholarships",
+      "level": "N2"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n2-info-02-scholarships",
+      "level": "N2"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 事前 次に 市内 運び出せる 運び出す 持ち込む",
+      "slug": "n2-info-03-bulky-rubbish",
+      "level": "N2"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n2-info-03-bulky-rubbish",
+      "level": "N2"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 大声 見かける つい ひそめる 静けさ 作り出せる 抑える 漏れ 言い換える 見知らぬ 心地よい 互いに 保つ 人々",
+      "slug": "n1-short-01-shared-quiet",
+      "level": "N1"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n1-short-01-shared-quiet",
+      "level": "N1"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 部署 皆様 一環 議事 発言 逐一 事項 共有 同席 社外秘 総務",
+      "slug": "n1-short-02-meeting-minutes",
+      "level": "N1"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n1-short-02-meeting-minutes",
+      "level": "N1"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): どれほど 訳者 探し出す 受け手 言い回し 同時に 営み どういう 書き換える",
+      "slug": "n1-short-03-what-translation-adds",
+      "level": "N1"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n1-short-03-what-translation-adds",
+      "level": "N1"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 来館 皆様 当館 常設 展示 保護 三脚 著作 一切 画像 公開 明記 お客様",
+      "slug": "n1-short-04-museum-photography",
+      "level": "N1"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n1-short-04-museum-photography",
+      "level": "N1"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 専門 明快 返る 本当に 現時点 境目 警戒 どんな 即座 語り口 話し方",
+      "slug": "n1-short-05-saying-i-dont-know",
+      "level": "N1"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n1-short-05-saying-i-dont-know",
+      "level": "N1"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 共有 事例 ところが そうした 多く 所在 肝心 ない",
+      "slug": "n1-short-06-sharing-failures",
+      "level": "N1"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n1-short-06-sharing-failures",
+      "level": "N1"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 各位 平素 お引き立て 御礼 原材料 物流 高騰 誠に 本意 弊社 改定 納品 お納め 何とぞ",
+      "slug": "n1-short-07-price-revision",
+      "level": "N1"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n1-short-07-price-revision",
+      "level": "N1"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 手書き 礼状 愕然 変換 いつの間にか 手放す 置き換える",
+      "slug": "n1-short-08-forgetting-kanji",
+      "level": "N1"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n1-short-08-forgetting-kanji",
+      "level": "N1"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 各位 来年度 年次 応募 所定 様式 採否 査読 月下 旬",
+      "slug": "n1-short-09-call-for-papers",
+      "level": "N1"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n1-short-09-call-for-papers",
+      "level": "N1"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 若者 嘆く 平安 記す 非難 言い回し 多く 人々 乱れ 一概に",
+      "slug": "n1-short-10-young-peoples-words",
+      "level": "N1"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n1-short-10-young-peoples-words",
+      "level": "N1"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 引き換え 行き詰まる ない 立て直す ところが 出来栄え 逃げ場 いつの間にか 職場 一部",
+      "slug": "n1-short-11-hobby-as-work",
+      "level": "N1"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n1-short-11-hobby-as-work",
+      "level": "N1"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 途切れる 慌てる 気まずい 空白 長年 連れ添う 古く 苦 受け入れる 表れ 証拠",
+      "slug": "n1-short-12-silence-in-conversation",
+      "level": "N1"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n1-short-12-silence-in-conversation",
+      "level": "N1"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 締めつける ない そのまま 断片 つなぎ 作り直す 薄れる 手触り だとすれば 見知らぬ 懐かしむ そのもの 作り上げる 表れ 美化 本当に 二度と 手がかり",
+      "slug": "n1-mid-01-nostalgia",
+      "level": "N1"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n1-mid-01-nostalgia",
+      "level": "N1"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 近年 動き 人手 最低限 人員 働き手 店主 自ら 報じる 当然 享受 店舗 夜道 避難 一概に 思い 巡らせる 受け入れる 人々 どういう …",
+      "slug": "n1-mid-02-all-night-convenience",
+      "level": "N1"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n1-mid-02-all-night-convenience",
+      "level": "N1"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 機 当初 発言 端々 表れる 訛り 身構える 一員 つられる 言い表せる すらすら 育む 語彙 言い回し 息づく 手放す 一部 気がつく 使い分ける 多く …",
+      "slug": "n1-mid-03-dialect",
+      "level": "N1"
+    },
+    {
+      "severity": "warning",
+      "code": "reading.check",
+      "message": "2: reading ふたとお — the analyzer reads にとお; confirm",
+      "slug": "n1-mid-03-dialect",
+      "level": "N1"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n1-mid-03-dialect",
+      "level": "N1"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 漆 つなぎ 金 継ぎ 技法 営み 生かす 倹約 受け入れる おおらか 美意識 買い替える 新品 ない 愛着 積み重ねる 本文 作り替える 近年 一部 …",
+      "slug": "n1-mid-04-mending",
+      "level": "N1"
+    },
+    {
+      "severity": "warning",
+      "code": "reading.check",
+      "message": "0: reading きんつ — the analyzer reads きむつ; confirm",
+      "slug": "n1-mid-04-mending",
+      "level": "N1"
+    },
+    {
+      "severity": "warning",
+      "code": "reading.check",
+      "message": "q.0: reading きんつ — the analyzer reads きむつ; confirm",
+      "slug": "n1-mid-04-mending",
+      "level": "N1"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n1-mid-04-mending",
+      "level": "N1"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 専門 人々 不信 ころころ 時点 証拠 当然 正す 仕組み 自体 きちんと 証す 課題 不確か 言い方 後で 現時点 暫定 正しく 表れ …",
+      "slug": "n1-mid-05-provisional-science",
+      "level": "N1"
+    },
+    {
+      "severity": "warning",
+      "code": "reading.check",
+      "message": "q.1.3: reading ただ — the analyzer reads まさ; confirm",
+      "slug": "n1-mid-05-provisional-science",
+      "level": "N1"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n1-mid-05-provisional-science",
+      "level": "N1"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 語彙 読解 そうした 欠かす 多く しめ 絵本 冊数 ところが 毎回 聞かす ない そのもの かけがえ 自体",
+      "slug": "n1-mid-06-reading-aloud",
+      "level": "N1"
+    },
+    {
+      "severity": "warning",
+      "code": "reading.check",
+      "message": "0: reading むずか — the analyzer reads がた; confirm",
+      "slug": "n1-mid-06-reading-aloud",
+      "level": "N1"
+    },
+    {
+      "severity": "warning",
+      "code": "reading.check",
+      "message": "q.0: reading むずか — the analyzer reads なん; confirm",
+      "slug": "n1-mid-06-reading-aloud",
+      "level": "N1"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n1-mid-06-reading-aloud",
+      "level": "N1"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 大型 進出 衰退 一途 たどる 今や 品ぞろえ かなう 店主 高齢 見守る 顔 登 下校 店先 見届ける 一部 売り買い 同時に 人々 …",
+      "slug": "n1-mid-07-shopping-street",
+      "level": "N1"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n1-mid-07-shopping-street",
+      "level": "N1"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 完璧 済まない 誤字 細部 こだわる 常 転機 出来 半信半疑 作り そのもの ない 自体 抱え込む 迷う 早め じっくり",
+      "slug": "n1-mid-08-eighty-percent",
+      "level": "N1"
+    },
+    {
+      "severity": "warning",
+      "code": "reading.check",
+      "message": "0: reading すうじつ — the analyzer reads すうにち; confirm",
+      "slug": "n1-mid-08-eighty-percent",
+      "level": "N1"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n1-mid-08-eighty-percent",
+      "level": "N1"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): そのまま 雑木林 人々 燃料 かき集める 差し込む 草花 目当て やってくる 保つ ところが 置き換わる 放置 木々 生い茂る 依存 対立 こうした 関わる 仕組み …",
+      "slug": "n1-mid-09-satoyama",
+      "level": "N1"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n1-mid-09-satoyama",
+      "level": "N1"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 遺品 古びる 腕時計 細か ねじ 口数 ない 手のひら ずっと 白髪 店主 内側 倹約 煩わしい 惜しむ うなずく 代 受け継ぐ 譲り受ける 手渡す …",
+      "slug": "n1-long-01-grandfathers-watch",
+      "level": "N1"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n1-long-01-grandfathers-watch",
+      "level": "N1"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 直結 学費 投じる 見返り そもそも どういう 言い換える ところが 直面 多く 事前 そうした 向き合う 当たり前 当然 こうした 前例 ない 思い込み とらわれる …",
+      "slug": "n1-long-02-what-education-is-for",
+      "level": "N1"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n1-long-02-what-education-is-for",
+      "level": "N1"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 町並み 国内外 多く 石畳 昼夜 民家 改装 土産物 飲食 開店 老朽 修復 路地 入り込む 日々 引きつける 人々 軒先 店先 温かみ …",
+      "slug": "n1-long-03-tourism-and-town",
+      "level": "N1"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n1-long-03-tourism-and-town",
+      "level": "N1"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 動き おおむね 賛成 こなす 意欲 大量 学び 課題 定着 欠く ない 支援 見過ごせる",
+      "slug": "n1-integrated-01-homework",
+      "level": "N1"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n1-integrated-01-homework",
+      "level": "N1"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 決済 利点 自動的 抑える 高齢 取り残す 当面 使い方 手放し 推し進める そのもの 利便 享受 選択肢 いざ 備え ない それぞれ 機器 扱い",
+      "slug": "n1-integrated-02-cashless",
+      "level": "N1"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n1-integrated-02-cashless",
+      "level": "N1"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 精度 飛躍 やり取り もはや 長年 学び 充てる 考え方 語り合う 介す 課す 関わる 薄れる 置き換える 選び方 母語 客観 見つめる 当たり前 ない …",
+      "slug": "n1-integrated-03-machine-translation",
+      "level": "N1"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n1-integrated-03-machine-translation",
+      "level": "N1"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 近年 ますます 成果 どれほど 公的 資金 当然 優先 書き込む 振り返る 多く ない 電磁気 当初 好奇 細菌 手がかり こうした 事前 見込める …",
+      "slug": "n1-thematic-01-useful-research",
+      "level": "N1"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n1-thematic-01-useful-research",
+      "level": "N1"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): ない 手元 画面 何かしら 空白 手のひら 後ろめたい 本当に 途絶える 内側 とりとめる 顔 課題 対話 入り口 ありあわせる 遊び方 玩具 段ボール 宝物 …",
+      "slug": "n1-thematic-02-in-praise-of-boredom",
+      "level": "N1"
+    },
+    {
+      "severity": "warning",
+      "code": "reading.check",
+      "message": "2: reading たからもの — the analyzer reads ほうもつ; confirm",
+      "slug": "n1-thematic-02-in-praise-of-boredom",
+      "level": "N1"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n1-thematic-02-in-praise-of-boredom",
+      "level": "N1"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 誠意 どんな 理解し合える 考え方 対話 多く 賛成 双方 専門 溝 苛立つ 不信 転機 説得 互いに 書き出す 合意 たどり着く 安堵 それぞれ …",
+      "slug": "n1-thematic-03-not-understanding",
+      "level": "N1"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n1-thematic-03-not-understanding",
+      "level": "N1"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 財団 助成 公募 人文 支援 下記 上限 件数 国内 所属 若手 応募 取得 同時に 長 学位 成果 旅費 謝金 充てる …",
+      "slug": "n1-info-01-research-grants",
+      "level": "N1"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n1-info-01-research-grants",
+      "level": "N1"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 選び 月額 税込 登録 土日 祝 終日 入会 登記 最大 白黒 自動的 更新 解約 前月 末日 申し出る 手数料 日割り 翌月 …",
+      "slug": "n1-info-02-coworking-plans",
+      "level": "N1"
+    },
+    {
+      "severity": "warning",
+      "code": "reading.check",
+      "message": "9: reading しょげつ — the analyzer reads はつつき; confirm",
+      "slug": "n1-info-02-coworking-plans",
+      "level": "N1"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n1-info-02-coworking-plans",
+      "level": "N1"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 年次 登録 下記 早期 懇親 申し受ける 入会 返金 ない 口座 振り込む 公開 大学院生",
+      "slug": "n1-info-03-conference-fees",
+      "level": "N1"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n1-info-03-conference-fees",
+      "level": "N1"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n5-short-09-changed-meeting",
+      "level": "N5"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unresolved",
+      "message": "kana phrases with no word found (check the level by hand; no lookup is offered): そのとき",
+      "slug": "n5-short-10-book-return",
+      "level": "N5"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n5-short-10-book-return",
+      "level": "N5"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unresolved",
+      "message": "kana phrases with no word found (check the level by hand; no lookup is offered): さがすこと",
+      "slug": "n4-short-13-umbrella-message",
+      "level": "N4"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n4-short-13-umbrella-message",
+      "level": "N4"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unresolved",
+      "message": "kana phrases with no word found (check the level by hand; no lookup is offered): ねられるように",
+      "slug": "n4-short-14-reading-before-bed",
+      "level": "N4"
+    },
+    {
+      "severity": "warning",
+      "code": "reading.check",
+      "message": "0: reading くじ — the analyzer reads きゅうじ; confirm",
+      "slug": "n4-short-14-reading-before-bed",
+      "level": "N4"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n4-short-14-reading-before-bed",
+      "level": "N4"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 専門 持ち主 より ない 仕組み 物の数",
+      "slug": "n3-short-17-repair-cafe",
+      "level": "N3"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n3-short-17-repair-cafe",
+      "level": "N3"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): ところが 読み方 館内",
+      "slug": "n3-short-18-library-conversation",
+      "level": "N3"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n3-short-18-library-conversation",
+      "level": "N3"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): そのもの 併せる ない",
+      "slug": "n2-short-16-feedback-box",
+      "level": "N2"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n2-short-16-feedback-box",
+      "level": "N2"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 新人 手順 想定 迷う 不要",
+      "slug": "n2-short-17-flexible-manual",
+      "level": "N2"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n2-short-17-flexible-manual",
+      "level": "N2"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 寸分 自体 歴代 担い手 積み重ね 一切 拒む 生む 営み 断つ 目新しい 受け継ぐ 見定める 下 継承 見極める 考え直す",
+      "slug": "n1-short-13-preserving-change",
+      "level": "N1"
+    },
+    {
+      "severity": "warning",
+      "code": "reading.check",
+      "message": "0: reading たが — the analyzer reads ちが; confirm",
+      "slug": "n1-short-13-preserving-change",
+      "level": "N1"
+    },
+    {
+      "severity": "warning",
+      "code": "reading.check",
+      "message": "0: reading もと — the analyzer reads した; confirm",
+      "slug": "n1-short-13-preserving-change",
+      "level": "N1"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n1-short-13-preserving-change",
+      "level": "N1"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 件数 抜け落ちる だからといって 数値 指標 そのもの 取り違える 欠く",
+      "slug": "n1-short-14-measuring-trust",
+      "level": "N1"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n1-short-14-measuring-trust",
+      "level": "N1"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unresolved",
+      "message": "kana phrases with no word found (check the level by hand; no lookup is offered): どうやって",
+      "slug": "n5-mid-20-umbrella",
+      "level": "N5"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n5-mid-20-umbrella",
+      "level": "N5"
+    },
+    {
+      "severity": "warning",
+      "code": "text.spacing",
+      "message": "segment 0: N4 text is written with spaces between phrases (分かち書き)",
+      "slug": "n4-mid-20-shared-kitchen",
+      "level": "N4"
+    },
+    {
+      "severity": "warning",
+      "code": "text.spacing",
+      "message": "segment 1: N4 text is written with spaces between phrases (分かち書き)",
+      "slug": "n4-mid-20-shared-kitchen",
+      "level": "N4"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 交代 助け合う",
+      "slug": "n4-mid-20-shared-kitchen",
+      "level": "N4"
+    },
+    {
+      "severity": "warning",
+      "code": "kanji.density",
+      "message": "30 of 78 kanji words are above N4 (they get furigana in Exam mode; consider kana or easier words)",
+      "slug": "n4-mid-20-shared-kitchen",
+      "level": "N4"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n4-mid-20-shared-kitchen",
+      "level": "N4"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 駅前 金具 買い替える ない",
+      "slug": "n3-mid-20-repair",
+      "level": "N3"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n3-mid-20-repair",
+      "level": "N3"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): ところが ない 行き先 書き直す 迷う 置き換える",
+      "slug": "n3-long-20-translation-club",
+      "level": "N3"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n3-long-20-translation-club",
+      "level": "N3"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 当然 不自然 毎回 議題 共有 関わる ない 持ち寄る",
+      "slug": "n2-mid-20-decisions",
+      "level": "N2"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n2-mid-20-decisions",
+      "level": "N2"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 展示 来館 結論づける 早計 専門 冊子 そのもの 迷う 手がかり 自動的 ない",
+      "slug": "n1-mid-20-decisions",
+      "level": "N1"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n1-mid-20-decisions",
+      "level": "N1"
+    },
+    {
+      "severity": "warning",
+      "code": "text.spacing",
+      "message": "segment 0: N3 and above are written without spaces between phrases",
+      "slug": "n2-integrated-20-library",
+      "level": "N2"
+    },
+    {
+      "severity": "warning",
+      "code": "text.spacing",
+      "message": "segment 1: N3 and above are written without spaces between phrases",
+      "slug": "n2-integrated-20-library",
+      "level": "N2"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 一部 導入 賛成 ない 多く 交代 そのまま 空席 全席",
+      "slug": "n2-integrated-20-library",
+      "level": "N2"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n2-integrated-20-library",
+      "level": "N2"
+    },
+    {
+      "severity": "warning",
+      "code": "text.spacing",
+      "message": "segment 0: N3 and above are written without spaces between phrases",
+      "slug": "n1-integrated-20-archives",
+      "level": "N1"
+    },
+    {
+      "severity": "warning",
+      "code": "text.spacing",
+      "message": "segment 1: N3 and above are written without spaces between phrases",
+      "slug": "n1-integrated-20-archives",
+      "level": "N1"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 公的 公開 開館 原本 画像 一部 切り取る 手がかり 根拠 明記 望ましい 自体 異論 読み方 だからこそ 選び出す 不十分 知見 追記 専門 …",
+      "slug": "n1-integrated-20-archives",
+      "level": "N1"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n1-integrated-20-archives",
+      "level": "N1"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 翌日 当たり前 利点 配送 最短 休日 画面 表示 そのまま 選択肢 混同 多く ない 一律 競う 仕組み 一部 どんな",
+      "slug": "n2-thematic-20-waiting",
+      "level": "N2"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n2-thematic-20-waiting",
+      "level": "N2"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 駅前 表示 迷う 最短 距離 ない 坂道 道案内 翌朝 店主 主人 行為 どんな 関わり 気遣い だからといって そのまま 取り戻す 帰り道 遠回り …",
+      "slug": "n1-long-20-map",
+      "level": "N1"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n1-long-20-map",
+      "level": "N1"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 事業 当然 ところが 小規模 事柄 限定 半年 ばらばら 二日 閉店 来店 従業 試行 事前 無意味 手がかり 根拠 ない 思い切る 一部 …",
+      "slug": "n1-thematic-20-uncertainty",
+      "level": "N1"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n1-thematic-20-uncertainty",
+      "level": "N1"
+    },
+    {
+      "severity": "warning",
+      "code": "kanji.density",
+      "message": "14 of 35 kanji words are above N5 (they get furigana in Exam mode; consider kana or easier words)",
+      "slug": "n5-info-20-access",
+      "level": "N5"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n5-info-20-access",
+      "level": "N5"
+    },
+    {
+      "severity": "warning",
+      "code": "text.spacing",
+      "message": "segment 1: N4 text is written with spaces between phrases (分かち書き)",
+      "slug": "n4-info-20-access",
+      "level": "N4"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 傷む 館内 持ち込める 次に",
+      "slug": "n4-info-20-access",
+      "level": "N4"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unresolved",
+      "message": "kana phrases with no word found (check the level by hand; no lookup is offered): どうすればよいか",
+      "slug": "n4-info-20-access",
+      "level": "N4"
+    },
+    {
+      "severity": "warning",
+      "code": "kanji.density",
+      "message": "33 of 103 kanji words are above N4 (they get furigana in Exam mode; consider kana or easier words)",
+      "slug": "n4-info-20-access",
+      "level": "N4"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n4-info-20-access",
+      "level": "N4"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 市内 初回 二十 休 退室 前日 事前 閉 館内 持ち出す 飲食 長時間",
+      "slug": "n3-info-20-access",
+      "level": "N3"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n3-info-20-access",
+      "level": "N3"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 人数 市内 主 登録 半額 備品 貸し出す 二十 ない 前日 七日 取り消し 三日 全額 返金 持ち帰る 飲食 届け出る",
+      "slug": "n2-info-20-access",
+      "level": "N2"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n2-info-20-access",
+      "level": "N2"
+    },
+    {
+      "severity": "warning",
+      "code": "vocab.unlisted",
+      "message": "not on the JLPT list (check level): 機材 国内 所属 営利 概要 添付 希 望月 末日 先着 同一 三日 日数 合算 採否 翌月 五日 七日 届け出る 課題 …",
+      "slug": "n1-info-20-access",
+      "level": "N1"
+    },
+    {
+      "severity": "error",
+      "code": "review.pending",
+      "message": "awaiting editorial sign-off",
+      "slug": "n1-info-20-access",
+      "level": "N1"
+    }
+  ]
+}

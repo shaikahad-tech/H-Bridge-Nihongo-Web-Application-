@@ -1,0 +1,602 @@
+/**
+ * N3 内容理解（中文） — about 350字 (accepted 280–420), three questions each.
+ * Two per mock section. Original AI drafts awaiting editorial sign-off.
+ */
+import { gloss, no, para, passage, q, yes } from "../helpers";
+
+export const N3_MID = [
+  passage({
+    slug: "n3-mid-01-without-a-map",
+    level: "N3",
+    format: "mid",
+    mock: 1,
+    title: "Walking without a map",
+    titleJa: "地図[ちず]を見[み]ないで歩[ある]く",
+    purpose: "Read an essay about a walk without a map app and find out what the writer learned.",
+    genre: "essay",
+    segments: [
+      para(
+        "先日[せんじつ]、スマートフォンの電池[でんち]が切[き]れてしまい、地図[ちず]を見[み]ないで知[し]らない町[まち]を歩[ある]くことになった。いつもなら、行[い]きたい場所[ばしょ]までの道[みち]を調[しら]べて、画面[がめん]の矢印[やじるし]のとおりに進[すす]むだけだ。しかし、その日[ひ]はそれができなかったので、道[みち]に迷[まよ]わないように、周[まわ]りをよく見[み]ながら歩[ある]いた。",
+        "The other day my smartphone battery died, and I ended up walking through an unfamiliar town without a map. Usually I just look up the way to where I want to go and follow the arrow on the screen. That day I couldn't, so I walked looking carefully around me so as not to get lost.",
+      ),
+      para(
+        "すると、今[いま]まで気[き]がつかなかったものがたくさん目[め]に入[はい]ってきた。古[ふる]い木[き]の看板[かんばん]を出[だ]した小[ちい]さなパン屋[や]、庭[にわ]に花[はな]がたくさん咲[さ]いている家[いえ]、子[こ]どもたちが遊[あそ]んでいる公園[こうえん]などである。それは、地図[ちず]アプリを使[つか]っていたときには、まったく見[み]ていなかった景色[けしき]だった。途中[とちゅう]で一度[いちど]道[みち]が分[わ]からなくなったが、パン屋[や]の店員[てんいん]に聞[き]くと、親切[しんせつ]に教[おし]えてくれた。",
+        "Then I began to notice many things I had never noticed before: a small bakery with an old wooden sign, a house with a garden full of flowers, a park where children were playing. That was scenery I had never looked at while using a map app. Once on the way I lost track of the road, but when I asked the assistant at the bakery, she kindly told me the way.",
+      ),
+      para(
+        "もちろん、地図[ちず]アプリはとても便利[べんり]だ。急[いそ]いでいるときは、これからも使[つか]うだろう。けれども、時間[じかん]に余裕[よゆう]がある日[ひ]は、ときどきアプリを閉[と]じて歩[ある]いてみようと思[おも]う。早[はや]く着[つ]くことより、途中[とちゅう]の道[みち]を楽[たの]しむことのほうが大切[たいせつ]なときもあるのではないだろうか。",
+        "Of course, map apps are very convenient, and I will keep using them when I am in a hurry. But on days when I have time to spare, I think I will sometimes close the app and just walk. Isn't enjoying the way there sometimes more important than arriving quickly?",
+      ),
+    ],
+    questions: [
+      q(
+        "q1",
+        "reason",
+        "筆者[ひっしゃ]が周[まわ]りをよく見[み]ながら歩[ある]いたのはなぜか。",
+        [
+          no("町[まち]の古[ふる]い看板[かんばん]の写真[しゃしん]をとりたかったから", "The signboard is something the writer happened to notice, not the reason for looking around."),
+          no("パン屋[や]で道[みち]を聞[き]こうと思[おも]っていたから", "The writer asked at the bakery only after getting lost on the way."),
+          no("子[こ]どもたちが遊[あそ]ぶ公園[こうえん]を探[さが]していたから", "The park was one of the things the writer saw by chance; nobody was looking for it."),
+          yes("地図[ちず]が見[み]られず、道[みち]に迷[まよ]いたくなかったから", "Right: the battery died, so the writer watched the surroundings to avoid getting lost."),
+        ],
+        ["スマートフォンの電池が切れてしまい", "道に迷わないように、周りをよく見ながら歩いた"],
+        "The phone battery died, so the writer could not follow the map and looked around carefully 「道に迷わないように」.",
+      ),
+      q(
+        "q2",
+        "reference",
+        "「①それ」とは何[なに]か。",
+        [
+          yes("歩[ある]きながら目[め]に入[はい]ってきた町[まち]の様子[ようす]", "Right: それ sums up the bakery, the garden and the park the writer suddenly noticed."),
+          no("スマートフォンの画面[がめん]に出[で]る矢印[やじるし]", "The arrow on the screen is in the first paragraph; それ points back to what the writer saw."),
+          no("道[みち]を教[おし]えてくれたパン屋[や]の店員[てんいん]", "The shop assistant comes after それ; a 指示語 refers back to something already mentioned."),
+          no("電池[でんち]が切[き]れたスマートフォン", "The dead phone is why the writer walked without a map, not what それ refers to."),
+        ],
+        ["今まで気がつかなかったものがたくさん目に入ってきた", "子どもたちが遊んでいる公園など"],
+        "それ follows a list of things the writer suddenly noticed — the bakery, the garden, the park — so it means the scenery seen while walking.",
+        { quote: "それ", seg: 1, label: "①" },
+      ),
+      q(
+        "q3",
+        "author",
+        "筆者[ひっしゃ]の考[かんが]えに合[あ]うものはどれか。",
+        [
+          no("地図[ちず]アプリは不便[ふべん]なので、使[つか]わないほうがいい。", "The writer calls map apps very convenient and will keep using them in a hurry."),
+          no("急[いそ]いでいるときこそ、アプリを使[つか]わずに歩[ある]くべきだ。", "It is the opposite: the writer will still use the app when in a hurry."),
+          yes("時間[じかん]があるときは、途中[とちゅう]の道[みち]を楽[たの]しみながら歩[ある]くのもいい。", "Right: on days with time to spare, the writer wants to close the app and enjoy the way."),
+          no("知[し]らない町[まち]では、店員[てんいん]に道[みち]を聞[き]くのが一番[いちばん]早[はや]い。", "The writer asked a shop assistant once, but never says it is the fastest way."),
+        ],
+        ["時間に余裕がある日は、ときどきアプリを閉じて歩いてみようと思う", "途中の道を楽しむことのほうが大切なときもある"],
+        "The last paragraph: with time to spare, the writer will sometimes close the app, because enjoying the way can matter more than arriving quickly.",
+      ),
+    ],
+    glossary: [
+      gloss("筆者", "ひっしゃ", "the writer (of this text)"),
+      gloss("電池", "でんち", "battery"),
+      gloss("矢印", "やじるし", "arrow (sign)"),
+      gloss("看板", "かんばん", "shop sign; signboard"),
+      gloss("余裕", "よゆう", "room to spare; leeway"),
+    ],
+  }),
+
+  passage({
+    slug: "n3-mid-02-grandmother-keeps-things",
+    level: "N3",
+    format: "mid",
+    mock: 1,
+    title: "What my grandmother keeps",
+    titleJa: "祖母[そぼ]の工夫[くふう]",
+    purpose: "Read an essay about a grandmother who keeps everything, and find out how the writer's view changed.",
+    genre: "essay",
+    segments: [
+      para(
+        "祖母[そぼ]の家[いえ]には、使[つか]い終[お]わった紙[かみ]の袋[ふくろ]や輪[わ]ゴム、きれいな包[つつ]み紙[がみ]などが、きちんと整理[せいり]してしまってある。子[こ]どものころの私[わたし]は、そんなものを取[と]っておいてどうするのだろうと不思議[ふしぎ]に思[おも]っていた。",
+        "At my grandmother's house, used paper bags, rubber bands, pretty wrapping paper and the like are neatly sorted and put away. As a child, I used to wonder what on earth she kept such things for.",
+      ),
+      para(
+        "ところが、去年[きょねん]祖母[そぼ]の家[いえ]で暮[く]らしてみて、その考[かんが]えが変[か]わった。祖母[そぼ]は、包[つつ]み紙[がみ]で小[ちい]さな箱[はこ]を作[つく]ったり、古[ふる]いシャツを切[き]ってぞうきんにしたりして、ものを最後[さいご]まで使[つか]い切[き]る。新[あたら]しいものを買[か]うことはほとんどないが、生活[せいかつ]に困[こま]っている様子[ようす]はまったくない。むしろ、毎日[まいにち]を楽[たの]しんでいるように見[み]えた。",
+        "But when I lived at her house last year, that view changed. My grandmother makes little boxes out of wrapping paper and cuts up old shirts into cleaning cloths, using things up to the very end. She hardly ever buys anything new, yet she doesn't seem short of anything at all. If anything, she seemed to be enjoying every day.",
+      ),
+      para(
+        "何[なん]でもすぐに買[か]える今[いま]、ものを大切[たいせつ]にするのは、お金[かね]を使[つか]わないためだけではないのかもしれない。工夫[くふう]して使[つか]う楽[たの]しさを、祖母[そぼ]は知[し]っているのだと思[おも]う。",
+        "Now that you can buy anything straight away, perhaps taking care of things isn't only about not spending money. I think my grandmother knows the pleasure of using things cleverly.",
+      ),
+    ],
+    questions: [
+      q(
+        "q1",
+        "content",
+        "子[こ]どものころ、筆者[ひっしゃ]が不思議[ふしぎ]に思[おも]っていたのはどんなことか。",
+        [
+          no("祖母[そぼ]が新[あたら]しいものをすぐに買[か]うこと", "The essay says the grandmother hardly ever buys anything new."),
+          yes("祖母[そぼ]が使[つか]い終[お]わったものを取[と]っておくこと", "Right: the child wondered why she kept used bags, rubber bands and wrapping paper."),
+          no("祖母[そぼ]の家[いえ]がいつもきれいなこと", "The things were neatly stored, but what puzzled the child was why she kept them."),
+          no("祖母[そぼ]が包[つつ]み紙[がみ]で箱[はこ]を作[つく]ること", "The writer only saw this last year, as an adult."),
+        ],
+        ["そんなものを取っておいてどうするのだろうと不思議に思っていた"],
+        "そんなもの points back to the used bags, rubber bands and wrapping paper the grandmother keeps.",
+      ),
+      q(
+        "q2",
+        "reference",
+        "「①その考[かんが]え」とは、どんな考[かんが]えか。",
+        [
+          no("祖母[そぼ]の家[いえ]で暮[く]らしたくないという考[かんが]え", "Nothing suggests the writer did not want to live there."),
+          no("ものを大切[たいせつ]にすれば、お金[かね]が残[のこ]るという考[かんが]え", "Money comes up only at the end, and as something the writer now doubts is the whole reason."),
+          yes("使[つか]い終[お]わったものを取[と]っておいても、役[やく]に立[た]たないという考[かんが]え", "Right: the child's view was that keeping such things was pointless — and living there changed it."),
+          no("新[あたら]しいものを買[か]うのはよくないという考[かんが]え", "That is not a view the child held; it was the grandmother's way of life."),
+        ],
+        ["そんなものを取っておいてどうするのだろうと不思議に思っていた"],
+        "その考え refers back to the childhood thought in the first paragraph: what is the point of keeping such things?",
+        { quote: "その考え", label: "①" },
+      ),
+      q(
+        "q3",
+        "author",
+        "筆者[ひっしゃ]の考[かんが]えに合[あ]うものはどれか。",
+        [
+          no("ものを大切[たいせつ]にするのは、お金[かね]を節約[せつやく]するためだ。", "The writer suggests it is not only about saving money."),
+          no("新[あたら]しいものを買[か]わないと、生活[せいかつ]に困[こま]ることになる。", "The grandmother buys little yet is not short of anything."),
+          no("子[こ]どもには、ものを捨[す]てないように教[おし]えるべきだ。", "The essay gives no advice about teaching children."),
+          yes("ものを工夫[くふう]して最後[さいご]まで使[つか]うことには、楽[たの]しさがある。", "Right: the last sentence — using things cleverly brings pleasure."),
+        ],
+        ["工夫して使う楽しさを、祖母は知っているのだと思う"],
+        "The writer's conclusion: taking care of things is about the pleasure of using them cleverly, not just money.",
+      ),
+    ],
+    glossary: [
+      gloss("筆者", "ひっしゃ", "the writer (of this text)"),
+      gloss("輪ゴム", "わゴム", "rubber band"),
+      gloss("包み紙", "つつみがみ", "wrapping paper"),
+      gloss("ぞうきん", "ぞうきん", "cleaning cloth; rag"),
+      gloss("工夫", "くふう", "using your ingenuity; a clever idea"),
+    ],
+  }),
+
+  passage({
+    slug: "n3-mid-03-osaki-ni",
+    level: "N3",
+    format: "mid",
+    mock: 2,
+    title: "Excuse me for leaving first",
+    titleJa: "「お先[さき]に失礼[しつれい]します」",
+    purpose: "Read an essay about a colleague's question and find out what the writer learned about an everyday phrase.",
+    genre: "essay",
+    segments: [
+      para(
+        "同[おな]じ部署[ぶしょ]に、ベトナムから来[き]たグエンさんという同僚[どうりょう]がいる。ある日[ひ]、仕事[しごと]が終[お]わって私[わたし]が「お先[さき]に失礼[しつれい]します」と言[い]うと、グエンさんに「どうして悪[わる]いことをしたように謝[あやま]るんですか」と聞[き]かれた。",
+        "In my department there is a colleague from Vietnam called Nguyen-san. One day when I finished work and said \"Osaki ni shitsurei shimasu,\" Nguyen-san asked me, \"Why do you apologise as if you had done something wrong?\"",
+      ),
+      para(
+        "私[わたし]は答[こた]えに困[こま]った。毎日[まいにち]使[つか]っている言葉[ことば]なのに、意味[いみ]を深[ふか]く考[かんが]えたことがなかったからだ。家[いえ]に帰[かえ]って調[しら]べてみると、この言葉[ことば]には、まだ働[はたら]いている人[ひと]への気[き]づかいが込[こ]められていることが分[わ]かった。自分[じぶん]だけ先[さき]に帰[かえ]ることを少[すこ]し申[もう]し訳[わけ]なく思[おも]う気持[きも]ちを、表[あらわ]しているのだ。",
+        "I didn't know what to say. It is a phrase I use every day, yet I had never thought deeply about what it means. When I looked into it at home, I found that the phrase carries consideration for the people who are still working. It expresses a feeling of being a little sorry to be the only one going home first.",
+      ),
+      para(
+        "次[つぎ]の日[ひ]、そのことを説明[せつめい]すると、グエンさんは「やさしい言葉[ことば]ですね」と笑[わら]った。外[そと]から見[み]る人[ひと]の質問[しつもん]は、自分[じぶん]の国[くに]の言葉[ことば]を見直[みなお]すきっかけになる。",
+        "The next day, when I explained this, Nguyen-san smiled and said, \"What a kind phrase.\" Questions from people looking in from outside give us a chance to see our own language afresh.",
+      ),
+    ],
+    questions: [
+      q(
+        "q1",
+        "reason",
+        "筆者[ひっしゃ]が答[こた]えに困[こま]ったのはなぜか。",
+        [
+          no("グエンさんの日本語[にほんご]がよく分[わ]からなかったから", "The writer understood the question; the problem was the answer."),
+          no("悪[わる]いことをしたと思[おも]われたくなかったから", "That was Nguyen-san's impression of the phrase, not the writer's worry."),
+          yes("毎日[まいにち]使[つか]う言葉[ことば]なのに、意味[いみ]を考[かんが]えたことがなかったから", "Right: 〜からだ gives the reason — the writer had never thought about the meaning."),
+          no("仕事[しごと]がまだ終[お]わっていなかったから", "The writer had finished work and was leaving."),
+        ],
+        ["毎日使っている言葉なのに、意味を深く考えたことがなかったからだ"],
+        "The sentence right after 答えに困った gives the reason with 〜からだ.",
+      ),
+      q(
+        "q2",
+        "reference",
+        "「①この言葉[ことば]」は何[なに]を指[さ]しているか。",
+        [
+          yes("「お先[さき]に失礼[しつれい]します」", "Right: the writer looked up the phrase they had used — お先に失礼します."),
+          no("「どうして謝[あやま]るんですか」", "That is Nguyen-san's question, not the phrase the writer researched."),
+          no("「やさしい言葉[ことば]ですね」", "That comes the next day, after the explanation."),
+          no("「申[もう]し訳[わけ]ありません」", "This phrase does not appear in the essay."),
+        ],
+        ["「お先に失礼します」と言うと"],
+        "この言葉 is the everyday phrase in question: お先に失礼します.",
+        { quote: "この言葉", label: "①" },
+      ),
+      q(
+        "q3",
+        "author",
+        "筆者[ひっしゃ]がこの文章[ぶんしょう]で言[い]いたいことは何[なに]か。",
+        [
+          no("仕事[しごと]が終[お]わったら、早[はや]く帰[かえ]るべきだ。", "Leaving work early is not the topic."),
+          no("外国人[がいこくじん]の同僚[どうりょう]には、日本[にほん]の習慣[しゅうかん]を教[おし]えるべきだ。", "The writer learned from the colleague's question; teaching customs is not the point."),
+          no("「お先[さき]に失礼[しつれい]します」は、使[つか]わないほうがいい。", "The writer comes to see it as a kind phrase."),
+          yes("外[そと]からの質問[しつもん]は、自分[じぶん]の言葉[ことば]を見直[みなお]すよい機会[きかい]になる。", "Right: the last sentence — outside questions help us see our own language again."),
+        ],
+        ["外から見る人の質問は、自分の国の言葉を見直すきっかけになる"],
+        "The essay closes with its point: questions from outsiders make us look at our own language afresh.",
+      ),
+    ],
+    glossary: [
+      gloss("筆者", "ひっしゃ", "the writer (of this text)"),
+      gloss("お先に失礼します", "おさきにしつれいします", "said when leaving work before others: \"excuse me for going first\""),
+      gloss("部署", "ぶしょ", "department (at work)"),
+      gloss("同僚", "どうりょう", "colleague"),
+      gloss("気づかい", "きづかい", "consideration (for others)"),
+      gloss("込める", "こめる", "to put (feeling) into"),
+      gloss("見直す", "みなおす", "to look at again; to see in a new light"),
+      gloss("きっかけ", "きっかけ", "a chance; what starts something"),
+    ],
+  }),
+
+  passage({
+    slug: "n3-mid-04-by-the-register",
+    level: "N3",
+    format: "mid",
+    mock: 2,
+    title: "Next to the register",
+    titleJa: "レジの横[よこ]の商品[しょうひん]",
+    purpose: "Read an explanation of why convenience stores put certain goods near the register.",
+    genre: "explanation",
+    segments: [
+      para(
+        "コンビニのレジの近[ちか]くには、ガムやあめ、電池[でんち]など、小[ちい]さくて安[やす]い商品[しょうひん]が並[なら]んでいる。これには理由[りゆう]がある。",
+        "Near the register in a convenience store you find small, cheap goods such as gum, sweets and batteries. There is a reason for this.",
+      ),
+      para(
+        "客[きゃく]はレジに並[なら]んで待[ま]っている間[あいだ]、することがないので、つい周[まわ]りの商品[しょうひん]を見[み]てしまう。そのとき、値段[ねだん]が安[やす]いものなら、あまり考[かんが]えずに「これも買[か]っておこう」という気持[きも]ちになりやすい。このような買[か]い方[かた]を「ついで買[が]い」という。店[みせ]にとっては、一人[ひとり]の客[きゃく]が使[つか]うお金[かね]が、少[すこ]しでも増[ふ]えることになる。",
+        "While customers wait in the queue they have nothing to do, so they can't help looking at the goods around them. If something is cheap, they easily start thinking, \"I'll get this too,\" without much thought. Buying like this is called tsuide-gai, buying something extra on the way. For the shop, it means each customer spends a little more.",
+      ),
+      para(
+        "また、季節[きせつ]によって並[なら]べる商品[しょうひん]を変[か]える店[みせ]も多[おお]い。冬[ふゆ]にはのどあめやマスク、夏[なつ]には冷[つめ]たい飲[の]み物[もの]というように、その時期[じき]に必要[ひつよう]になりそうなものを置[お]くのだ。レジの横[よこ]の小[ちい]さな場所[ばしょ]にも、店[みせ]のさまざまな工夫[くふう]がある。",
+        "Many shops also change what they put there with the season: throat sweets and masks in winter, cold drinks in summer — things people are likely to need at that time of year. Even the little space beside the register shows how much thought sellers put into it.",
+      ),
+    ],
+    questions: [
+      q(
+        "q1",
+        "reason",
+        "レジに並[なら]んでいる客[きゃく]が、周[まわ]りの商品[しょうひん]を見[み]てしまうのはなぜか。",
+        [
+          no("安[やす]い商品[しょうひん]を探[さが]しているから", "Customers notice cheap goods; they are not looking for them."),
+          no("店員[てんいん]にすすめられるから", "Shop staff are not mentioned."),
+          no("必要[ひつよう]なものを買[か]い忘[わす]れたから", "Forgetting something is not given as a reason."),
+          yes("待[ま]っている間[あいだ]、ほかにすることがないから", "Right: with nothing to do in the queue, they look around."),
+        ],
+        ["待っている間、することがないので、つい周りの商品を見てしまう"],
+        "〜ので gives the reason: there is nothing to do while waiting.",
+      ),
+      q(
+        "q2",
+        "reference",
+        "「①このような買[か]い方[かた]」とは、どんな買[か]い方[かた]か。",
+        [
+          no("季節[きせつ]に合[あ]わせて、必要[ひつよう]なものを買[か]う買[か]い方[かた]", "The seasons come in the next paragraph, after this phrase."),
+          yes("安[やす]いものを、あまり考[かんが]えずにほかのものといっしょに買[か]う買[か]い方[かた]", "Right: このような refers back to buying cheap things on impulse while you are there anyway."),
+          no("高[たか]い商品[しょうひん]を、よく考[かんが]えてから買[か]う買[か]い方[かた]", "The text describes the opposite: cheap things, little thought."),
+          no("レジに並[なら]ぶ前[まえ]に、買[か]うものを全部[ぜんぶ]決[き]めておく買[か]い方[かた]", "That is planned shopping, the opposite of ついで買い."),
+        ],
+        ["値段が安いものなら、あまり考えずに「これも買っておこう」という気持ちになりやすい"],
+        "このような points to the sentence before: cheap items bought without much thought.",
+        { quote: "このような買い方", label: "①" },
+      ),
+      q(
+        "q3",
+        "gist",
+        "この文章[ぶんしょう]で一番[いちばん]言[い]いたいことは何[なに]か。",
+        [
+          no("コンビニでは、ついで買[が]いをしないように気[き]をつけるべきだ。", "The text explains the practice; it gives shoppers no warning."),
+          no("コンビニの商品[しょうひん]は、季節[きせつ]によって値段[ねだん]が変[か]わる。", "What changes with the season is which goods are displayed, not prices."),
+          yes("レジの近[ちか]くの商品[しょうひん]の並[なら]べ方[かた]にも、店[みせ]の考[かんが]えが表[あらわ]れている。", "Right: the last sentence — even that small space shows the seller's thinking."),
+          no("安[やす]い商品[しょうひん]は、客[きゃく]の役[やく]に立[た]たないことが多[おお]い。", "Nothing says cheap goods are useless."),
+        ],
+        ["レジの横の小さな場所にも、店のさまざまな工夫がある"],
+        "Both examples (impulse buys, seasonal goods) lead to the closing point: the space by the register is carefully planned.",
+      ),
+    ],
+    glossary: [
+      gloss("電池", "でんち", "battery"),
+      gloss("ついで買い", "ついでがい", "buying something extra while you are there"),
+      gloss("のどあめ", "のどあめ", "throat lozenge"),
+      gloss("工夫", "くふう", "clever planning; ingenuity"),
+    ],
+  }),
+
+  passage({
+    slug: "n3-mid-05-choir",
+    level: "N3",
+    format: "mid",
+    mock: 3,
+    title: "Joining a choir",
+    titleJa: "合唱団[がっしょうだん]に入[はい]って",
+    purpose: "Read an essay by someone who joined a choir as an adult, and find out what they learned.",
+    genre: "essay",
+    segments: [
+      para(
+        "30歳[さい]を過[す]ぎてから、近所[きんじょ]の合唱団[がっしょうだん]に入[はい]った。子[こ]どものころから歌[うた]うことは好[す]きだったが、人前[ひとまえ]で歌[うた]うのは恥[は]ずかしくて、ずっと避[さ]けてきた。でも、入[はい]ることにしたのは、仕事[しごと]と家[いえ]を行[い]ったり来[き]たりするだけの毎日[まいにち]を変[か]えたかったからだ。",
+        "After turning thirty, I joined a choir in my neighbourhood. I had always liked singing, but singing in front of people embarrassed me, and I had avoided it for years. I joined anyway because I wanted to change days that were nothing but going back and forth between work and home.",
+      ),
+      para(
+        "最初[さいしょ]の練習[れんしゅう]では、緊張[きんちょう]して声[こえ]がまったく出[で]なかった。すると、指導[しどう]してくれる先生[せんせい]が「上手[じょうず]に歌[うた]おうとしなくていいですよ。周[まわ]りの声[こえ]をよく聞[き]いてください」と言[い]った。言[い]われたとおりにしてみると、自分[じぶん]の声[こえ]がほかの人[ひと]の声[こえ]と重[かさ]なって、一[ひと]つの音楽[おんがく]になっていくのが分[わ]かった。",
+        "At the first rehearsal I was so nervous that no voice came out at all. Then the teacher who leads us said, \"You don't need to try to sing well. Listen carefully to the voices around you.\" When I did as I was told, I could feel my voice joining the others and becoming a single piece of music.",
+      ),
+      para(
+        "今[いま]では、週[しゅう]に一度[いちど]の練習[れんしゅう]が何[なに]よりの楽[たの]しみだ。一人[ひとり]で上手[じょうず]になることより、みんなで一[ひと]つのものを作[つく]ることのほうが、ずっと大切[たいせつ]なのだと知[し]った。",
+        "Now the weekly rehearsal is what I look forward to most. I have learned that making one thing together matters far more than getting good on your own.",
+      ),
+    ],
+    questions: [
+      q(
+        "q1",
+        "reason",
+        "筆者[ひっしゃ]が合唱団[がっしょうだん]に入[はい]ることにしたのはなぜか。",
+        [
+          yes("仕事[しごと]と家[いえ]の往復[おうふく]だけの毎日[まいにち]を変[か]えたかったから", "Right: 〜からだ — the writer wanted to change a routine of just work and home."),
+          no("子[こ]どものころから、人前[ひとまえ]で歌[うた]うのが得意[とくい]だったから", "Singing in front of people embarrassed the writer."),
+          no("指導[しどう]してくれる先生[せんせい]に誘[さそ]われたから", "The teacher appears only at the first rehearsal, after joining."),
+          no("歌[うた]が上手[じょうず]になりたかったから", "Getting good is not the reason given — and later the writer says it matters less."),
+        ],
+        ["仕事と家を行ったり来たりするだけの毎日を変えたかったからだ"],
+        "それでも入ることにしたのは…からだ states the reason directly.",
+      ),
+      q(
+        "q2",
+        "underline",
+        "「①上手[じょうず]に歌[うた]おうとしなくていいですよ」とあるが、先生[せんせい]はどんなことを伝[つた]えたかったのか。",
+        [
+          no("練習[れんしゅう]では、声[こえ]を出[だ]さなくてもかまわない。", "The teacher wants the writer to sing — while listening to others."),
+          no("歌[うた]が上手[じょうず]でない人[ひと]は、合唱団[がっしょうだん]に入[はい]らないほうがいい。", "The teacher is encouraging, not turning anyone away."),
+          yes("一人[ひとり]で上手[じょうず]に歌[うた]うより、周[まわ]りと声[こえ]を合[あ]わせることが大切[たいせつ]だ。", "Right: the next sentence — listen to the voices around you."),
+          no("緊張[きんちょう]しないように、小[ちい]さい声[こえ]で歌[うた]ったほうがいい。", "Volume is not mentioned; listening to others is."),
+        ],
+        ["周りの声をよく聞いてください"],
+        "The teacher's advice continues: listen to the others. Singing together matters more than singing well alone.",
+        { quote: "上手に歌おうとしなくていいですよ", label: "①" },
+      ),
+      q(
+        "q3",
+        "author",
+        "筆者[ひっしゃ]の考[かんが]えに合[あ]うものはどれか。",
+        [
+          no("合唱[がっしょう]は、上手[じょうず]な人[ひと]だけで歌[うた]うほうがいい。", "The writer values singing together over individual skill."),
+          no("大人[おとな]になってから新[あたら]しいことを始[はじ]めるのは難[むずか]しい。", "The writer started at thirty and now enjoys it most of all."),
+          yes("人[ひと]といっしょに一[ひと]つのものを作[つく]ることに、大[おお]きな意味[いみ]がある。", "Right: making one thing together matters far more than getting good alone."),
+          no("恥[は]ずかしいことは、無理[むり]にしなくてもいい。", "The writer overcame embarrassment and is glad of it."),
+        ],
+        ["みんなで一つのものを作ることのほうが、ずっと大切なのだと知った"],
+        "The last sentence states what the writer learned.",
+      ),
+    ],
+    glossary: [
+      gloss("筆者", "ひっしゃ", "the writer (of this text)"),
+      gloss("合唱団", "がっしょうだん", "choir"),
+      gloss("指導", "しどう", "coaching; instruction"),
+      gloss("往復", "おうふく", "going and coming back"),
+      gloss("重なる", "かさなる", "to overlap; to blend together"),
+    ],
+  }),
+
+  passage({
+    slug: "n3-mid-06-the-dog",
+    level: "N3",
+    format: "mid",
+    mock: 3,
+    title: "Living with a dog",
+    titleJa: "犬[いぬ]との生活[せいかつ]",
+    purpose: "Read an essay about taking in a dog and find out how the writer's life changed.",
+    genre: "essay",
+    segments: [
+      para(
+        "半年前[はんとしまえ]から、犬[いぬ]を飼[か]っている。友人[ゆうじん]が引[ひ]っ越[こ]しで飼[か]えなくなった犬[いぬ]を、私[わたし]が引[ひ]き取[と]ったのだ。それまでの私[わたし]は、休[やす]みの日[ひ]は昼[ひる]まで寝[ね]ていて、ほとんど外[そと]に出[で]なかった。近所[きんじょ]にどんな人[ひと]が住[す]んでいるのかも、よく知[し]らなかった。",
+        "I have had a dog for six months. A friend could no longer keep it after moving, so I took it in. Until then, on my days off I would sleep until noon and hardly go out at all. I didn't even really know who lived in my neighbourhood.",
+      ),
+      para(
+        "しかし、犬[いぬ]がいるとそうはいかない。朝[あさ]7時[じ]になると、犬[いぬ]がベッドのそばに来[き]て、散歩[さんぽ]に行[い]こうと私[わたし]を起[お]こすからだ。初[はじ]めはそれが面倒[めんどう]でしかたがなかった。ところが、毎朝[まいあさ]同[おな]じ道[みち]を歩[ある]いているうちに、同[おな]じように犬[いぬ]を連[つ]れた人[ひと]たちとあいさつをするようになり、近所[きんじょ]に知[し]り合[あ]いが増[ふ]えていった。",
+        "But with a dog, that's not possible. At seven in the morning the dog comes to my bed and wakes me up to go for a walk. At first I found that a terrible bother. But as I walked the same road every morning, I started greeting other people walking their dogs, and I got to know more people in the neighbourhood.",
+      ),
+      para(
+        "今[いま]では、朝[あさ]の散歩[さんぽ]は私[わたし]の一日[いちにち]に欠[か]かせない時間[じかん]になっている。犬[いぬ]を助[たす]けたつもりだったが、本当[ほんとう]に助[たす]けられたのは、私[わたし]のほうだったのかもしれない。",
+        "Now the morning walk is a part of my day I can't do without. I thought I was helping the dog, but perhaps the one who was really helped was me.",
+      ),
+    ],
+    questions: [
+      q(
+        "q1",
+        "content",
+        "犬[いぬ]を飼[か]う前[まえ]、筆者[ひっしゃ]は休[やす]みの日[ひ]をどのように過[す]ごしていたか。",
+        [
+          no("朝[あさ]早[はや]く起[お]きて、散歩[さんぽ]をしていた。", "Early walks started only because of the dog."),
+          no("友人[ゆうじん]と出[で]かけることが多[おお]かった。", "The writer hardly went out."),
+          yes("昼[ひる]まで寝[ね]ていて、あまり外[そと]に出[で]なかった。", "Right: 昼まで寝ていて、ほとんど外に出なかった."),
+          no("近所[きんじょ]の人[ひと]とよく話[はな]していた。", "Getting to know the neighbours came after the dog arrived."),
+        ],
+        ["休みの日は昼まで寝ていて、ほとんど外に出なかった"],
+        "それまでの私 (me until then) describes the old days off: sleeping until noon, hardly going out.",
+      ),
+      q(
+        "q2",
+        "reference",
+        "「①それ」とは何[なに]か。",
+        [
+          no("友人[ゆうじん]の犬[いぬ]を引[ひ]き取[と]ったこと", "That happened earlier and is not described as a bother."),
+          no("近所[きんじょ]の人[ひと]にあいさつをすること", "Greeting people comes later and is a good thing."),
+          no("休[やす]みの日[ひ]に昼[ひる]まで寝[ね]ること", "That was the old habit, before the dog."),
+          yes("朝[あさ]7時[じ]に犬[いぬ]に起[お]こされて、散歩[さんぽ]に行[い]くこと", "Right: それ points back to being woken at seven for a walk."),
+        ],
+        ["朝7時になると、犬がベッドのそばに来て、散歩に行こうと私を起こすからだ"],
+        "それ refers to the sentence just before it: the dog waking the writer at seven for a walk.",
+        { quote: "それ", seg: 1, label: "①" },
+      ),
+      q(
+        "q3",
+        "author",
+        "筆者[ひっしゃ]は、犬[いぬ]を飼[か]ってどのように感[かん]じているか。",
+        [
+          yes("犬[いぬ]のおかげで生活[せいかつ]が変[か]わり、近所[きんじょ]に知[し]り合[あ]いもできた。", "Right: the walks became essential and brought new acquaintances — the writer feels helped."),
+          no("犬[いぬ]の世話[せわ]は大変[たいへん]なので、飼[か]わなければよかった。", "The bother was only at first; now the walks are indispensable."),
+          no("犬[いぬ]を飼[か]うなら、友人[ゆうじん]に相談[そうだん]したほうがいい。", "No such advice is given."),
+          no("犬[いぬ]は、一人[ひとり]で暮[く]らす人[ひと]には向[む]いていない。", "The writer's experience suggests the opposite."),
+        ],
+        ["朝の散歩は私の一日に欠かせない時間になっている", "本当に助けられたのは、私のほうだったのかもしれない"],
+        "The last paragraph: the walk has become essential, and the writer feels it was they who were helped.",
+      ),
+    ],
+    glossary: [
+      gloss("筆者", "ひっしゃ", "the writer (of this text)"),
+      gloss("引っ越し", "ひっこし", "moving house"),
+      gloss("引き取る", "ひきとる", "to take in (and look after)"),
+      gloss("知り合い", "しりあい", "acquaintance"),
+      gloss("面倒", "めんどう", "bother; trouble"),
+      gloss("欠かせない", "かかせない", "indispensable"),
+    ],
+  }),
+
+  passage({
+    slug: "n3-mid-07-lost-property",
+    level: "N3",
+    format: "mid",
+    mock: 4,
+    title: "Things left on trains",
+    titleJa: "電車[でんしゃ]の忘[わす]れ物[もの]",
+    purpose: "Read an explanation of what happens to things left on trains, and find out the best way to get yours back.",
+    genre: "explanation",
+    segments: [
+      para(
+        "電車[でんしゃ]の中[なか]に忘[わす]れられたかさやかばんは、どうなるのだろうか。ある鉄道[てつどう]会社[がいしゃ]によると、忘[わす]れ物[もの]はまず駅[えき]で預[あず]かり、何日[なんにち]かたつと、大[おお]きな駅[えき]にある忘[わす]れ物[もの]センターに集[あつ]められるという。",
+        "What happens to umbrellas and bags left on trains? According to one railway company, lost property is first kept at the station, and after a few days it is collected at the lost-property centre at a major station.",
+      ),
+      para(
+        "一番[いちばん]多[おお]いのはかさで、雨[あめ]の日[ひ]の次[つぎ]の日[ひ]には特[とく]に増[ふ]える。朝[あさ]は降[ふ]っていた雨[あめ]が帰[かえ]りにはやんでいて、電車[でんしゃ]に置[お]いたまま降[お]りてしまうのだ。しかし、かさの持[も]ち主[ぬし]の多[おお]くは取[と]りに来[こ]ない。安[やす]いかさなら新[あたら]しく買[か]ったほうが早[はや]いと考[かんが]える人[ひと]が多[おお]いからだ。一方[いっぽう]、財布[さいふ]や携帯[けいたい]電話[でんわ]は、持[も]ち主[ぬし]が見[み]つかることが多[おお]い。中[なか]に入[はい]っている身分[みぶん]証明書[しょうめいしょ]などから、連絡[れんらく]できるからである。",
+        "The most common item is umbrellas, especially on the day after rain: it was raining in the morning, it has stopped by the time people go home, and they get off leaving the umbrella on the train. But most of their owners never come for them, because many people think it is quicker to buy a new one if it was cheap. Wallets and mobile phones, on the other hand, are often returned to their owners, because the ID inside lets the company contact them.",
+      ),
+      para(
+        "最近[さいきん]は、インターネットで忘[わす]れ物[もの]を探[さが]せるようにした会社[かいしゃ]もある。忘[わす]れ物[もの]をしたら、なるべく早[はや]く問[と]い合[あ]わせることが、見[み]つけるための一番[いちばん]の近道[ちかみち]だ。",
+        "Recently some companies have made it possible to search for lost property online. If you leave something behind, asking about it as soon as possible is the quickest way to find it.",
+      ),
+    ],
+    questions: [
+      q(
+        "q1",
+        "content",
+        "忘[わす]れ物[もの]について、正[ただ]しいものはどれか。",
+        [
+          no("忘[わす]れ物[もの]は、すぐに忘[わす]れ物[もの]センターに送[おく]られる。", "Items stay at the station first and go to the centre after some days."),
+          yes("忘[わす]れ物[もの]は、まず駅[えき]で預[あず]かり、何日[なんにち]かたってからセンターに集[あつ]められる。", "Right: first the station keeps it, then after a few days it goes to the centre."),
+          no("忘[わす]れ物[もの]は、インターネットでしか探[さが]せない。", "Some companies offer online search; it is not the only way."),
+          no("忘[わす]れ物[もの]の中[なか]で一番[いちばん]多[おお]いのは財布[さいふ]だ。", "Umbrellas are the most common."),
+        ],
+        ["忘れ物はまず駅で預かり、何日かたつと、大きな駅にある忘れ物センターに集められる"],
+        "The first paragraph describes the steps: station first, then the centre after some days.",
+      ),
+      q(
+        "q2",
+        "reason",
+        "かさの持[も]ち主[ぬし]の多[おお]くが取[と]りに来[こ]ないのはなぜか。",
+        [
+          no("かさを忘[わす]れたことに気[き]がつかないから", "Not noticing is not the reason given."),
+          no("忘[わす]れ物[もの]センターが遠[とお]いから", "Distance is not mentioned."),
+          yes("安[やす]いかさなら、新[あたら]しく買[か]うほうが早[はや]いと思[おも]うから", "Right: 〜からだ — buying a new cheap one seems quicker."),
+          no("雨[あめ]がやんだら、かさは必要[ひつよう]ないから", "The text never says this."),
+        ],
+        ["安いかさなら新しく買ったほうが早いと考える人が多いからだ"],
+        "The reason follows directly with 〜からだ: for a cheap umbrella, buying a new one is quicker.",
+      ),
+      q(
+        "q3",
+        "gist",
+        "この文章[ぶんしょう]で一番[いちばん]言[い]いたいことは何[なに]か。",
+        [
+          yes("忘[わす]れ物[もの]をしたら、できるだけ早[はや]く問[と]い合[あ]わせたほうがいい。", "Right: the closing advice — ask as soon as possible."),
+          no("かさは、安[やす]いものを買[か]ったほうがいい。", "Cheap umbrellas explain why owners don't come; it is not advice."),
+          no("財布[さいふ]には、必[かなら]ず身分[みぶん]証明書[しょうめいしょ]を入[い]れておくべきだ。", "ID helps return wallets, but the text gives no such rule."),
+          no("鉄道[てつどう]会社[がいしゃ]は、忘[わす]れ物[もの]を早[はや]く捨[す]てたほうがいい。", "Nothing like this is said."),
+        ],
+        ["なるべく早く問い合わせることが、見つけるための一番の近道だ"],
+        "After explaining what happens to lost property, the text ends with its advice: ask quickly.",
+      ),
+    ],
+    glossary: [
+      gloss("鉄道", "てつどう", "railway"),
+      gloss("預かる", "あずかる", "to look after (something for someone)"),
+      gloss("持ち主", "もちぬし", "owner"),
+      gloss("身分証明書", "みぶんしょうめいしょ", "proof of identity; ID"),
+      gloss("問い合わせる", "といあわせる", "to ask; to inquire"),
+      gloss("近道", "ちかみち", "shortcut; the quickest way"),
+    ],
+  }),
+
+  passage({
+    slug: "n3-mid-08-small-bookshop",
+    level: "N3",
+    format: "mid",
+    mock: 4,
+    title: "A small bookshop",
+    titleJa: "小[ちい]さな本屋[ほんや]",
+    purpose: "Read about a small bookshop and find out why customers come from far away.",
+    genre: "article",
+    segments: [
+      para(
+        "駅前[えきまえ]の小[ちい]さな本屋[ほんや]が、最近[さいきん]人気[にんき]を集[あつ]めている。店[みせ]の広[ひろ]さは大[おお]きな書店[しょてん]の十分[じゅうぶん]の一[いち]ほどで、置[お]いてある本[ほん]の数[かず]も多[おお]くない。それなのに、休[やす]みの日[ひ]には遠[とお]くから来[く]る客[きゃく]もいるという。店[みせ]の前[まえ]に人[ひと]が並[なら]ぶことさえあるそうだ。",
+        "A small bookshop in front of the station has become popular recently. It is about a tenth the size of a big bookstore, and it doesn't stock many books. Even so, on weekends some customers come from far away. Sometimes there is even a queue outside.",
+      ),
+      para(
+        "人気[にんき]の理由[りゆう]は、本[ほん]の並[なら]べ方[かた]にある。この店[みせ]では、本[ほん]を作家[さっか]の名前[なまえ]の順[じゅん]ではなく、「雨[あめ]の日[ひ]に読[よ]みたい本[ほん]」「眠[ねむ]れない夜[よる]に」のようなテーマごとに並[なら]べている。店主[てんしゅ]によると、こうすることで、客[きゃく]は探[さが]していなかった本[ほん]に出会[であ]えるのだそうだ。インターネットで本[ほん]を買[か]うと、自分[じぶん]が知[し]っている本[ほん]しか目[め]に入[はい]らない。",
+        "The reason lies in how the books are arranged. Instead of ordering them by author's name, the shop arranges them by theme, such as \"Books for a rainy day\" or \"For sleepless nights.\" According to the owner, this way customers come across books they weren't looking for. When you buy books online, you only see the ones you already know.",
+      ),
+      para(
+        "欲[ほ]しい本[ほん]がすぐに手[て]に入[はい]る時代[じだい]だからこそ、思[おも]いがけない一冊[いっさつ]との出会[であ]いを楽[たの]しめる場所[ばしょ]が求[もと]められているのだろう。",
+        "Precisely because we can get any book we want straight away, people seem to be looking for places where they can enjoy meeting an unexpected book.",
+      ),
+    ],
+    questions: [
+      q(
+        "q1",
+        "content",
+        "この本屋[ほんや]について、正[ただ]しいものはどれか。",
+        [
+          no("大[おお]きな書店[しょてん]と同[おな]じくらい、たくさんの本[ほん]が置[お]いてある。", "It is about a tenth of the size, with not many books."),
+          no("本[ほん]が作家[さっか]の名前[なまえ]の順[じゅん]に並[なら]べてある。", "The shop arranges books by theme instead."),
+          no("インターネットでも本[ほん]を売[う]っている。", "Online shopping is mentioned only as a contrast."),
+          yes("店[みせ]は小[ちい]さいが、遠[とお]くから来[く]る客[きゃく]もいる。", "Right: small and with few books, yet some customers come from far away."),
+        ],
+        ["休みの日には遠くから来る客もいるという"],
+        "The first paragraph: the shop is small (それなのに) yet people come from far away.",
+      ),
+      q(
+        "q2",
+        "reference",
+        "「①こうする」とは、どうすることか。",
+        [
+          yes("本[ほん]をテーマごとに分[わ]けて並[なら]べること", "Right: こう points back to arranging books by theme."),
+          no("本[ほん]を作家[さっか]の名前[なまえ]の順[じゅん]に並[なら]べること", "That is what the shop does not do (ではなく)."),
+          no("インターネットで本[ほん]を売[う]ること", "Online buying comes after and is the contrast."),
+          no("店[みせ]を駅[えき]の近[ちか]くに作[つく]ること", "The location is not what the owner is explaining."),
+        ],
+        ["「雨の日に読みたい本」「眠れない夜に」のようなテーマごとに並べている"],
+        "こう refers to the sentence before: arranging books by themes.",
+        { quote: "こうする", label: "①" },
+      ),
+      q(
+        "q3",
+        "author",
+        "筆者[ひっしゃ]の考[かんが]えに合[あ]うものはどれか。",
+        [
+          no("本[ほん]は、インターネットで買[か]うほうが便利[べんり]だ。", "The writer contrasts online buying with the shop's value; convenience is not the point."),
+          yes("思[おも]いがけない本[ほん]に出会[であ]える店[みせ]には、今[いま]の時代[じだい]だからこそ価値[かち]がある。", "Right: the last sentence — such places are wanted precisely because books are easy to get."),
+          no("小[ちい]さい本屋[ほんや]は、置[お]く本[ほん]の数[かず]を多[おお]くするべきだ。", "The writer praises the shop as it is."),
+          no("本屋[ほんや]は、作家[さっか]ごとに本[ほん]を並[なら]べたほうが探[さが]しやすい。", "The article is about the value of not doing this."),
+        ],
+        ["思いがけない一冊との出会いを楽しめる場所が求められているのだろう"],
+        "The writer's view comes last, with だからこそ: such places matter now.",
+      ),
+    ],
+    glossary: [
+      gloss("筆者", "ひっしゃ", "the writer (of this text)"),
+      gloss("書店", "しょてん", "bookstore"),
+      gloss("店主", "てんしゅ", "shop owner"),
+      gloss("思いがけない", "おもいがけない", "unexpected"),
+      gloss("求める", "もとめる", "to look for; to want"),
+    ],
+  }),
+];

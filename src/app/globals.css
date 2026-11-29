@@ -1,0 +1,648 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================================
+   Base layer — Apple / Human Interface.
+   Tokens come from src/styles/tokens.css (imported first in the root layout).
+   ============================================================================ */
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "palt" 1; /* proportional metrics for JP */
+    font-optical-sizing: auto;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: var(--leading-normal);
+    letter-spacing: var(--tracking-normal);
+    font-weight: var(--weight-regular);
+    min-height: 100dvh;
+  }
+
+  /* Japanese: platform JP face, a touch more air between lines.
+     Tracking resets to 0 — negative tracking hurts kana/kanji legibility. */
+  :lang(ja),
+  .jp {
+    font-family: var(--font-jp-sans);
+    line-height: var(--leading-relaxed);
+    letter-spacing: 0;
+    font-feature-settings: "palt" 1;
+  }
+
+  /* Display Japanese — big kanji, medium weight. Apple never goes black-heavy. */
+  .jp-serif,
+  .jp-display {
+    font-family: var(--font-jp-sans);
+    font-weight: var(--weight-semibold);
+    letter-spacing: 0;
+  }
+
+  /* Headings: semibold, tight tracking, balanced wrapping. */
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    color: var(--color-foreground);
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-display);
+    font-weight: var(--weight-semibold);
+    text-wrap: balance;
+  }
+  h1 {
+    font-weight: var(--weight-semibold);
+  }
+  h2,
+  h3 {
+    font-weight: var(--weight-semibold);
+    line-height: var(--leading-snug);
+  }
+  h4 {
+    font-weight: var(--weight-semibold);
+    line-height: var(--leading-snug);
+  }
+
+  /* Inline links — the quieter link blue, underlined on hover only. */
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .prose a,
+  a.link {
+    color: var(--color-link);
+  }
+  .prose a:hover,
+  a.link:hover {
+    text-decoration: underline;
+  }
+
+  /* Focus: a soft blue halo, the Apple way — no hard outline. */
+  :focus-visible {
+    outline: none;
+    box-shadow: var(--shadow-focus);
+    border-radius: var(--radius-sm);
+  }
+
+  ::selection {
+    background: var(--color-accent-soft);
+    color: var(--color-foreground);
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border-strong) transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: var(--color-border-strong);
+    border-radius: 999px;
+    border: 4px solid transparent;
+    background-clip: content-box;
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-muted-foreground);
+    background-clip: content-box;
+  }
+}
+
+/* ============================================================================
+   Components — quiet surfaces, hairline separation.
+   ============================================================================ */
+
+@layer components {
+  /* The card: white surface, hairline border, generous radius, no shadow.
+     Depth comes from tone, so a card on canvas-gray reads as elevated. */
+  .surface,
+  .sticker {
+    background: var(--color-card);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: none;
+  }
+
+  /* Legacy coloured-shadow variants — flattened to plain surfaces. */
+  .sticker-pink,
+  .sticker-violet,
+  .sticker-amber,
+  .sticker-mint {
+    box-shadow: none;
+  }
+
+  /* Floating material — the command palette, the assistant drawer, anything
+     that hovers above live page content. It MUST be opaque: these panels sit
+     directly over text, so any translucency lets the page bleed through and
+     the panel becomes unreadable. Elevation comes from the shadow, not from
+     transparency. */
+  .material-raised {
+    background: var(--color-card);
+    color: var(--color-foreground);
+    border-color: var(--color-border);
+    box-shadow: var(--shadow-lg);
+  }
+
+  /* A quieter well — canvas tone, no border needed. */
+  .surface-sunken,
+  .well {
+    background: var(--color-muted);
+    border: none;
+    border-radius: var(--radius-md);
+  }
+
+  /* Section bands — the alternating white/gray rhythm Apple uses instead of
+     dividing rules. */
+  .band {
+    background: var(--surface-0);
+  }
+  .band-alt {
+    background: var(--surface-1);
+  }
+
+  /* Hover: a whisper of lift, nothing more. */
+  .pop,
+  .wiggle-hover {
+    transition:
+      background-color var(--duration-base) var(--ease-standard),
+      border-color var(--duration-base) var(--ease-standard),
+      box-shadow var(--duration-base) var(--ease-standard),
+      transform var(--duration-base) var(--ease-standard);
+  }
+  .pop:hover,
+  .wiggle-hover:hover {
+    box-shadow: var(--shadow-md);
+    transform: none;
+  }
+  .pop:active {
+    box-shadow: var(--shadow-xs);
+    transform: none;
+  }
+
+  .hairline {
+    border-color: var(--color-border);
+  }
+
+  /* Micro-label — uppercase, but light-weight and quiet, not a shout. */
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: var(--text-2xs);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--color-muted-foreground);
+    font-weight: var(--weight-semibold);
+  }
+
+  /* Pill CTA — the one place electric blue appears. */
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    background: var(--color-accent);
+    color: var(--color-accent-foreground);
+    border-radius: var(--radius-full);
+    padding: 12px 22px;
+    font-size: var(--text-base);
+    font-weight: var(--weight-regular);
+    line-height: 1.2;
+    transition:
+      background-color var(--duration-fast) var(--ease-standard),
+      opacity var(--duration-fast) var(--ease-standard);
+  }
+  .cta:hover {
+    background: var(--color-accent-hover);
+  }
+  .cta:active {
+    opacity: 0.85;
+  }
+
+  .cta-quiet {
+    background: var(--surface-2);
+    color: var(--color-foreground);
+  }
+  .cta-quiet:hover {
+    background: var(--color-border);
+  }
+
+  /* Arrow link — chevron text in link blue. */
+  .arrow-link {
+    color: var(--color-link);
+    font-size: var(--text-base);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .arrow-link:hover {
+    text-decoration: underline;
+  }
+
+  /* Patterns — retained but near-invisible in this system. */
+  .pattern-dots {
+    background-image: var(--pattern-dot);
+    background-size: var(--pattern-dot-size);
+  }
+  .pattern-grid {
+    background-image: var(--pattern-grid);
+    background-size: var(--pattern-grid-size);
+  }
+  .pattern-stripe {
+    background-image: none;
+  }
+
+  /* Legacy blob shapes — normalised to consistent soft radii. */
+  .blob-leaf,
+  .blob-bubble,
+  .blob-arch {
+    border-radius: var(--radius-lg);
+  }
+
+  /* The brand band's wash — blue into green, the two colours of the H-Bridge
+     mark. Built from the soft accent tokens so it follows the theme; the text
+     on top is ordinary foreground, which clears AA on both washes. */
+  /* Brand green as text. A component class rather than a Tailwind colour so it
+     needs no config reload — same reasoning as .bar-fill. */
+  .text-brand-green {
+    color: var(--color-progress);
+  }
+
+  /* Not a card. The wash cancels the content column's own padding so it runs
+     edge to edge, and fades out at the bottom so the page dissolves into the
+     interface instead of ending on a rectangle. */
+  .brand-hero {
+    margin-inline: -1rem;
+    padding-inline: 1rem;
+  }
+  @media (min-width: 768px) {
+    .brand-hero {
+      margin-inline: -2rem;
+      padding-inline: 2rem;
+    }
+  }
+
+  /* The wash sits on its own layer so the bottom fade masks the colour only —
+     masking the section itself would fade the logo and the type with it. */
+  .brand-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background-image: linear-gradient(
+      115deg,
+      var(--color-accent-soft) 0%,
+      var(--color-card) 48%,
+      var(--color-progress-soft) 100%
+    );
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 56%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 56%, transparent 100%);
+  }
+
+  /* Two drifting lights, blue and green — the colours of the mark. Kept at low
+     opacity and heavily blurred so the type above stays legible; the composite
+     was contrast-checked at full aura strength, not just over the base wash. */
+  .brand-hero-aura {
+    position: absolute;
+    inset: -30% -12%;
+    z-index: -1;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 52%, transparent 88%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 52%, transparent 88%);
+    background:
+      radial-gradient(
+        38% 46% at 24% 38%,
+        color-mix(in srgb, var(--color-accent) 12%, transparent),
+        transparent 70%
+      ),
+      radial-gradient(
+        38% 46% at 76% 62%,
+        color-mix(in srgb, var(--color-progress) 12%, transparent),
+        transparent 70%
+      );
+    filter: blur(44px);
+    animation: aura-drift 20s var(--ease-standard) infinite alternate;
+  }
+
+  @keyframes aura-drift {
+    from {
+      transform: translate3d(-2.5%, -1.5%, 0) scale(1);
+    }
+    to {
+      transform: translate3d(2.5%, 1.5%, 0) scale(1.07);
+    }
+  }
+
+  /* Secondary copy sits over BOTH the wash and an aura lobe, so it is checked
+     against the worst composite of the two, not against the card colour. The
+     ordinary greys fail there (light 3.74:1, dark 3.84:1 at full aura), so the
+     hero carries its own pair — 5.29:1 and 5.47:1 worst-case. */
+  .brand-hero .text-muted-foreground {
+    color: #55555a;
+  }
+  [data-theme="dark"] .brand-hero .text-muted-foreground {
+    color: #b0b0b5;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .brand-hero-aura {
+      animation: none;
+    }
+  }
+
+  /* H-Bridge logo theme swap. The app's dark mode is driven by
+     [data-theme="dark"], not prefers-color-scheme, so this cannot be a
+     Tailwind `dark:` variant. */
+  .brand-logo-on-dark {
+    display: none;
+  }
+  [data-theme="dark"] .brand-logo-on-light {
+    display: none;
+  }
+  [data-theme="dark"] .brand-logo-on-dark {
+    display: block;
+  }
+
+  /* Ruby (furigana). */
+  ruby {
+    ruby-align: center;
+  }
+  ruby rt {
+    font-size: 0.5em;
+    color: var(--color-muted-foreground);
+    font-weight: var(--weight-regular);
+    letter-spacing: 0;
+  }
+}
+
+/* ============================================================================
+   Entrance animations — things ease in, they don't pop.
+   ============================================================================ */
+
+/* Progress bar fill.
+   The real width is set inline, so the RESTING state is already correct — this
+   only scales it in. Animating width from 0 instead would make a filled bar
+   depend on JS animation frames landing, and a throttled tab (background,
+   low-power) would render every bar empty. */
+@keyframes bar-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.bar-fill {
+  transform-origin: left center;
+  animation: bar-grow var(--duration-slow) var(--ease-standard) both;
+  /* H-Bridge green carries progress everywhere. Defined here rather than as a
+     Tailwind colour so it survives without a config reload. */
+  background: var(--color-progress);
+}
+
+/* A flagged ("Focus") skill is greyed, never just a different hue. */
+.bar-fill.is-muted {
+  background: var(--color-border-strong);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar-fill {
+    animation: none;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+@keyframes scale-in {
+  from {
+    transform: scale(0.98);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up var(--duration-slow) var(--ease-out) both;
+}
+.animate-scale-in {
+  animation: scale-in var(--duration-base) var(--ease-out) both;
+}
+
+/* ── Accessibility ───────────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .wiggle-hover:hover,
+  .pop:hover,
+  .pop:active {
+    transform: none;
+  }
+}
+
+/* Increased contrast: darken the hairlines rather than thickening them. */
+@media (prefers-contrast: more) {
+  :root {
+    --color-border: #a1a1a6;
+    --color-border-strong: #6e6e73;
+    --color-muted-foreground: #4a4a4c;
+  }
+  [data-theme="dark"] {
+    --color-border: #636366;
+    --color-border-strong: #8e8e93;
+    --color-muted-foreground: #c7c7cc;
+  }
+}
+
+/* ── Grammar ─────────────────────────────────────────────────────────────── */
+/* The part of an example that shows the pattern: a tinted underline, not a
+   loud highlighter, and never colour alone (the underline carries it too). */
+.grammar-example mark {
+  background: var(--color-accent-soft);
+  color: inherit;
+  border-bottom: 2px solid var(--color-accent);
+  border-radius: 2px;
+  padding: 0 0.08em;
+}
+/* Cloze blank in practice items. */
+.cloze-blank {
+  display: inline-block;
+  min-width: 2.2em;
+  letter-spacing: 0.05em;
+  color: var(--color-muted-foreground);
+}
+
+/* ── Reading ─────────────────────────────────────────────────────────────── */
+/* The underlined part a 指示語/下線部 question asks about, with its label (①). */
+.reading-underline {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
+}
+.reading-ul-label {
+  font-size: 0.8em;
+  font-weight: var(--weight-semibold);
+  margin-right: 0.1em;
+}
+/* The span that proves an answer: tint plus an underline, never colour alone.
+   In forced-colors mode <mark> takes the system highlight colours. */
+.reading-proof {
+  background: var(--color-accent-soft);
+  color: inherit;
+  border-bottom: 2px solid var(--color-accent);
+  border-radius: 2px;
+  padding: 0 0.04em;
+}
+.reading-proof-cell {
+  background: var(--color-accent-soft);
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
+}
+/* Tap-a-word: words are tappable only in Study mode. */
+.reading-lookup .reading-word {
+  cursor: pointer;
+  border-radius: 3px;
+}
+.reading-lookup .reading-word:hover {
+  background: var(--color-surface-1);
+}
+/* Listen-along: the block being read. */
+.reading-current {
+  background: var(--color-surface-1);
+  box-shadow: inset 3px 0 0 var(--color-accent);
+  border-radius: 6px;
+  padding-left: 0.6rem;
+}
+.reading-body ruby rt {
+  font-size: 0.48em;
+}
+
+@font-face { font-family: Inter; src: url("/fonts/inter.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Hanken Grotesk"; src: url("/fonts/hanken-grotesk.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+.studio-toolbar { padding-inline: 1rem; }
+@media (min-width:768px) { .studio-toolbar { padding-inline: 2rem; } }
+.studio-sheet { background: var(--color-card); border-radius: 20px 20px 0 0; margin-top: .5rem; }
+.studio-heading, .studio-hero h2 { font: 300 clamp(2.25rem, 5vw, 3rem)/1.08 var(--font-display); letter-spacing: -.02em; }
+.studio-strip { display:flex; align-items:center; justify-content:center; gap:1rem; background:var(--surface-1); border-radius:20px; padding:.4rem 1rem; font-size:.8125rem; }
+.studio-strip a, .cta-quiet { background:var(--color-card); border:1px solid var(--color-border); border-radius:999px; }
+.studio-strip a { padding:.25rem .85rem; }
+.studio-hero {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-template-areas:"logo logo" "title summary" "actions summary";
+  align-items:start;
+  gap:1rem 2rem;
+  padding-block:clamp(1.75rem,3vw,3rem);
+}
+.studio-mark { grid-area:logo; width:7rem; height:auto; }
+.studio-hero h2 { grid-area:title; }
+.studio-hero p { grid-area:summary; color:var(--color-muted-foreground); max-width:33ch; line-height:1.65; }
+.studio-actions { grid-area:actions; display:flex; gap:.5rem; }
+.cta { min-height:36px; padding:.45rem 1.25rem; font-size:.9375rem; }
+.cta-quiet { background:var(--color-card); color:var(--color-foreground); }
+.skill-panel { --slide:clamp(9rem,23vw,13rem); background:var(--surface-1); border-radius:20px; padding:1rem .5rem 1.5rem; }
+.skill-segments { display:flex; max-width:calc(3 * var(--slide) + 8px); margin:auto; padding:4px; border-radius:15px; background:var(--surface-2); }
+.skill-segments button { flex:1; min-height:36px; padding:.25rem; border-radius:12px; font-size:clamp(.72rem,2vw,.875rem); }
+.skill-segments button[aria-pressed="true"] { background:var(--color-card); box-shadow:var(--shadow-sm); }
+.skill-segments button[aria-pressed="true"]::before { content:""; display:inline-block; width:6px; height:6px; border-radius:50%; background:#ef855e; margin-right:.4em; }
+.skill-stage { animation: skill-reveal .3s ease-out; }
+.skill-rail { display:flex; overflow-x:auto; padding-inline:calc((100% - var(--slide))/2); scroll-snap-type:x mandatory; scrollbar-width:none; mask-image:linear-gradient(to right,transparent,#000 12%,#000 88%,transparent); }
+.skill-slide { flex:0 0 var(--slide); display:grid; justify-items:center; align-content:end; scroll-snap-align:center; padding:2rem 0 .5rem; }
+.skill-slide small { color:var(--color-muted-foreground); }
+.orb { --a:#ef5e39; --b:#fdb874; --c:#ffead1; position:relative; display:grid; place-items:center; overflow:hidden; isolation:isolate; width:min(76%,150px); aspect-ratio:1; border-radius:50%; margin:0 0 1.25rem; transform:scale(.84); transition:transform .4s ease-out; background:var(--b); }
+.orb[data-tone="1"] { --a:#974292; --b:#cda4ec; --c:#ffc9c9; }
+.orb[data-tone="2"] { --a:#684a40; --b:#879fb6; --c:#f2d7bc; }
+.orb[data-tone="3"] { --a:#739976; --b:#b5deb1; --c:#f3f6cb; }
+.orb::before, .orb::after { content:""; position:absolute; pointer-events:none; }
+.orb::before { inset:-10%; background:radial-gradient(ellipse at 27% 30%,var(--c),transparent 45%),radial-gradient(ellipse at 70% 72%,var(--a) 8%,transparent 59%),radial-gradient(at 27% 90%,var(--b),var(--c)); filter:blur(4px); animation:orb-swirl 26s linear infinite; }
+.orb::after { inset:0; opacity:.22; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23888' filter='url(%23n)' d='M0 0h120v120H0z'/%3E%3C/svg%3E"); }
+.skill-slide[data-active="true"] .orb { transform:scale(1); }
+.orb-action { z-index:1; display:grid; place-items:center; border-radius:50%; background:white; color:black; width:42px; height:42px; opacity:0; transition:opacity .25s; }
+.skill-slide[data-active="true"] .orb-action, .skill-slide:focus-visible .orb-action { opacity:1; }
+.skill-arrows { display:flex; justify-content:center; gap:.5rem; margin-top:.5rem; }
+.skill-arrows button { display:grid; place-items:center; width:36px; height:36px; border:1px solid var(--color-border); border-radius:50%; background:var(--color-card); }
+.skill-arrows button:disabled { opacity:.4; }
+:focus-visible { outline:2px solid var(--color-ring); outline-offset:2px; }
+@keyframes orb-swirl { to { transform:rotate(360deg); } }
+@keyframes skill-reveal { from { opacity:.4; } to { opacity:1; } }
+@media(max-width:900px) { .studio-hero { grid-template-columns:1fr; grid-template-areas:"logo" "title" "summary" "actions"; gap:1rem; } .studio-hero p { max-width:42ch; } }
+@media(prefers-reduced-motion:reduce) { .orb::before,.skill-stage { animation:none; } .orb,.orb-action { transition:none; } }
+
+/* The search pill owns the focus indicator for its input. */
+.palette-search:focus-within {
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-border-strong) 18%, transparent);
+}
+.palette-search input:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+@media (forced-colors: active) {
+  .palette-search:focus-within { outline: 2px solid Highlight; }
+}
+
+/* Reuse the skill carousel's textured orb in the study dashboard. */
+.home-orb-stage {
+  position: relative;
+  display: grid;
+  min-height: 9rem;
+  place-items: center;
+  overflow: hidden;
+  isolation: isolate;
+}
+.home-orb-stage .home-orb {
+  width: clamp(6rem, 17vw, 11.5rem);
+  margin: 0;
+  transform: none;
+}
+.home-orb-guide,
+.home-orb-guide::before {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: clamp(9rem, 29vw, 17rem);
+  aspect-ratio: 1;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.home-orb-guide::before {
+  content: "";
+  width: 123%;
+  opacity: .55;
+}
+@media (min-width: 640px) {
+  .home-orb-stage { min-height: 0; }
+}

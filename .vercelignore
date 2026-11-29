@@ -1,0 +1,11 @@
+.env
+.env.*
+*.dump
+*.sql
+*.tgz
+node_modules
+.next
+.next-*
+data/raw
+docs
+coverage

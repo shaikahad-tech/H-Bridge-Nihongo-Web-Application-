@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nihongo — Design System</title>
+<style>
+:root{
+  --palette-primary-ink:#1d1d1f;--palette-deep-gray:#474747;--palette-mid-gray:#707070;
+  --palette-quiet-dot:#777779;--palette-hairline:#d6d6d6;--palette-cool-wash:#e8e8ed;
+  --palette-canvas:#f5f5f7;--palette-faded-surface:#fafafc;--palette-paper:#fff;
+  --palette-electric-blue:#0071e3;--palette-link-blue:#0066cc;--palette-ember:#b64400;
+  --palette-sky:#c8d8e0;--palette-citrus:#dddc8c;--palette-starlight:#f0e4d3;
+  --palette-silver:#e3e4e5;--palette-blush:#e8d0d0;--palette-indigo:#596680;--palette-midnight:#2e3642;
+  --bg:var(--palette-paper);--fg:var(--palette-primary-ink);--muted:var(--palette-canvas);
+  --muted-fg:var(--palette-mid-gray);--border:var(--palette-hairline);
+  --s0:#fff;--s1:#f5f5f7;--s2:#e8e8ed;--s3:#fafafc;
+  --accent:#0071e3;--accent-soft:#e3effc;--link:#0066cc;
+  --success:#1c7530;--warning:#b64400;--danger:#c9372c;
+  --n5:#c8d8e0;--n5i:#2f4a5a;--n4:#dddc8c;--n4i:#4a4a1e;--n3:#f0e4d3;--n3i:#6b5439;
+  --n2:#e8d0d0;--n2i:#6e4444;--n1:#596680;--n1i:#fff;
+  --r-md:10px;--r-lg:18px;--r-xl:28px;--r-full:980px;
+  --sh-sm:0 2px 8px rgba(0,0,0,.05);--sh-md:0 4px 16px rgba(0,0,0,.07);
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --font-jp:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--fg);font-size:17px;line-height:1.47;letter-spacing:-.022em;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1024px;margin:0 auto;padding:0 24px}
+section{padding:64px 0;border-bottom:1px solid var(--border)}
+section.alt{background:var(--s1)}
+h1{font-size:56px;font-weight:600;letter-spacing:-.015em;line-height:1.07;margin-bottom:12px}
+h2{font-size:32px;font-weight:600;letter-spacing:-.015em;line-height:1.13;margin-bottom:8px}
+h3{font-size:21px;font-weight:600;letter-spacing:-.01em;margin-bottom:16px}
+.lede{font-size:21px;color:var(--muted-fg);max-width:60ch}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:var(--muted-fg);margin-bottom:10px}
+.grid{display:grid;gap:16px;margin-top:28px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.card{background:#fff;border:1px solid var(--border);border-radius:var(--r-lg);padding:24px;transition:box-shadow .25s cubic-bezier(.4,0,.2,1)}
+.card:hover{box-shadow:var(--sh-md)}
+.sw{border-radius:var(--r-md);overflow:hidden;border:1px solid var(--border)}
+.sw .chip{height:76px}
+.sw .meta{padding:10px 12px;font-size:12px;background:#fff}
+.sw .meta b{display:block;font-weight:600;font-size:14px;letter-spacing:-.01em}
+.sw .meta code{color:var(--muted-fg);font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:11px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:var(--r-full);padding:12px 22px;font-family:var(--font);font-size:17px;cursor:pointer;transition:.15s cubic-bezier(.4,0,.2,1)}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:#0077ed}
+.btn-secondary{background:var(--s2);color:var(--fg)}
+.btn-secondary:hover{background:var(--border)}
+.btn-ghost{background:transparent;color:var(--link)}
+.btn-ghost:hover{background:var(--s1)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:20px}
+.badge{display:inline-flex;align-items:center;border-radius:var(--r-full);padding:3px 10px;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.02em}
+.tab{border-radius:var(--r-full);padding:8px 16px;font-size:14px;font-weight:500;border:1px solid var(--border);background:#fff;cursor:pointer;font-family:var(--font)}
+.tab.on{background:var(--fg);color:#fff;border-color:var(--fg)}
+.type div{margin-bottom:18px;padding-bottom:18px;border-bottom:1px solid var(--border)}
+.type span{display:block;font-size:12px;color:var(--muted-fg);font-family:ui-monospace,Menlo,monospace;margin-bottom:6px}
+.jp{font-family:var(--font-jp);letter-spacing:0;line-height:1.7}
+.radii{display:flex;gap:20px;flex-wrap:wrap;margin-top:24px}
+.radii div{text-align:center;font-size:12px;color:var(--muted-fg)}
+.radii i{display:block;width:88px;height:88px;background:var(--s2);margin-bottom:8px}
+.link{color:var(--link)}.link:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+
+<section>
+ <div class="wrap">
+  <div class="eyebrow">Nihongo · Design System</div>
+  <h1>Quiet surface,<br>loud content.</h1>
+  <p class="lede">Neutral ink on white and canvas-gray bands. Hairline borders instead of outlines. Depth comes from surface level, not drop shadow. Exactly one chromatic accent, reserved for real actions.</p>
+  <div class="row">
+   <button class="btn btn-primary">Start learning</button>
+   <button class="btn btn-secondary">Browse grammar</button>
+   <a href="#" class="btn btn-ghost">Learn more ›</a>
+  </div>
+ </div>
+</section>
+
+<section class="alt">
+ <div class="wrap">
+  <div class="eyebrow">Foundation</div>
+  <h2>Neutrals</h2>
+  <div class="grid g4">
+   <div class="sw"><div class="chip" style="background:#1d1d1f"></div><div class="meta"><b>Primary Ink</b><code>#1d1d1f</code></div></div>
+   <div class="sw"><div class="chip" style="background:#474747"></div><div class="meta"><b>Deep Gray</b><code>#474747</code></div></div>
+   <div class="sw"><div class="chip" style="background:#707070"></div><div class="meta"><b>Mid Gray</b><code>#707070</code></div></div>
+   <div class="sw"><div class="chip" style="background:#d6d6d6"></div><div class="meta"><b>Hairline</b><code>#d6d6d6</code></div></div>
+   <div class="sw"><div class="chip" style="background:#e8e8ed"></div><div class="meta"><b>Cool Wash</b><code>#e8e8ed</code></div></div>
+   <div class="sw"><div class="chip" style="background:#f5f5f7"></div><div class="meta"><b>Canvas</b><code>#f5f5f7</code></div></div>
+   <div class="sw"><div class="chip" style="background:#fafafc"></div><div class="meta"><b>Faded Surface</b><code>#fafafc</code></div></div>
+   <div class="sw"><div class="chip" style="background:#fff"></div><div class="meta"><b>Paper</b><code>#ffffff</code></div></div>
+  </div>
+
+  <h2 style="margin-top:48px">Accent &amp; state</h2>
+  <div class="grid g4">
+   <div class="sw"><div class="chip" style="background:#0071e3"></div><div class="meta"><b>Electric Blue</b><code>#0071e3</code></div></div>
+   <div class="sw"><div class="chip" style="background:#0066cc"></div><div class="meta"><b>Link Blue</b><code>#0066cc</code></div></div>
+   <div class="sw"><div class="chip" style="background:#b64400"></div><div class="meta"><b>Ember</b><code>#b64400</code></div></div>
+   <div class="sw"><div class="chip" style="background:#1c7530"></div><div class="meta"><b>Success</b><code>#1c7530</code></div></div>
+   <div class="sw"><div class="chip" style="background:#c9372c"></div><div class="meta"><b>Danger</b><code>#c9372c</code></div></div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <div class="eyebrow">JLPT levels</div>
+  <h2>Product finish swatches</h2>
+  <p class="lede">Levels stay scannable by colour without competing with the action blue. Every pairing clears WCAG AA.</p>
+  <div class="row" style="margin-top:28px">
+   <span class="badge" style="background:var(--n5);color:var(--n5i)">N5</span>
+   <span class="badge" style="background:var(--n4);color:var(--n4i)">N4</span>
+   <span class="badge" style="background:var(--n3);color:var(--n3i)">N3</span>
+   <span class="badge" style="background:var(--n2);color:var(--n2i)">N2</span>
+   <span class="badge" style="background:var(--n1);color:var(--n1i)">N1</span>
+   <span class="badge" style="background:var(--s1);color:var(--muted-fg)">Neutral</span>
+   <span class="badge" style="background:var(--accent-soft);color:var(--link)">Accent</span>
+  </div>
+  <div class="row">
+   <button class="tab on">All</button>
+   <button class="tab">N5</button>
+   <button class="tab">N4</button>
+   <button class="tab">N3</button>
+   <button class="tab">N2</button>
+   <button class="tab">N1</button>
+  </div>
+ </div>
+</section>
+
+<section class="alt">
+ <div class="wrap">
+  <div class="eyebrow">Components</div>
+  <h2>Cards</h2>
+  <div class="grid g2">
+   <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:start;gap:8px">
+     <h3 class="jp" style="margin:0;font-size:20px">〜あっての</h3>
+     <span class="badge" style="background:var(--n1);color:var(--n1i)">N1</span>
+    </div>
+    <code style="display:block;background:var(--s1);border-radius:8px;padding:6px 8px;margin:12px 0;font-size:13px;font-family:ui-monospace,Menlo,monospace">N + あっての + N</code>
+    <p style="color:var(--muted-fg);font-size:15px">Only because of ~ / ~ is what makes ~ possible.</p>
+   </div>
+   <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:start;gap:8px">
+     <h3 class="jp" style="margin:0;font-size:20px">〜てから</h3>
+     <span class="badge" style="background:var(--n5);color:var(--n5i)">N5</span>
+    </div>
+    <code style="display:block;background:var(--s1);border-radius:8px;padding:6px 8px;margin:12px 0;font-size:13px;font-family:ui-monospace,Menlo,monospace">V（て形）+ から</code>
+    <p style="color:var(--muted-fg);font-size:15px">And then / after — X is done before Y.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <div class="eyebrow">Foundation</div>
+  <h2>Type scale</h2>
+  <div class="type" style="margin-top:28px">
+   <div><span>5xl · 56 / 600 · SF Pro Display</span><div style="font-size:56px;font-weight:600;letter-spacing:-.015em;line-height:1.07">Learn Japanese</div></div>
+   <div><span>3xl · 32 / 600</span><div style="font-size:32px;font-weight:600;letter-spacing:-.015em">Grammar library</div></div>
+   <div><span>xl · 24 / 600</span><div style="font-size:24px;font-weight:600;letter-spacing:-.01em">625 points, N5–N1</div></div>
+   <div><span>lg · 21 / 600</span><div style="font-size:21px;font-weight:600">Section heading</div></div>
+   <div><span>base · 17 / 400 · SF Pro Text — the workhorse</span><div style="font-size:17px">Body copy sits at 17px with slightly negative tracking, which keeps dense informational pages crisp without feeling cramped.</div></div>
+   <div><span>base · 17 / 400 · Japanese — tracking resets to 0</span><div class="jp" style="font-size:17px">日本語の文章は字間を詰めずに、行間を広めに取って読みやすくします。</div></div>
+   <div style="border:0"><span>sm · 14 / 400</span><div style="font-size:14px;color:var(--muted-fg)">Supporting text and metadata.</div></div>
+  </div>
+ </div>
+</section>
+
+<section class="alt">
+ <div class="wrap">
+  <div class="eyebrow">Foundation</div>
+  <h2>Radius &amp; elevation</h2>
+  <div class="radii">
+   <div><i style="border-radius:10px"></i>md · 10px</div>
+   <div><i style="border-radius:18px"></i>lg · 18px</div>
+   <div><i style="border-radius:28px"></i>xl · 28px</div>
+   <div><i style="border-radius:980px"></i>full · 980px</div>
+  </div>
+  <div class="radii" style="margin-top:32px">
+   <div><i style="background:#fff;border:1px solid var(--border);border-radius:18px"></i>none (rest)</div>
+   <div><i style="background:#fff;box-shadow:var(--sh-sm);border-radius:18px"></i>sm</div>
+   <div><i style="background:#fff;box-shadow:var(--sh-md);border-radius:18px"></i>md (hover)</div>
+  </div>
+ </div>
+</section>
+
+<section style="border:0">
+ <div class="wrap" style="color:var(--muted-fg);font-size:12px">
+  Nihongo design system · derived from the Apple / Human Interface token set · every colour pairing verified to WCAG AA.
+ </div>
+</section>
+
+</body>
+</html>

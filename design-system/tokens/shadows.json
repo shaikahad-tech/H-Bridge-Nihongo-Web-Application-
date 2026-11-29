@@ -1,0 +1,40 @@
+{
+  "$description": "Elevação e profundidade. Sombras quentes e baixas — a luz vem de cima, difusa.",
+  "$principle": "Superfícies maiores lêem como mais espessas: blur mais forte e sombra mais profunda que chips pequenos. Sombra separa; nunca decora.",
+
+  "shadow": {
+    "sm": "0 1px 2px rgba(28, 26, 23, 0.04), 0 1px 3px rgba(28, 26, 23, 0.05)",
+    "md": "0 2px 6px rgba(28, 26, 23, 0.05), 0 6px 16px rgba(28, 26, 23, 0.06)",
+    "lg": "0 8px 24px rgba(28, 26, 23, 0.08), 0 16px 48px rgba(28, 26, 23, 0.08)",
+    "focus": "0 0 0 3px var(--color-indigo-soft), 0 0 0 1px var(--color-indigo)",
+    "edge-inset": "inset 0 1px 0 0 rgba(255, 255, 255, 0.5)"
+  },
+
+  "dark": {
+    "$description": "No escuro, sombra sozinha não separa — a elevação vem de superfície mais clara + sombra mais densa.",
+    "sm": "0 1px 2px rgba(0, 0, 0, 0.4)",
+    "md": "0 4px 14px rgba(0, 0, 0, 0.45)",
+    "lg": "0 12px 40px rgba(0, 0, 0, 0.55)"
+  },
+
+  "elevation-map": {
+    "0": { "use": "fundo da aplicação", "shadow": "none" },
+    "1": { "use": "cards, superfícies em repouso", "shadow": "sm" },
+    "2": { "use": "hover de card, popover ancorado", "shadow": "md" },
+    "3": { "use": "modal, painel flutuante, command palette", "shadow": "lg" }
+  },
+
+  "blur": {
+    "$description": "Materiais translúcidos — quanto maior a superfície, mais espesso o blur.",
+    "material": "20px",
+    "material-strong": "32px",
+    "scroll-edge": "6px",
+    "saturate": "180%"
+  },
+
+  "rules": [
+    "Nunca empilhar uma superfície translúcida clara sobre outra — a legibilidade colapsa.",
+    "Em vez de divisória de 1px sob header fixo, usar máscara/gradiente onde o conteúdo encontra o chrome.",
+    "prefers-reduced-transparency: superfícies ficam sólidas, blur é removido."
+  ]
+}

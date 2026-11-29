@@ -1,0 +1,31 @@
+{
+  "$description": "Bordas arredondadas. O raio comunica escala: quanto maior a superfície, maior o raio.",
+  "$principle": "Raio consistente por família de componente. Um botão dentro de um card usa raio menor que o card — nunca igual, nunca maior.",
+
+  "radius": {
+    "xs": "4px",
+    "sm": "8px",
+    "md": "12px",
+    "lg": "16px",
+    "xl": "22px",
+    "2xl": "28px",
+    "full": "9999px"
+  },
+
+  "usage": {
+    "chip": "full",
+    "badge": "full",
+    "button": "sm",
+    "input": "sm",
+    "card": "lg",
+    "surface-sunken": "md",
+    "modal": "xl",
+    "sheet": "2xl",
+    "avatar": "full"
+  },
+
+  "rules": [
+    "Elemento aninhado usa raio menor que o pai (raio interno ≈ raio externo − padding).",
+    "full apenas para pílulas e círculos verdadeiros — nunca para retângulos largos."
+  ]
+}

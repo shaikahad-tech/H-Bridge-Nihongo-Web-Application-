@@ -1,0 +1,68 @@
+{
+  "$schema": "./README.md",
+  "$description": "Paleta completa com semântica. Fonte de verdade: src/styles/tokens.css. Nomes semânticos apenas — nunca 'azul-claro', sempre o papel que a cor cumpre.",
+  "$intent": "Papel quente (和紙), tinta sumi, índigo 藍 como acento primário, vermelhão 朱 usado com parcimônia para urgência, matcha para domínio, ouro para conquista. Calmo, editorial — nunca neon.",
+
+  "color": {
+    "brand": {
+      "primary": "#34436b",
+      "primary-soft": "#e7eaf2",
+      "accent": "#c0492f",
+      "surface": "#f7f4ed"
+    },
+
+    "semantic": {
+      "success": "#5d7a4f",
+      "warning": "#b07c1e",
+      "error": "#c0492f",
+      "info": "#3f6f8f",
+      "mastery": "#5d7a4f",
+      "streak": "#b6862c"
+    },
+
+    "surface": {
+      "base": "#f7f4ed",
+      "raised": "#fffdf8",
+      "sunken": "#efe9dd"
+    },
+
+    "ink": {
+      "900": "#1c1a17",
+      "700": "#3b372f",
+      "500": "#6b655a",
+      "300": "#9a9384",
+      "on-accent": "#fbf8f2"
+    },
+
+    "line": {
+      "default": "#e4ddce",
+      "strong": "#d2c8b4"
+    },
+
+    "material": {
+      "$description": "Camadas translúcidas — conteúdo desliza por baixo (backdrop-filter).",
+      "chrome": "rgba(247, 244, 237, 0.72)",
+      "raised": "rgba(255, 253, 248, 0.78)",
+      "scrim": "rgba(28, 26, 23, 0.28)",
+      "edge": "rgba(255, 255, 255, 0.5)"
+    },
+
+    "jlpt": {
+      "$description": "Cor por nível — consistente em toda a aplicação (badges, tabs, gráficos).",
+      "N5": "#5d7a4f",
+      "N4": "#3f6f8f",
+      "N3": "#34436b",
+      "N2": "#b6862c",
+      "N1": "#c0492f"
+    }
+  },
+
+  "dark": {
+    "$description": "Tema sumi. Mesmos papéis semânticos, valores adaptados — nunca inverter mecanicamente.",
+    "surface": { "base": "#14131a", "raised": "#1c1b24", "sunken": "#100f15" },
+    "ink": { "900": "#ece7dc", "700": "#c8c2b5", "500": "#938d80", "300": "#6b6559", "on-accent": "#14131a" },
+    "line": { "default": "#2a2932", "strong": "#3a3844" },
+    "brand": { "primary": "#8ea0d0", "primary-soft": "#232636", "accent": "#e0795f" },
+    "semantic": { "success": "#93b07f", "warning": "#d4a64a", "error": "#e0795f", "info": "#7fa9c4", "mastery": "#93b07f", "streak": "#d4a64a" }
+  }
+}

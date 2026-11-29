@@ -1,0 +1,54 @@
+{
+  "$description": "Escala tipográfica. Duas famílias em paralelo: japonês (Noto Sans/Serif JP) e latino (Inter / Newsreader).",
+  "$principle": "Tracking é específico do tamanho — nunca um valor único. Texto grande pede tracking negativo; texto pequeno pede levemente positivo. Leading aperta conforme o tamanho cresce.",
+
+  "family": {
+    "sans": "Inter, system-ui, sans-serif",
+    "serif": "Newsreader, Georgia, serif",
+    "jp-sans": "'Noto Sans JP', system-ui, sans-serif",
+    "jp-serif": "'Noto Serif JP', serif",
+    "mono": "'JetBrains Mono', ui-monospace, monospace"
+  },
+
+  "scale": {
+    "display": { "size": "clamp(3rem, 2.2rem + 3.4vw, 4.5rem)", "weight": "600", "line": "1.05", "tracking": "-0.028em" },
+    "3xl":     { "size": "2.4375rem", "weight": "600", "line": "1.1",  "tracking": "-0.022em" },
+    "2xl":     { "size": "1.9375rem", "weight": "600", "line": "1.18", "tracking": "-0.022em" },
+    "xl":      { "size": "1.5rem",    "weight": "600", "line": "1.18", "tracking": "-0.018em" },
+    "lg":      { "size": "1.25rem",   "weight": "600", "line": "1.35", "tracking": "-0.014em" },
+    "md":      { "size": "1.0625rem", "weight": "600", "line": "1.35", "tracking": "-0.01em" },
+    "body":    { "size": "0.9375rem", "weight": "400", "line": "1.6",  "tracking": "0" },
+    "sm":      { "size": "0.8125rem", "weight": "400", "line": "1.5",  "tracking": "0" },
+    "xs":      { "size": "0.75rem",   "weight": "400", "line": "1.5",  "tracking": "0.005em" },
+    "2xs":     { "size": "0.6875rem", "weight": "600", "line": "1.4",  "tracking": "0.04em" }
+  },
+
+  "leading": {
+    "tight": "1.18",
+    "snug": "1.35",
+    "normal": "1.6",
+    "relaxed": "1.85"
+  },
+
+  "tracking": {
+    "display": "-0.028em",
+    "tight": "-0.014em",
+    "normal": "0",
+    "wide": "0.04em"
+  },
+
+  "japanese": {
+    "$description": "Japonês respira mais: leading relaxado, métricas proporcionais (palt), e nunca tracking negativo.",
+    "line": "1.85",
+    "tracking": "0",
+    "font-feature-settings": "'palt' 1",
+    "ruby": { "size": "0.5em", "weight": "400", "color": "ink.500" }
+  },
+
+  "rules": [
+    "Hierarquia vem de peso + tamanho + leading como conjunto, nunca só de tamanho.",
+    "Respeitar a preferência de tamanho de texto do usuário — espaçamento em rem/em, não px.",
+    "font-optical-sizing: auto — deixar a fonte adaptar suas formas ao tamanho.",
+    "Nunca aplicar tracking negativo a texto japonês."
+  ]
+}
