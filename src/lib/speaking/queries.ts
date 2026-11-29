@@ -38,9 +38,11 @@ export async function getSpeakingItem(slug: string, uid: string | null): Promise
 }
 
 export async function getSpeakingDashboard(uid: string | null, level: JlptLevel, kind: SpeakingKind | null = null): Promise<SpeakingDashboardData> {
-  const dashboards = await Promise.all(JLPT_LEVELS.map((item) => firestoreSpeakingDashboard(item)));
+  const [dashboards, attempts] = await Promise.all([
+    Promise.all(JLPT_LEVELS.map((item) => firestoreSpeakingDashboard(item))),
+    uid ? listFirestoreSpeakingAttempts(uid) : Promise.resolve([]),
+  ]);
   const dashboard = dashboards.find((item) => item.level === level)!;
-  const attempts = uid ? await listFirestoreSpeakingAttempts(uid) : [];
   const evidence: ProgressAttempt[] = attempts.map((attempt) => ({ itemId: attempt.slug,
     finishedAt: new Date(attempt.finishedAt), allChecks: attempt.allChecks, isCorrect: attempt.isCorrect }));
   const latest = latestByItem(evidence);

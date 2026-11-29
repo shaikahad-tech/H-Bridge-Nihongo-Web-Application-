@@ -38,10 +38,12 @@ export default async function ListeningPage({ searchParams }: { searchParams: Pr
   const level = JLPT_LEVELS.includes(resolvedSearchParams.level as JlptLevel)
     ? (resolvedSearchParams.level as JlptLevel)
     : undefined;
-  const { data, ok } = await safeQuery(() => listFirestoreListening(level), []);
+  const [catalogue, userId] = await Promise.all([
+    safeQuery(() => listFirestoreListening(level), []),
+    getCurrentFirebaseUid().catch(() => null),
+  ]);
+  const { data, ok } = catalogue;
   if (!ok) return <SetupNotice />;
-
-  const userId = await getCurrentFirebaseUid().catch(() => null);
   const { data: progress } = await safeQuery(
     () => userId ? listeningProgress(data.map(item => item.slug)) : Promise.resolve(new Map()),
     new Map<string, { correct: number; total: number }>(),

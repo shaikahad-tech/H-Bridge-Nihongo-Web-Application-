@@ -1,3 +1,4 @@
+import { publicCatalog } from "./public-catalog-cache";
 import { z } from "zod";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -40,13 +41,15 @@ function fullDictionaryIndex(): VocabularySummary[] {
 }
 
 async function read(path: string): Promise<unknown | null> {
-  const project = process.env.FIREBASE_PROJECT_ID;
-  if (!project) throw new Error("Firebase project is not configured");
-  const response = await fetch(`https://firestore.googleapis.com/v1/projects/${encodeURIComponent(project)}/databases/(default)/documents/catalog/vocabulary${path ? `/${path}` : ""}`, { next: { revalidate: 3600 } });
-  if (response.status === 404) return null;
-  if (!response.ok) throw new Error(`Firestore vocabulary read failed: ${response.status}`);
-  const envelope = z.object({ fields: z.object({ payload: z.object({ stringValue: z.string() }) }) }).parse(await response.json());
-  return JSON.parse(envelope.fields.payload.stringValue) as unknown;
+  return publicCatalog("vocabulary:" + path, async () => {
+    const project = process.env.FIREBASE_PROJECT_ID;
+    if (!project) throw new Error("Firebase project is not configured");
+    const response = await fetch(`https://firestore.googleapis.com/v1/projects/${encodeURIComponent(project)}/databases/(default)/documents/catalog/vocabulary${path ? `/${path}` : ""}`, { next: { revalidate: 3600 } });
+    if (response.status === 404) return null;
+    if (!response.ok) throw new Error(`Firestore vocabulary read failed: ${response.status}`);
+    const envelope = z.object({ fields: z.object({ payload: z.object({ stringValue: z.string() }) }) }).parse(await response.json());
+    return JSON.parse(envelope.fields.payload.stringValue) as unknown;
+  });
 }
 
 export async function getFirestoreVocabularyCounts(): Promise<VocabularyCounts> {

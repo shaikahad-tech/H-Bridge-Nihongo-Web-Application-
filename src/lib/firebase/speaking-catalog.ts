@@ -1,3 +1,4 @@
+import { publicCatalog } from "./public-catalog-cache";
 import { z } from "zod";
 import type { JlptLevel } from "@/lib/types";
 import type { SpeakingDashboardData, SpeakingItemView } from "@/lib/speaking/types";
@@ -5,13 +6,15 @@ import type { SpeakingDashboardData, SpeakingItemView } from "@/lib/speaking/typ
 const levels = z.enum(["N5", "N4", "N3", "N2", "N1"]);
 
 async function read(path: string): Promise<unknown | null> {
-  const project = process.env.FIREBASE_PROJECT_ID;
-  if (!project) throw new Error("Firebase project is not configured");
-  const response = await fetch(`https://firestore.googleapis.com/v1/projects/${encodeURIComponent(project)}/databases/(default)/documents/catalog/speaking/${path}`, { next: { revalidate: 3600 } });
-  if (response.status === 404) return null;
-  if (!response.ok) throw new Error(`Firestore speaking catalogue read failed: ${response.status}`);
-  const envelope = z.object({ fields: z.object({ payload: z.object({ stringValue: z.string() }) }) }).parse(await response.json());
-  return JSON.parse(envelope.fields.payload.stringValue) as unknown;
+  return publicCatalog("speaking:" + path, async () => {
+    const project = process.env.FIREBASE_PROJECT_ID;
+    if (!project) throw new Error("Firebase project is not configured");
+    const response = await fetch(`https://firestore.googleapis.com/v1/projects/${encodeURIComponent(project)}/databases/(default)/documents/catalog/speaking/${path}`, { next: { revalidate: 3600 } });
+    if (response.status === 404) return null;
+    if (!response.ok) throw new Error(`Firestore speaking catalogue read failed: ${response.status}`);
+    const envelope = z.object({ fields: z.object({ payload: z.object({ stringValue: z.string() }) }) }).parse(await response.json());
+    return JSON.parse(envelope.fields.payload.stringValue) as unknown;
+  });
 }
 
 export function validateSpeakingItem(raw: unknown): SpeakingItemView {

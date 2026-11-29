@@ -1,3 +1,4 @@
+import { publicCatalog } from "./public-catalog-cache";
 import { z } from "zod";
 import type { JlptLevel } from "@/lib/grammar/contract";
 import type { PointState } from "@/lib/grammar/progress";
@@ -14,13 +15,15 @@ export interface GrammarReferenceEntry {
 const levelSchema = z.enum(["N5", "N4", "N3", "N2", "N1"]);
 
 async function read(path: string): Promise<unknown | null> {
-  const project = process.env.FIREBASE_PROJECT_ID;
-  if (!project) throw new Error("Firebase project is not configured");
-  const response = await fetch(`https://firestore.googleapis.com/v1/projects/${encodeURIComponent(project)}/databases/(default)/documents/catalog/grammar/${path}`, { next: { revalidate: 3600 } });
-  if (response.status === 404) return null;
-  if (!response.ok) throw new Error(`Firestore grammar catalogue read failed: ${response.status}`);
-  const envelope = z.object({ fields: z.object({ payload: z.object({ stringValue: z.string() }) }) }).parse(await response.json());
-  return JSON.parse(envelope.fields.payload.stringValue) as unknown;
+  return publicCatalog("grammar:" + path, async () => {
+    const project = process.env.FIREBASE_PROJECT_ID;
+    if (!project) throw new Error("Firebase project is not configured");
+    const response = await fetch(`https://firestore.googleapis.com/v1/projects/${encodeURIComponent(project)}/databases/(default)/documents/catalog/grammar/${path}`, { next: { revalidate: 3600 } });
+    if (response.status === 404) return null;
+    if (!response.ok) throw new Error(`Firestore grammar catalogue read failed: ${response.status}`);
+    const envelope = z.object({ fields: z.object({ payload: z.object({ stringValue: z.string() }) }) }).parse(await response.json());
+    return JSON.parse(envelope.fields.payload.stringValue) as unknown;
+  });
 }
 
 export function validateGrammarPoint(raw: unknown): PointLookup {

@@ -22,17 +22,16 @@ export default async function TutorPage() {
     Boolean(process.env.ANTHROPIC_API_KEY) && (process.env.LLM_PROVIDER ?? "anthropic") !== "none";
 
   const { data, ok } = await safeQuery(async () => {
-    const settings = await readUserSettings();
-    const level = settings?.currentLevel ?? "N5";
-
-    // Topics the learner is actually working on: kanji from their queue first,
-    // then the grammar points in the corpus.
-    const [items, grammar] = await Promise.all([
+    const [settings, items, grammar] = await Promise.all([
+      readUserSettings(),
       getFirestore(getFirebaseAdminApp()).collection("users").doc(uid)
         .collection("reviewItems").where("itemType", "==", "KANJI").get(),
       firestoreGrammarReference({ page: 1 }),
     ]);
+    const level = settings?.currentLevel ?? "N5";
 
+    // Topics the learner is actually working on: kanji from their queue first,
+    // then the grammar points in the corpus.
     const topics: TutorTopic[] = [
       ...(items?.docs ?? [])
         .map((doc) => doc.data())
