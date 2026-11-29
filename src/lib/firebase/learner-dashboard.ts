@@ -14,8 +14,7 @@ const Learner = z.object({
   skillMastery: z.record(z.string(), z.unknown()).default({}), weakAreas: z.array(z.string()).default([]),
 });
 
-async function learnerRecords() {
-  const sessionRead = currentFirebaseSession();
+async function learnerRecords(sessionRead: ReturnType<typeof currentFirebaseSession>) {
   const session = await sessionRead;
   if (!session) return null;
   const root = getFirestore(getFirebaseAdminApp()).collection("users").doc(session.identity.sub);
@@ -36,8 +35,8 @@ async function count(query: FirebaseFirestore.Query) {
   return (await query.count().get()).data().count;
 }
 
-export async function getFirestoreHomeSummary() {
-  const records = await learnerRecords();
+export async function getFirestoreHomeSummary(session = currentFirebaseSession()) {
+  const records = await learnerRecords(session);
   if (!records) return null;
   const items = records.root.collection("reviewItems");
   const now = new Date();
@@ -57,8 +56,8 @@ export async function getFirestoreHomeSummary() {
   };
 }
 
-export async function getFirestoreProfileStats() {
-  const records = await learnerRecords();
+export async function getFirestoreProfileStats(session = currentFirebaseSession()) {
+  const records = await learnerRecords(session);
   if (!records) return null;
   const items = records.root.collection("reviewItems");
   const weekAgo = new Date(Date.now() - 7 * 86_400_000);

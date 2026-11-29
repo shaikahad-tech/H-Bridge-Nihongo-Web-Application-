@@ -2,10 +2,9 @@ import { jsonObject } from "@/lib/http/json-body";
 import { sameOrigin } from "@/lib/http/same-origin";
 import { NextRequest, NextResponse } from "next/server";
 import { exchangeRefreshToken, ID_COOKIE, REFRESH_COOKIE, SESSION_MAX_AGE, verifyFirebaseIdToken } from "@/lib/firebase/session";
-import { currentFirebaseSession } from "@/lib/firebase/session";
+import { clearSessionCookies, currentFirebaseSession } from "@/lib/firebase/session";
 import { getAuth } from "firebase-admin/auth";
 import { getFirebaseAdminApp } from "@/lib/firebase/admin";
-import { LEGAL_COOKIE } from "@/lib/legal";
 
 export async function POST(request: NextRequest) {
   try {
@@ -38,10 +37,5 @@ export async function DELETE(request: NextRequest) {
   } catch {
     return NextResponse.json({ error: "Unable to sign out" }, { status: 503 });
   }
-  const response = NextResponse.json({ ok: true });
-  const options = { httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax" as const, path: "/", maxAge: 0 };
-  response.cookies.set(ID_COOKIE, "", options);
-  response.cookies.set(REFRESH_COOKIE, "", options);
-  response.cookies.set(LEGAL_COOKIE, "", options);
-  return response;
+  return clearSessionCookies(NextResponse.json({ ok: true }));
 }

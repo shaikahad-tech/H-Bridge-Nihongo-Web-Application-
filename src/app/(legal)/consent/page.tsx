@@ -1,3 +1,4 @@
+import { AccountActions } from "@/components/settings/AccountActions";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { cookies } from "next/headers";
@@ -42,6 +43,7 @@ export default async function ConsentPage() {
       <label className="flex items-start gap-3 leading-6"><input type="checkbox" name="privacy" value="yes" required className="mt-1 size-5 shrink-0 accent-black" /><span>I have read the <Link href="/privacy" target="_blank" className="font-medium underline underline-offset-2">Privacy Policy</Link> and <Link href="/cookies" target="_blank" className="font-medium underline underline-offset-2">Cookie Policy</Link>.</span></label>
       <button type="submit" className="min-h-12 w-full rounded-full bg-black px-6 font-medium text-white hover:bg-[#333]">Continue to H-Bridge</button>
     </form>
+    <AccountActions />
     <p className="text-sm text-[#625d58]">These acknowledgments are stored with your account and dated for this policy version.</p>
   </div>;
 }

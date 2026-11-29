@@ -1,4 +1,4 @@
-import { getCurrentFirebaseUid } from "@/lib/firebase/session";
+import { currentFirebaseSession } from "@/lib/firebase/session";
 import { redirect } from "next/navigation";
 import { safeQuery } from "@/lib/safe-query";
 import { getFirestoreHomeSummary } from "@/lib/firebase/learner-dashboard";
@@ -14,8 +14,9 @@ function greeting() {
 }
 
 export default async function HomePage() {
-  if (!(await getCurrentFirebaseUid())) redirect("/login");
-  const { data } = await safeQuery(getFirestoreHomeSummary, null);
+  const session = currentFirebaseSession();
+  if (!(await session)) redirect("/login");
+  const { data } = await safeQuery(() => getFirestoreHomeSummary(session), null);
 
   if (!data) return <SetupNotice />;
 

@@ -6,7 +6,7 @@ import { safeQuery } from "@/lib/safe-query";
 import { getFirestoreProfileStats } from "@/lib/firebase/learner-dashboard";
 import { SetupNotice } from "@/components/common/SetupNotice";
 import { SKILL_LABELS } from "@/lib/labels";
-import { getCurrentFirebaseUid } from "@/lib/firebase/session";
+import { currentFirebaseSession } from "@/lib/firebase/session";
 
 export const metadata: Metadata = { title: "Profile" };
 
@@ -30,8 +30,9 @@ const number = new Intl.NumberFormat("en-US");
 const date = new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
 
 export default async function ProfilePage() {
-  if (!(await getCurrentFirebaseUid())) redirect("/login");
-  const { data } = await safeQuery(getFirestoreProfileStats, null);
+  const session = currentFirebaseSession();
+  if (!(await session)) redirect("/login");
+  const { data } = await safeQuery(() => getFirestoreProfileStats(session), null);
 
   if (!data) return <SetupNotice />;
 

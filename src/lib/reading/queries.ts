@@ -82,10 +82,11 @@ export interface LibraryFilters {
 }
 
 export async function getReadingDashboard(userId: string | null, level: JlptLevel, filters: LibraryFilters = {}): Promise<ReadingDashboardData> {
-    const dashboard = await firestoreReadingDashboard(level);
-    const [allAttempts, allMocks] = userId ? await Promise.all([
-      listFirestoreReadingAttempts(userId), listFirestoreMocks(userId),
-    ]) : [[], []];
+    const [dashboard, allAttempts, allMocks] = await Promise.all([
+      firestoreReadingDashboard(level),
+      userId ? listFirestoreReadingAttempts(userId) : [],
+      userId ? listFirestoreMocks(userId) : [],
+    ]);
     const attempts = allAttempts.filter((attempt) => attempt.level === level);
     const mine = allMocks.filter((mock) => mock.level === level)
       .sort((a, b) => b.startedAt.getTime() - a.startedAt.getTime());

@@ -72,7 +72,7 @@ export function SpeakingBanner({ className }: { className?: string }) {
       <div>
         <p className="text-[length:var(--text-sm)] font-semibold text-foreground">Draft — not yet reviewed</p>
         <p className="mt-0.5 text-[length:var(--text-sm)] leading-relaxed text-foreground">
-          An AI-drafted exercise awaiting a Japanese editor&apos;s sign-off. Practise it freely; it won&apos;t count towards your Can-do progress until it is reviewed.
+          You can practise this exercise now. It counts toward Can-do progress after review.
         </p>
       </div>
     </div>

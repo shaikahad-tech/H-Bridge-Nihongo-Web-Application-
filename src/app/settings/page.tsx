@@ -5,7 +5,8 @@ import { safeQuery } from "@/lib/safe-query";
 import { SetupNotice } from "@/components/common/SetupNotice";
 import { SettingsForm } from "@/components/settings/SettingsForm";
 import { readUserSettings } from "@/lib/firebase/user-settings";
-import { getCurrentFirebaseUid } from "@/lib/firebase/session";
+import { AccountActions } from "@/components/settings/AccountActions";
+import { currentFirebaseSession } from "@/lib/firebase/session";
 
 export const metadata: Metadata = { title: "Settings" };
 
@@ -13,9 +14,9 @@ export const metadata: Metadata = { title: "Settings" };
 export const dynamic = "force-dynamic";
 
 export default async function SettingsPage() {
-  if (!(await getCurrentFirebaseUid())) redirect("/login");
-  const { data: saved } = await safeQuery(() => readUserSettings(), null);
-  if (!saved) return <SetupNotice />;
+  const session = currentFirebaseSession();
+  if (!(await session)) redirect("/login");
+  const { data: saved } = await safeQuery(() => readUserSettings(session), null);
 
   return (
     <div className="mx-auto max-w-[56rem]">
@@ -23,7 +24,8 @@ export default async function SettingsPage() {
         <p lang="ja" className="jp text-xs text-muted-foreground">設定</p>
         <h1 className="font-display text-3xl tracking-tight sm:text-4xl">Settings</h1>
       </header>
-      <SettingsForm initial={saved} />
+      {saved ? <SettingsForm initial={saved} /> : <SetupNotice />}
+      <AccountActions />
       <section aria-labelledby="data-privacy" className="mt-6 rounded-[20px] border border-border bg-card p-5 sm:p-6">
         <h2 id="data-privacy" className="text-xl font-semibold">Your data and privacy</h2>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">Read how your account and study progress are used, or request a copy or deletion of your data.</p>

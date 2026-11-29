@@ -1,3 +1,5 @@
+import type { NextResponse } from "next/server";
+import { LEGAL_COOKIE } from "@/lib/legal";
 import { importX509, jwtVerify, type JWTPayload } from "jose";
 import { cookies } from "next/headers";
 import { getAuth } from "firebase-admin/auth";
@@ -84,4 +86,11 @@ export async function currentFirebaseSession(checkRevoked = false, requireLegalA
 
 export async function getCurrentFirebaseUid(checkRevoked = false): Promise<string | null> {
   return (await currentFirebaseSession(checkRevoked))?.identity.sub ?? null;
+}
+
+export function clearSessionCookies(response: NextResponse) {
+  for (const name of [ID_COOKIE, REFRESH_COOKIE, LEGAL_COOKIE]) {
+    response.cookies.set(name, "", { httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax", path: "/", maxAge: 0 });
+  }
+  return response;
 }

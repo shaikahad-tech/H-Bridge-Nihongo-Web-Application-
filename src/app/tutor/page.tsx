@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { Sparkles, WifiOff } from "lucide-react";
 import { getFirestore } from "firebase-admin/firestore";
-import { getCurrentFirebaseUid } from "@/lib/firebase/session";
+import { currentFirebaseSession } from "@/lib/firebase/session";
 import { safeQuery } from "@/lib/safe-query";
 import { getFirebaseAdminApp } from "@/lib/firebase/admin";
 import { readUserSettings } from "@/lib/firebase/user-settings";
@@ -14,7 +14,8 @@ import { TutorConsole, type TutorTopic } from "@/components/tutor/TutorConsole";
 export const metadata: Metadata = { title: "Tutor" };
 
 export default async function TutorPage() {
-  const uid = await getCurrentFirebaseUid();
+  const session = currentFirebaseSession();
+  const uid = (await session)?.identity.sub;
   if (!uid) redirect("/login");
   // Whether the LLM is configured is a server-side fact; surface it honestly
   // rather than letting the learner wonder why answers look mechanical.
@@ -23,7 +24,7 @@ export default async function TutorPage() {
 
   const { data, ok } = await safeQuery(async () => {
     const [settings, items, grammar] = await Promise.all([
-      readUserSettings(),
+      readUserSettings(session),
       getFirestore(getFirebaseAdminApp()).collection("users").doc(uid)
         .collection("reviewItems").where("itemType", "==", "KANJI").get(),
       firestoreGrammarReference({ page: 1 }),
