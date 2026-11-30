@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-export const metadata: Metadata = { alternates: { canonical: "/privacy" }, title: "Privacy Policy" };
+export const metadata: Metadata = { description: "Learn how H-Bridge handles sign-in details, study activity and tutor messages, and where to send privacy questions or account data requests.", alternates: { canonical: "/privacy" }, title: "Privacy Policy" };
 
 export default function PrivacyPage() {
   return <article className="max-w-3xl space-y-8 text-base leading-7">

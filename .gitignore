@@ -50,3 +50,8 @@ yarn-error.log*
 /data/raw/*
 !/data/raw/.gitkeep
 __pycache__/
+
+# Private Search Console credentials and query exports
+*service-account*.json
+*gsc-credentials*.json
+seo/gsc/

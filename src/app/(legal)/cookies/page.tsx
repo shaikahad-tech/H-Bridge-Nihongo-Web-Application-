@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-export const metadata: Metadata = { alternates: { canonical: "/cookies" }, title: "Cookies and browser storage" };
+export const metadata: Metadata = { description: "See how H-Bridge uses cookies and browser storage for sign-in and study settings, and how to manage stored information on your device.", alternates: { canonical: "/cookies" }, title: "Cookies and browser storage" };
 
 export default function CookiesPage() {
   return <article className="max-w-3xl space-y-8 text-base leading-7">
