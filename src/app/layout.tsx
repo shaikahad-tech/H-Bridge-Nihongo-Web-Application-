@@ -6,9 +6,12 @@ import { ThemeScript } from "@/components/shell/ThemeScript";
 import { AppFrame } from "@/components/shell/AppFrame";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://hbridgeedu.vercel.app"),
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
+  twitter: { card: "summary" },
   title: {
-    default: "H-Bridge — Japanese Learning Studio",
-    template: "%s · H-Bridge",
+    default: "JLPT N5–N1 Grammar, Kanji & Vocabulary Study | H-Bridge",
+    template: "%s | H-Bridge",
   },
   description:
     "H-Bridge is a Japanese-first learning studio: kanji, vocabulary, grammar, reading, listening, and spaced review — designed for real retention.",

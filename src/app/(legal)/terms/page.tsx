@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-export const metadata: Metadata = { title: "Terms of use" };
+export const metadata: Metadata = { alternates: { canonical: "/terms" }, title: "Terms of use" };
 
 export default function TermsPage() {
   return <article className="max-w-3xl space-y-8 text-base leading-7">

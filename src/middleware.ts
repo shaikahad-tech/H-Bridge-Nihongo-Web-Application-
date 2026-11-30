@@ -12,7 +12,10 @@ function needsRefresh(id?: string) {
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
   if (pathname === "/consent") return NextResponse.redirect(new URL("/", request.url));
-  if (["/login", "/terms", "/privacy", "/cookies"].includes(pathname)) return NextResponse.next();
+  if (pathname === "/" && request.cookies.has("hbridge_id_token") && request.cookies.get(LEGAL_COOKIE)?.value === LEGAL_VERSION)
+    return NextResponse.redirect(new URL("/dashboard", request.url));
+  const protectedSections = ["dashboard","admin","episodes","grammar","kanji","listening","profile","reading","review","settings","speaking","study","tutor","vocabulary","writing"];
+  if (!protectedSections.includes(pathname.split("/")[1] ?? "")) return NextResponse.next();
   if ((!request.cookies.has("hbridge_id_token") && !request.cookies.has("hbridge_refresh_token")) ||
       request.cookies.get(LEGAL_COOKIE)?.value !== LEGAL_VERSION) {
     return NextResponse.redirect(new URL("/login", request.url));

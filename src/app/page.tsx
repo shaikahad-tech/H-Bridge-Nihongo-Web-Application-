@@ -1,37 +1,17 @@
-import { currentFirebaseSession } from "@/lib/firebase/session";
-import { redirect } from "next/navigation";
-import { safeQuery } from "@/lib/safe-query";
-import { getFirestoreHomeSummary } from "@/lib/firebase/learner-dashboard";
-import { SetupNotice } from "@/components/common/SetupNotice";
-import { HomeDashboard } from "@/components/home/HomeDashboard";
-
-function greeting() {
-  const h = new Date().getHours();
-  if (h < 5) return "Still up";
-  if (h < 12) return "Good morning";
-  if (h < 18) return "Good afternoon";
-  return "Good evening";
-}
-
-export default async function HomePage() {
-  const session = currentFirebaseSession();
-  if (!(await session)) redirect("/login");
-  const { data } = await safeQuery(() => getFirestoreHomeSummary(session), null);
-
-  const estMinutes = Math.max(5, Math.round((data?.due ?? 0) * 0.5 + (data?.fresh ?? 0)));
-  const today = new Date().toLocaleDateString("en-US", {
-    weekday: "long",
-    month: "long",
-    day: "numeric",
-  });
-
-  return (
-    <>
-      {data ? <HomeDashboard data={data} greeting={greeting()} today={today} estMinutes={estMinutes} /> : <SetupNotice />}
-      <footer className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-5 text-sm text-muted-foreground">
-        <span>Developer: Shaik Ahad</span>
-        <a href="mailto:techtube374@gmail.com" className="underline underline-offset-4">Support and issue reports: techtube374@gmail.com</a>
-      </footer>
-    </>
-  );
+import Link from "next/link";
+import { base, levels, pageMeta } from "@/lib/public-study";
+export const metadata = pageMeta("JLPT N5–N1 Grammar, Kanji & Vocabulary Study", "Choose a JLPT level and explore Japanese grammar patterns, kanji readings and vocabulary. Open the study studio to practise and revisit what you learn.", "/");
+export default function PublicHome() {
+  const schema = { "@context": "https://schema.org", "@graph": [
+    { "@type": "Organization", name: "H-Bridge", url: base, logo: base + "/brand/h-bridge-logo.png" },
+    { "@type": "WebSite", name: "H-Bridge", url: base }
+  ] };
+  return <main className="mx-auto max-w-4xl space-y-8 px-6 py-16">
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
+    <h1 className="text-4xl font-semibold">Learn Japanese and Pass the JLPT</h1>
+    <p>Choose a level to explore grammar, kanji and vocabulary. Start with N5 for everyday introductions or N1 for advanced reading.</p>
+    <nav aria-label="Study guides" className="flex flex-wrap gap-5">{levels.map(level => <Link className="underline" key={level} href={"/jlpt/"+level}>{level.toUpperCase()} study guide</Link>)}</nav>
+    <Link href="/dashboard" className="inline-block rounded-full bg-black px-5 py-3 text-white">Open study studio</Link>
+    <footer className="flex flex-wrap gap-4 border-t pt-5">{["/guides/reviewing-mistakes","/about","/editorial-policy","/credits","/terms","/privacy","/cookies"].map(path => <Link className="underline" key={path} href={path}>{path.split("/").pop()?.replaceAll("-"," ")}</Link>)}</footer>
+  </main>;
 }

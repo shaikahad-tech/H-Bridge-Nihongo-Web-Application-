@@ -1,6 +1,8 @@
 import Image from "next/image";
 import { GoogleSignIn } from "./GoogleSignIn";
 
+export const metadata = { title: "Sign in", robots: { index: false, follow: true } };
+
 export default function LoginPage() {
   return (
     <main className="min-h-dvh bg-[#FDFCFC] px-5 py-6 text-black sm:px-10">
