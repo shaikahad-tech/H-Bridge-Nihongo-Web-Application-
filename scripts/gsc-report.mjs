@@ -42,16 +42,27 @@ write("seo/gsc/queries.csv",[fields,...rows.map(r=>fields.map(k=>r[k]))]);
 const id = r=>JSON.stringify([r.kind,r.query,r.page,r.key]);
 const previous = new Map(rows.filter(r=>r.period==="previous").map(r=>[id(r),r]));
 const current=rows.filter(r=>r.period==="current" && ["Queries","Pages","pair"].includes(r.kind)).sort((a,b)=>b.impressions-a.impressions);
+const peersByPosition=new Map();
+const pagesByQuery=new Map();
+const positionKey=r=>r.kind+"/"+Math.round(r.position);
+for(const r of current) {
+  const k=positionKey(r), peer=peersByPosition.get(k)||{clicks:0,impressions:0};
+  peer.clicks+=r.clicks; peer.impressions+=r.impressions; peersByPosition.set(k,peer);
+  if(r.kind==="pair") {
+    const pages=pagesByQuery.get(r.query)||new Set();
+    pages.add(r.page); pagesByQuery.set(r.query,pages);
+  }
+}
 const backlog=[];
 for (const r of current) {
   if(r.impressions<10) continue;
   const old=previous.get(id(r));
   const add=(signal,action)=>backlog.push([backlog.length+1,r.query||r.page,signal,action,r.impressions+" impressions","M","open"]);
   if(r.position>=8 && r.position<=20) add("Position 8–20","Improve explanation and internal links");
-  const peers=current.filter(x=>x!==r && x.kind===r.kind && Math.round(x.position)===Math.round(r.position));
-  if(r.position<=10 && peers.length && r.ctr<0.5*peers.reduce((s,x)=>s+x.clicks,0)/Math.max(1,peers.reduce((s,x)=>s+x.impressions,0))) add("Low CTR against position peers","Review title and description");
+  const peer=peersByPosition.get(positionKey(r));
+  if(r.position<=10 && peer.impressions>r.impressions && r.ctr<0.5*(peer.clicks-r.clicks)/(peer.impressions-r.impressions)) add("Low CTR against position peers","Review title and description");
   if(old && r.impressions>old.impressions && r.clicks<=old.clicks) add("Growing impressions, flat clicks","Check snippet and search intent");
-  if(r.kind==="pair" && current.some(x=>x.query===r.query && x.page!==r.page)) add("Multiple landing pages","Compare page intent before merging");
+  if(r.kind==="pair" && pagesByQuery.get(r.query).size>1) add("Multiple landing pages","Compare page intent before merging");
 }
 write("seo/BACKLOG.csv",[["id","query/page","signal","action","expected impact","effort","status"],...backlog]);
 const summary=periods.map(([p])=>{

@@ -13,6 +13,13 @@ const notes: Record<string,[string,string]> = {
   "editorial-policy":["How H-Bridge prepares lessons","H-Bridge uses AI to draft some learning materials. The grammar pack records editorial sign-off separately. Report a confusing explanation with the page address, the Japanese phrase and your suggested correction."],
   "guides/reviewing-mistakes":["How to review a missed JLPT question","Keep the sentence you missed and cover the answer. Decide whether you missed a reading, a word meaning, or the relationship between clauses. Practise that one decision again in a different sentence."]
 };
+const examSections: Record<string,string> = {
+  N5:"Vocabulary 20 minutes, grammar and reading 40 minutes, listening 30 minutes.",
+  N4:"Vocabulary 25 minutes, grammar and reading 55 minutes, listening 35 minutes.",
+  N3:"Vocabulary 30 minutes, grammar and reading 70 minutes, listening 40 minutes.",
+  N2:"Vocabulary, grammar and reading share 105 minutes. Listening takes 50 minutes.",
+  N1:"Vocabulary, grammar and reading share 110 minutes. Listening takes 55 minutes."
+};
 const plans: Record<string,string> = {
   N5:"Build a short introduction. Mark the topic with は, then change a noun sentence into a question with か. Read it aloud before adding a new word.",
   N4:"Retell a short sequence. Link two actions with a て-form, then change their order and check whether the meaning still fits.",
@@ -51,7 +58,7 @@ export default async function StudyResource({params}:Props){
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,"\\u003c")}}/>
     <h1 className="text-4xl font-semibold leading-tight">{title}</h1><p>{description}</p>
     {key.startsWith("jlpt/") && <p>Level labels are community study groupings. Sample words and patterns may appear at other levels.</p>}
-    {key.startsWith("jlpt/") && !subject && <><nav className="flex gap-5">{subjects.map(s=><Link key={s} href={hub+"/"+s}>{level} {s}</Link>)}</nav><a href="https://www.jlpt.jp/e/guideline/testsections.html">Official test sections and time limits</a></>}
+    {key.startsWith("jlpt/") && !subject && <><nav className="flex gap-5">{subjects.map(s=><Link key={s} href={hub+"/"+s}>{level} {s}</Link>)}</nav><h2>Test sections</h2><p>{examSections[level]}</p><a href="https://www.jlpt.jp/e/guideline/testsections.html">Official test sections and time limits</a></>}
     {subject==="grammar" && !point && <ul>{GRAMMAR_JLPT.filter(g=>g.jlpt===level).map(g=><li key={g.slug}><Link href={hub+"/grammar/"+g.slug}>{g.title}</Link> · {g.summary}</li>)}</ul>}
     {subject==="kanji" && <dl>{KANJI.filter(k=>k.jlpt===level).map(k=><div key={k.literal} className="border-b py-3"><dt lang="ja">{k.literal} · {[...(k.on ?? []),...(k.kun ?? [])].join("、")}</dt><dd>{k.meanings.join(", ")}. {k.mnemonic}</dd></div>)}</dl>}
     {subject==="vocabulary" && <dl>{VOCAB.filter(v=>v.jlpt===level).map(v=><div key={v.word+v.reading} className="border-b py-3"><dt lang="ja">{v.word} · {v.reading}</dt><dd>{v.meanings.join(", ")}</dd></div>)}</dl>}

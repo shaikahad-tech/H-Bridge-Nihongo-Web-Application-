@@ -1,0 +1,119 @@
+theme,page type,url,intent,status
+JLPT Japanese study,home,/,learn or navigate,index
+jlpt n5 grammar wa-topic,lesson,/jlpt/n5/grammar/wa-topic,learn or navigate,index
+about,about,/about,learn or navigate,index
+credits,credits,/credits,learn or navigate,index
+editorial-policy,editorial-policy,/editorial-policy,learn or navigate,index
+guides reviewing-mistakes,reviewing-mistakes,/guides/reviewing-mistakes,learn or navigate,index
+terms,terms,/terms,learn or navigate,index
+privacy,privacy,/privacy,learn or navigate,index
+cookies,cookies,/cookies,learn or navigate,index
+jlpt n5,n5,/jlpt/n5,learn or navigate,index
+jlpt n5 grammar,grammar,/jlpt/n5/grammar,learn or navigate,index
+jlpt n5 kanji,kanji,/jlpt/n5/kanji,learn or navigate,index
+jlpt n5 vocabulary,vocabulary,/jlpt/n5/vocabulary,learn or navigate,index
+jlpt n4,n4,/jlpt/n4,learn or navigate,index
+jlpt n4 grammar,grammar,/jlpt/n4/grammar,learn or navigate,index
+jlpt n4 kanji,kanji,/jlpt/n4/kanji,learn or navigate,index
+jlpt n4 vocabulary,vocabulary,/jlpt/n4/vocabulary,learn or navigate,index
+jlpt n3,n3,/jlpt/n3,learn or navigate,index
+jlpt n3 grammar,grammar,/jlpt/n3/grammar,learn or navigate,index
+jlpt n3 kanji,kanji,/jlpt/n3/kanji,learn or navigate,index
+jlpt n3 vocabulary,vocabulary,/jlpt/n3/vocabulary,learn or navigate,index
+jlpt n2,n2,/jlpt/n2,learn or navigate,index
+jlpt n2 grammar,grammar,/jlpt/n2/grammar,learn or navigate,index
+jlpt n2 kanji,kanji,/jlpt/n2/kanji,learn or navigate,index
+jlpt n2 vocabulary,vocabulary,/jlpt/n2/vocabulary,learn or navigate,index
+jlpt n1,n1,/jlpt/n1,learn or navigate,index
+jlpt n1 grammar,grammar,/jlpt/n1/grammar,learn or navigate,index
+jlpt n1 kanji,kanji,/jlpt/n1/kanji,learn or navigate,index
+jlpt n1 vocabulary,vocabulary,/jlpt/n1/vocabulary,learn or navigate,index
+jlpt n5 grammar desu-copula,lesson,/jlpt/n5/grammar/desu-copula,learn or navigate,noindex
+jlpt n5 grammar ga-subject,lesson,/jlpt/n5/grammar/ga-subject,learn or navigate,noindex
+jlpt n5 grammar wo-object,lesson,/jlpt/n5/grammar/wo-object,learn or navigate,noindex
+jlpt n5 grammar ni-particle,lesson,/jlpt/n5/grammar/ni-particle,learn or navigate,noindex
+jlpt n5 grammar de-place,lesson,/jlpt/n5/grammar/de-place,learn or navigate,noindex
+jlpt n5 grammar he-direction,lesson,/jlpt/n5/grammar/he-direction,learn or navigate,noindex
+jlpt n5 grammar no-possessive,lesson,/jlpt/n5/grammar/no-possessive,learn or navigate,noindex
+jlpt n5 grammar mo-also,lesson,/jlpt/n5/grammar/mo-also,learn or navigate,noindex
+jlpt n5 grammar ka-question,lesson,/jlpt/n5/grammar/ka-question,learn or navigate,noindex
+jlpt n5 grammar arimasu-imasu,lesson,/jlpt/n5/grammar/arimasu-imasu,learn or navigate,noindex
+jlpt n5 grammar i-adjective,lesson,/jlpt/n5/grammar/i-adjective,learn or navigate,noindex
+jlpt n5 grammar na-adjective,lesson,/jlpt/n5/grammar/na-adjective,learn or navigate,noindex
+jlpt n5 grammar masu-form,lesson,/jlpt/n5/grammar/masu-form,learn or navigate,noindex
+jlpt n5 grammar te-form,lesson,/jlpt/n5/grammar/te-form,learn or navigate,noindex
+jlpt n5 grammar te-kudasai,lesson,/jlpt/n5/grammar/te-kudasai,learn or navigate,noindex
+jlpt n5 grammar te-iru,lesson,/jlpt/n5/grammar/te-iru,learn or navigate,noindex
+jlpt n5 grammar te-mo-ii,lesson,/jlpt/n5/grammar/te-mo-ii,learn or navigate,noindex
+jlpt n5 grammar te-wa-ikenai,lesson,/jlpt/n5/grammar/te-wa-ikenai,learn or navigate,noindex
+jlpt n5 grammar tai-want,lesson,/jlpt/n5/grammar/tai-want,learn or navigate,noindex
+jlpt n5 grammar hoshii,lesson,/jlpt/n5/grammar/hoshii,learn or navigate,noindex
+jlpt n5 grammar mashou,lesson,/jlpt/n5/grammar/mashou,learn or navigate,noindex
+jlpt n5 grammar kara-because,lesson,/jlpt/n5/grammar/kara-because,learn or navigate,noindex
+jlpt n5 grammar kara-made,lesson,/jlpt/n5/grammar/kara-made,learn or navigate,noindex
+jlpt n5 grammar to-and,lesson,/jlpt/n5/grammar/to-and,learn or navigate,noindex
+jlpt n5 grammar ya-and,lesson,/jlpt/n5/grammar/ya-and,learn or navigate,noindex
+jlpt n5 grammar adjective-past,lesson,/jlpt/n5/grammar/adjective-past,learn or navigate,noindex
+jlpt n5 grammar mae-ni,lesson,/jlpt/n5/grammar/mae-ni,learn or navigate,noindex
+jlpt n5 grammar te-kara,lesson,/jlpt/n5/grammar/te-kara,learn or navigate,noindex
+jlpt n4 grammar potential-form,lesson,/jlpt/n4/grammar/potential-form,learn or navigate,noindex
+jlpt n4 grammar koto-ga-dekiru,lesson,/jlpt/n4/grammar/koto-ga-dekiru,learn or navigate,noindex
+jlpt n4 grammar volitional,lesson,/jlpt/n4/grammar/volitional,learn or navigate,noindex
+jlpt n4 grammar you-to-omou,lesson,/jlpt/n4/grammar/you-to-omou,learn or navigate,noindex
+jlpt n4 grammar tsumori,lesson,/jlpt/n4/grammar/tsumori,learn or navigate,noindex
+jlpt n4 grammar ta-koto-ga-aru,lesson,/jlpt/n4/grammar/ta-koto-ga-aru,learn or navigate,noindex
+jlpt n4 grammar nakereba-naranai,lesson,/jlpt/n4/grammar/nakereba-naranai,learn or navigate,noindex
+jlpt n4 grammar nakute-mo-ii,lesson,/jlpt/n4/grammar/nakute-mo-ii,learn or navigate,noindex
+jlpt n4 grammar ba-conditional,lesson,/jlpt/n4/grammar/ba-conditional,learn or navigate,noindex
+jlpt n4 grammar tara-conditional,lesson,/jlpt/n4/grammar/tara-conditional,learn or navigate,noindex
+jlpt n4 grammar to-conditional,lesson,/jlpt/n4/grammar/to-conditional,learn or navigate,noindex
+jlpt n4 grammar nara-conditional,lesson,/jlpt/n4/grammar/nara-conditional,learn or navigate,noindex
+jlpt n4 grammar passive,lesson,/jlpt/n4/grammar/passive,learn or navigate,noindex
+jlpt n4 grammar causative,lesson,/jlpt/n4/grammar/causative,learn or navigate,noindex
+jlpt n4 grammar sugiru,lesson,/jlpt/n4/grammar/sugiru,learn or navigate,noindex
+jlpt n4 grammar hoshii-te,lesson,/jlpt/n4/grammar/hoshii-te,learn or navigate,noindex
+jlpt n4 grammar yasui-nikui,lesson,/jlpt/n4/grammar/yasui-nikui,learn or navigate,noindex
+jlpt n4 grammar ageru-kureru-morau,lesson,/jlpt/n4/grammar/ageru-kureru-morau,learn or navigate,noindex
+jlpt n4 grammar deshou,lesson,/jlpt/n4/grammar/deshou,learn or navigate,noindex
+jlpt n4 grammar tokoro,lesson,/jlpt/n4/grammar/tokoro,learn or navigate,noindex
+jlpt n3 grammar souda-hearsay,lesson,/jlpt/n3/grammar/souda-hearsay,learn or navigate,noindex
+jlpt n3 grammar souda-appearance,lesson,/jlpt/n3/grammar/souda-appearance,learn or navigate,noindex
+jlpt n3 grammar rashii,lesson,/jlpt/n3/grammar/rashii,learn or navigate,noindex
+jlpt n3 grammar you-da,lesson,/jlpt/n3/grammar/you-da,learn or navigate,noindex
+jlpt n3 grammar youni-suru,lesson,/jlpt/n3/grammar/youni-suru,learn or navigate,noindex
+jlpt n3 grammar youni-naru,lesson,/jlpt/n3/grammar/youni-naru,learn or navigate,noindex
+jlpt n3 grammar tame-ni,lesson,/jlpt/n3/grammar/tame-ni,learn or navigate,noindex
+jlpt n3 grammar youni-purpose,lesson,/jlpt/n3/grammar/youni-purpose,learn or navigate,noindex
+jlpt n3 grammar noni-although,lesson,/jlpt/n3/grammar/noni-although,learn or navigate,noindex
+jlpt n3 grammar noun-modifying,lesson,/jlpt/n3/grammar/noun-modifying,learn or navigate,noindex
+jlpt n3 grammar bakari,lesson,/jlpt/n3/grammar/bakari,learn or navigate,noindex
+jlpt n3 grammar hazu,lesson,/jlpt/n3/grammar/hazu,learn or navigate,noindex
+jlpt n3 grammar kamoshirenai,lesson,/jlpt/n3/grammar/kamoshirenai,learn or navigate,noindex
+jlpt n3 grammar tokoro-de-verb,lesson,/jlpt/n3/grammar/tokoro-de-verb,learn or navigate,noindex
+jlpt n3 grammar te-shimau,lesson,/jlpt/n3/grammar/te-shimau,learn or navigate,noindex
+jlpt n2 grammar wake-da,lesson,/jlpt/n2/grammar/wake-da,learn or navigate,noindex
+jlpt n2 grammar you-ni-natteiru,lesson,/jlpt/n2/grammar/you-ni-natteiru,learn or navigate,noindex
+jlpt n2 grammar ni-chigainai,lesson,/jlpt/n2/grammar/ni-chigainai,learn or navigate,noindex
+jlpt n2 grammar kagiri,lesson,/jlpt/n2/grammar/kagiri,learn or navigate,noindex
+jlpt n2 grammar tabi-ni,lesson,/jlpt/n2/grammar/tabi-ni,learn or navigate,noindex
+jlpt n2 grammar sae,lesson,/jlpt/n2/grammar/sae,learn or navigate,noindex
+jlpt n2 grammar wari-ni,lesson,/jlpt/n2/grammar/wari-ni,learn or navigate,noindex
+jlpt n2 grammar mono-da,lesson,/jlpt/n2/grammar/mono-da,learn or navigate,noindex
+jlpt n2 grammar uchi-ni,lesson,/jlpt/n2/grammar/uchi-ni,learn or navigate,noindex
+jlpt n2 grammar aida-ni,lesson,/jlpt/n2/grammar/aida-ni,learn or navigate,noindex
+jlpt n2 grammar you-ni-mieru,lesson,/jlpt/n2/grammar/you-ni-mieru,learn or navigate,noindex
+jlpt n2 grammar totan,lesson,/jlpt/n2/grammar/totan,learn or navigate,noindex
+jlpt n2 grammar okage-de,lesson,/jlpt/n2/grammar/okage-de,learn or navigate,noindex
+jlpt n1 grammar zaru-o-enai,lesson,/jlpt/n1/grammar/zaru-o-enai,learn or navigate,noindex
+jlpt n1 grammar you-ga-nai,lesson,/jlpt/n1/grammar/you-ga-nai,learn or navigate,noindex
+jlpt n1 grammar ni-suginai,lesson,/jlpt/n1/grammar/ni-suginai,learn or navigate,noindex
+jlpt n1 grammar ni-kakawarazu,lesson,/jlpt/n1/grammar/ni-kakawarazu,learn or navigate,noindex
+jlpt n1 grammar wo-tooshite,lesson,/jlpt/n1/grammar/wo-tooshite,learn or navigate,noindex
+jlpt n1 grammar gatai,lesson,/jlpt/n1/grammar/gatai,learn or navigate,noindex
+jlpt n1 grammar beku,lesson,/jlpt/n1/grammar/beku,learn or navigate,noindex
+jlpt n1 grammar to-iu-mono-dewa-nai,lesson,/jlpt/n1/grammar/to-iu-mono-dewa-nai,learn or navigate,noindex
+jlpt n1 grammar nagara-mo,lesson,/jlpt/n1/grammar/nagara-mo,learn or navigate,noindex
+jlpt n1 grammar koto-ka,lesson,/jlpt/n1/grammar/koto-ka,learn or navigate,noindex
+jlpt n1 grammar matomo,lesson,/jlpt/n1/grammar/matomo,learn or navigate,noindex
+jlpt n1 grammar to-aimatte,lesson,/jlpt/n1/grammar/to-aimatte,learn or navigate,noindex
+jlpt n1 grammar de-ara-nai,lesson,/jlpt/n1/grammar/de-ara-nai,learn or navigate,noindex

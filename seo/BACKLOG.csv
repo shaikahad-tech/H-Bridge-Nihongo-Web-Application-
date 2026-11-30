@@ -1,0 +1,6 @@
+id,query/page,signal,action,expected impact,effort,status
+1,/,Production redirects to login,Deploy reviewed public entry point,Discovery,M,ready for release
+2,/sitemap.xml,Production returns 404,Verify property and submit generated sitemap,Discovery,S,owner
+3,/jlpt/n5/grammar,Most lessons have few examples,Expand the next lessons using real queries,Long-tail usefulness,L,open
+4,/jlpt/n1/kanji,One seed entry,Expand advanced lists with verified rights and examples,Content depth,M,open
+5,All public templates,No field data,Check mobile CWV and validate structured data on public preview,Measurement,S,open
