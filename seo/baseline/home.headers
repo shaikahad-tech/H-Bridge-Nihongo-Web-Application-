@@ -1,0 +1,3 @@
+HTTP/2 307 
+content-type: text/plain
+location: /login
