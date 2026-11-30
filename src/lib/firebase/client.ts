@@ -1,6 +1,5 @@
 import { getApp, getApps, initializeApp } from "firebase/app";
 import { getAuth, GoogleAuthProvider } from "firebase/auth";
-import { getFirestore } from "firebase/firestore";
 
 export function getFirebaseApp() {
   return getApps()[0] ?? initializeApp({
@@ -13,10 +12,6 @@ export function getFirebaseApp() {
 
 export function getFirebaseAuth() {
   return getAuth(getFirebaseApp());
-}
-
-export function getFirebaseDb() {
-  return getFirestore(getFirebaseApp());
 }
 
 export const googleProvider = new GoogleAuthProvider();

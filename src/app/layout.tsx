@@ -3,7 +3,6 @@ import "@/styles/tokens.css";
 import "./globals.css";
 import { fontVariables } from "@/lib/fonts";
 import { ThemeScript } from "@/components/shell/ThemeScript";
-import { Providers } from "@/components/Providers";
 import { AppFrame } from "@/components/shell/AppFrame";
 
 export const metadata: Metadata = {
@@ -32,9 +31,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ThemeScript />
       </head>
       <body className={fontVariables}>
-        <Providers>
-          <AppFrame>{children}</AppFrame>
-        </Providers>
+        <AppFrame>{children}</AppFrame>
       </body>
     </html>
   );

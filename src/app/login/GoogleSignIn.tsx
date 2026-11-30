@@ -2,8 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { GoogleAuthProvider, OAuthProvider, signInWithCredential, signInWithPopup, type User } from "firebase/auth";
-import { doc, getDoc, serverTimestamp, setDoc } from "firebase/firestore";
-import { getFirebaseAuth, getFirebaseDb, googleProvider } from "@/lib/firebase/client";
+import { getFirebaseApp, getFirebaseAuth, googleProvider } from "@/lib/firebase/client";
 
 import { LEGAL_VERSION } from "@/lib/legal";
 
@@ -19,7 +18,8 @@ declare global {
 
 async function finishSignIn(user: User) {
   const auth = getFirebaseAuth();
-  const db = getFirebaseDb();
+  const { doc, getDoc, getFirestore, serverTimestamp, setDoc } = await import("firebase/firestore");
+  const db = getFirestore(getFirebaseApp());
   const profileWrite = setDoc(doc(db, "users", user.uid), {
     email: user.email,
     displayName: user.displayName ?? user.email?.split("@")[0] ?? "Learner",

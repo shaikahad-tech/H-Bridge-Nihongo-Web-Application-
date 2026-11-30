@@ -5,7 +5,7 @@ export default function LoginPage() {
   return (
     <main className="min-h-dvh bg-[#FDFCFC] px-5 py-6 text-black sm:px-10">
       <header className="mx-auto flex max-w-6xl items-center justify-between">
-        <Image src="/brand/h-bridge-logo.png" width={788} height={174} alt="H-Bridge" className="h-8 w-auto" priority />
+        <Image src="/brand/h-bridge-logo.png" width={788} height={174} alt="H-Bridge" sizes="145px" className="h-8 w-auto" priority />
         <span className="text-xs tracking-wide text-[#777169]">Your Japanese learning studio</span>
       </header>
       <div className="mx-auto grid max-w-6xl items-center gap-12 py-16 lg:min-h-[calc(100dvh-8rem)] lg:grid-cols-2 lg:gap-24 lg:py-8">

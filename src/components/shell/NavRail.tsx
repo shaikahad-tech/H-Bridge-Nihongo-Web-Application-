@@ -37,7 +37,7 @@ export function NavRail() {
           alt="H-Bridge"
           width={788}
           height={174}
-          priority
+          sizes="110px"
           className="brand-logo-on-light h-6 w-auto"
         />
         <Image
@@ -45,7 +45,7 @@ export function NavRail() {
           alt="H-Bridge"
           width={788}
           height={174}
-          priority
+          sizes="110px"
           className="brand-logo-on-dark h-6 w-auto"
         />
       </Link>
