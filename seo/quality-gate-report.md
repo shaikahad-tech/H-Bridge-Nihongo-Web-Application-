@@ -1,7 +1,7 @@
 # Grammar quality gate
 Five-word shingles, paragraph Jaccard threshold 0.8. Reference pages stay excluded pending editorial expansion.
 
-- /jlpt/n5/grammar/wa-topic — 2 examples, 2 related points, mistakes included
+- /jlpt/n5/grammar/wa-topic — indexable, expanded lesson
 - /jlpt/n5/grammar/desu-copula — 2 examples, 1 related points, mistakes included
 - /jlpt/n5/grammar/ga-subject — 2 examples, 2 related points, mistakes included
 - /jlpt/n5/grammar/wo-object — 2 examples, 1 related points, mistakes included

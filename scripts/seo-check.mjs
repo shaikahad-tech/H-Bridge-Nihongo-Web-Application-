@@ -22,11 +22,15 @@ const shingles=text=>{const w=text.toLowerCase().split(/\s+/);return new Set(w.s
 const others=[];
 for(const g of grammar.GRAMMAR_JLPT){
   const p="/jlpt/"+g.jlpt.toLowerCase()+"/grammar/"+g.slug,d=doc(p);
-  if(!d.querySelector('meta[name="robots"]')?.content.includes("noindex") || !d.querySelector("main")?.textContent.includes(g.summary)) throw Error("Draft leaked or missing "+p);
+  const indexed=paths.includes(p);
+  if(indexed && (d.querySelectorAll("p[lang=ja] ruby").length<5 || d.querySelectorAll("p[lang=ja]").length<5 || !g.commonMistakes || new Set([...d.querySelectorAll("main p a")].map(a=>a.href)).size<3)) throw Error("Incomplete indexed lesson "+p);
+  if((!indexed && !d.querySelector('meta[name="robots"]')?.content.includes("noindex")) || !d.querySelector("main")?.textContent.includes(g.summary)) throw Error("Draft leaked or missing "+p);
   const text=shingles(g.explanation);
   const duplicate=others.some(s=>{const intersect=[...s].filter(x=>text.has(x)).length;return intersect/(s.size+text.size-intersect)>0.8});
+  if(indexed && duplicate) throw Error("Duplicate indexed explanation "+p);
   others.push(text);
+  if(indexed){report.push("- "+p+" — indexable, expanded lesson");continue;}
   report.push("- "+p+" — "+(g.examples?.length||0)+" examples, "+(g.related?.length||0)+" related points, "+(g.commonMistakes?"mistakes included":"needs mistakes")+(duplicate?", similar explanation":""));
 }
 fs.writeFileSync("seo/quality-gate-report.md",report.join("\n")+"\n");
-console.log(paths.length+" sitemap pages checked, "+grammar.GRAMMAR_JLPT.length+" grammar reference pages excluded.");
+console.log(paths.length+" sitemap pages checked, "+grammar.GRAMMAR_JLPT.length+" grammar references checked.");
