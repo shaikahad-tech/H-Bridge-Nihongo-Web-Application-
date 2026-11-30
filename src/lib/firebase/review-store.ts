@@ -71,7 +71,7 @@ export async function getReviewCard(uid: string, itemRef: string) {
 
 export async function listVocabularyReviewItems(uid: string, level: JlptLevel) {
   const snapshot = await collection(uid).where("itemType", "==", "VOCABULARY")
-    .where("level", "==", level).get();
+    .where("level", "==", level).select("itemRef", "status", "mastery", "suspended", "dueAt").get();
   return snapshot.docs.map((doc) => {
     const raw = doc.data();
     return { id: doc.id, itemRef: raw.itemRef as string, status: raw.status as string,

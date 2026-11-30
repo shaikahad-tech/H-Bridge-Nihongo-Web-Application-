@@ -1,3 +1,4 @@
+import { requestCache } from "@/lib/request-cache";
 import { publicCatalog } from "./public-catalog-cache";
 import { z } from "zod";
 import type { JlptLevel } from "@/lib/types";
@@ -40,11 +41,11 @@ export function validateSpeakingDashboard(raw: unknown): SpeakingDashboardData {
   return z.object({ level: levels, kind: z.null(), library: z.array(z.object({ slug: z.string(), kind: z.string(), title: z.string() }).passthrough()), resume: z.object({ slug: z.string(), title: z.string(), kind: z.string() }).nullable() }).passthrough().parse(raw) as unknown as SpeakingDashboardData;
 }
 
-export async function firestoreSpeakingItem(slug: string): Promise<SpeakingItemView | null> {
+export const firestoreSpeakingItem = requestCache(async (slug: string): Promise<SpeakingItemView | null> => {
   if (!/^[a-z0-9-]{1,200}$/.test(slug)) return null;
   const raw = await read(`items/${encodeURIComponent(slug)}`);
   return raw ? validateSpeakingItem(raw) : null;
-}
+});
 
 export async function firestoreSpeakingDashboard(level: JlptLevel): Promise<SpeakingDashboardData> {
   const raw = await read(`dashboards/${level}`);

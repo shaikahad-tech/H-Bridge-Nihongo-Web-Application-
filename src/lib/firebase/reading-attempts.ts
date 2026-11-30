@@ -125,16 +125,18 @@ export async function getFirestoreReadingAttempt(uid: string, attemptId: string)
   return { ...result, outdated: !key || snap.get("contentHash") !== key.contentHash };
 }
 
-export async function listFirestoreReadingAttempts(uid: string) {
-  const snapshot = await db().collection("users").doc(uid).collection("readingAttempts").get();
+export async function listFirestoreReadingAttempts(uid: string, field: "slug" | "level", value: string) {
+  const attempts = db().collection("users").doc(uid).collection("readingAttempts").where(field, "==", value);
+  const snapshot = await (field === "slug" ? attempts.select("slug", "result.finishedAt", "result.correct", "result.total") : attempts).get();
   return snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() as {
     slug: string; level: string; format: string; result: AttemptResult;
   } })).sort((a, b) => b.result.finishedAt.localeCompare(a.result.finishedAt));
 }
 
 export async function refreshReadingSpeed(uid: string) {
-  const recent = (await listFirestoreReadingAttempts(uid)).slice(0, 20)
-    .map((attempt) => attempt.result.cpm).filter((value) => value > 0);
+  const latest = await db().collection("users").doc(uid).collection("readingAttempts")
+    .orderBy("result.finishedAt", "desc").limit(20).select("result.cpm").get();
+  const recent = latest.docs.map(doc => Number(doc.get("result.cpm"))).filter((value) => value > 0);
   const cpm = median(recent);
   if (cpm === null) return;
   const state = db().collection("users").doc(uid).collection("state").doc("progress");

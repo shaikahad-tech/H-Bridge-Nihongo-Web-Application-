@@ -39,7 +39,7 @@ export async function getCurriculum(uid: string | null): Promise<CourseSummary[]
   const [courses, refs, review] = await Promise.all([
     readStudySummary(),
     uid ? readStudyRefs() : Promise.resolve(null),
-    uid ? getFirestore(getFirebaseAdminApp()).collection("users").doc(uid).collection("reviewItems").get() : Promise.resolve(null),
+    uid ? getFirestore(getFirebaseAdminApp()).collection("users").doc(uid).collection("reviewItems").where("itemType", "in", ["KANJI", "VOCABULARY"]).select("itemType", "card.prompt", "reps", "mastery").get() : Promise.resolve(null),
   ]);
   if (!uid || !refs || !review) return courses;
   const state = new Map<string, { reps: number; mastery: number }>();

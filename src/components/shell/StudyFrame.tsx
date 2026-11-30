@@ -3,8 +3,12 @@
 import { NavRail } from "./NavRail";
 import { TopBar } from "./TopBar";
 import { BottomNav } from "./BottomNav";
-import { CommandPalette } from "./CommandPalette";
-import { AssistantPanel } from "./AssistantPanel";
+import dynamic from "next/dynamic";
+import { useEffect, useState } from "react";
+import { useUI } from "@/lib/store/ui";
+
+const CommandPalette = dynamic(() => import("./CommandPalette").then(m => m.CommandPalette));
+const AssistantPanel = dynamic(() => import("./AssistantPanel").then(m => m.AssistantPanel));
 
 /**
  * The "Learning Studio" frame: a persistent navigation zone, a primary content
@@ -12,6 +16,24 @@ import { AssistantPanel } from "./AssistantPanel";
  * card-grid dashboard.
  */
 export default function StudyFrame({ children }: { children: React.ReactNode }) {
+  const assistantOpen = useUI(s => s.assistantOpen);
+  const paletteOpen = useUI(s => s.paletteOpen);
+  const [assistantUsed, setAssistantUsed] = useState(false);
+  useEffect(() => { if (assistantOpen) setAssistantUsed(true); }, [assistantOpen]);
+  // Global ⌘K / Ctrl+K, and Esc to close.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        useUI.getState().togglePalette();
+      } else if (e.key === "Escape") {
+        useUI.getState().closePalette();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
   return (
     <div className="relative min-h-dvh md:grid md:grid-cols-[var(--nav-width)_minmax(0,1fr)]">
       <NavRail />
@@ -26,9 +48,9 @@ export default function StudyFrame({ children }: { children: React.ReactNode }) 
           </footer>
         </main>
       </div>
-      <AssistantPanel />
+      {(assistantOpen || assistantUsed) && <AssistantPanel />}
       <BottomNav />
-      <CommandPalette />
+      {paletteOpen && <CommandPalette />}
     </div>
   );
 }

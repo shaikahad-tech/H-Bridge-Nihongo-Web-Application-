@@ -19,8 +19,7 @@ export async function POST(request: NextRequest) {
     if (typeof idToken !== "string" || typeof refreshToken !== "string" || idToken.length > 10000 || refreshToken.length > 10000) {
       return NextResponse.json({ error: "Invalid token" }, { status: 400 });
     }
-    const verified = await verifyFirebaseIdToken(idToken);
-    const refreshed = await exchangeRefreshToken(refreshToken);
+    const [verified, refreshed] = await Promise.all([verifyFirebaseIdToken(idToken), exchangeRefreshToken(refreshToken)]);
     const refreshedIdentity = await verifyFirebaseIdToken(refreshed.idToken);
     if (refreshedIdentity.sub !== verified.sub) return NextResponse.json({ error: "Token mismatch" }, { status: 403 });
     try {

@@ -26,7 +26,8 @@ export default async function TutorPage() {
     const [settings, items, grammar] = await Promise.all([
       readUserSettings(session),
       getFirestore(getFirebaseAdminApp()).collection("users").doc(uid)
-        .collection("reviewItems").where("itemType", "==", "KANJI").get(),
+        .collection("reviewItems").where("skillArea", "==", "KANJI").orderBy("mastery").limit(12)
+        .select("literal", "meanings", "card.prompt", "card.answer").get(),
       firestoreGrammarReference({ page: 1 }),
     ]);
     const level = settings?.currentLevel ?? "N5";
@@ -35,10 +36,9 @@ export default async function TutorPage() {
     // then the grammar points in the corpus.
     const topics: TutorTopic[] = [
       ...(items?.docs ?? [])
-        .map((doc) => doc.data())
+        .map((doc) => ({ literal: doc.get("literal") ?? doc.get("card.prompt"),
+          meanings: doc.get("meanings") ?? [doc.get("card.answer")].filter(Boolean) }))
         .filter((item) => typeof item.literal === "string" && Array.isArray(item.meanings))
-        .sort((a, b) => Number(a.mastery ?? 0) - Number(b.mastery ?? 0))
-        .slice(0, 12)
         .map((item) => ({
           itemType: "KANJI" as const,
           itemRef: item.literal as string,

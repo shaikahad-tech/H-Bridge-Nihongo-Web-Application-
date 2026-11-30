@@ -1,8 +1,9 @@
 import { publicCatalog } from "./public-catalog-cache";
 import { z } from "zod";
-import { readFileSync } from "node:fs";
+import { readFile } from "node:fs/promises";
+import { promisify } from "node:util";
 import { join } from "node:path";
-import { gunzipSync } from "node:zlib";
+import { gunzip } from "node:zlib";
 import type { JlptLevel } from "@/lib/types";
 
 const level = z.enum(["N5", "N4", "N3", "N2", "N1"]);
@@ -31,12 +32,13 @@ export function validateVocabularyList(raw: unknown) { return z.array(summary).p
 export function validateVocabularyDetail(raw: unknown): FirestoreVocabularyDetail { return detail.parse(raw); }
 export function validateVocabularyCounts(raw: unknown) { return counts.parse(raw); }
 
-let dictionaryIndex: VocabularySummary[] | null = null;
-function fullDictionaryIndex(): VocabularySummary[] {
-  if (!dictionaryIndex) {
-    const compressed = readFileSync(join(process.cwd(), "data/vocabulary-search.json.gz"));
-    dictionaryIndex = validateVocabularyList(JSON.parse(gunzipSync(compressed).toString("utf8")));
-  }
+const decompress = promisify(gunzip);
+let dictionaryIndex: Promise<VocabularySummary[]> | undefined;
+function fullDictionaryIndex() {
+  dictionaryIndex ??= readFile(join(process.cwd(), "data/vocabulary-search.json.gz"))
+    .then(bytes => decompress(bytes))
+    .then(bytes => validateVocabularyList(JSON.parse(bytes.toString("utf8"))))
+    .catch(error => { dictionaryIndex = undefined; throw error; });
   return dictionaryIndex;
 }
 
@@ -61,9 +63,10 @@ export async function getFirestoreVocabularyCounts(): Promise<VocabularyCounts> 
 export async function listFirestoreVocabulary(params: { level?: JlptLevel; search?: string; take?: number; skip?: number; tagged?: boolean } = {}) {
   if (!params.level && !params.tagged) {
     const q = params.search?.trim();
-    const filtered = q ? fullDictionaryIndex().filter((item) =>
+    const dictionary = await fullDictionaryIndex();
+    const filtered = q ? dictionary.filter((item) =>
       item.word.includes(q) || item.reading.includes(q) || item.meanings.includes(q.toLowerCase()),
-    ) : fullDictionaryIndex();
+    ) : dictionary;
     const skip = Math.max(0, params.skip ?? 0);
     const take = Math.max(0, params.take ?? 60);
     return { total: filtered.length, items: filtered.slice(skip, skip + take) };

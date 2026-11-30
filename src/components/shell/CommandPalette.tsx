@@ -36,26 +36,11 @@ export function CommandPalette() {
   const router = useRouter();
   const open = useUI((s) => s.paletteOpen);
   const closePalette = useUI((s) => s.closePalette);
-  const togglePalette = useUI((s) => s.togglePalette);
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
-
-  // Global ⌘K / Ctrl+K, and Esc to close.
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault();
-        togglePalette();
-      } else if (e.key === "Escape") {
-        closePalette();
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [togglePalette, closePalette]);
 
   useEffect(() => {
     if (open) {

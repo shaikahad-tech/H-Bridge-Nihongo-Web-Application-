@@ -47,9 +47,9 @@ export async function saveListeningAttempt(attempt: FirestoreListeningAttempt): 
   }
 }
 
-export async function listListeningAttempts(): Promise<FirestoreListeningAttempt[]> {
+export async function listListeningAttempts(slug?: string | string[]): Promise<FirestoreListeningAttempt[]> {
   const collection = await attempts();
   if (!collection) return [];
-  const snapshot = await collection.get();
+  const snapshot = await (slug ? collection.where("slug", Array.isArray(slug) ? "in" : "==", slug) : collection).get();
   return snapshot.docs.map((doc) => decode(doc.data()));
 }

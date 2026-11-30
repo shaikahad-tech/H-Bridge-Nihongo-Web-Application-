@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { TRACK_LEVELS } from "@/lib/grammar/content";
+import { readUserSettings } from "@/lib/firebase/user-settings";
 import { safeQuery } from "@/lib/safe-query";
 import { getCurrentFirebaseUid } from "@/lib/firebase/session";
 import { getGrammarDashboard, listGrammarReference, type ReferenceFilters } from "@/lib/grammar/queries";
@@ -40,11 +41,13 @@ export default async function GrammarHome({
 
   const { data } = await safeQuery(async () => {
     const userId = await getCurrentFirebaseUid();
+    if (view === "reference") {
+      const selectedLevel = level ?? (await readUserSettings().catch(() => null))?.currentLevel ?? "N5";
+      const reference = await listGrammarReference(userId, { ...filters, level: selectedLevel });
+      return { level: selectedLevel, reference, dashboard: null };
+    }
     const dashboard = await getGrammarDashboard(userId, level);
-    const reference = view === "reference"
-      ? await listGrammarReference(userId, { ...filters, level: dashboard.level })
-      : null;
-    return { dashboard, reference };
+    return { level: dashboard.level, dashboard, reference: null };
   }, null);
   if (!data) return <SetupNotice />;
   const viewHref = (target: string) => {
@@ -52,7 +55,7 @@ export default async function GrammarHome({
     for (const [key, value] of Object.entries(resolvedSearchParams)) {
       if (value) params.set(key, value);
     }
-    params.set("level", data.dashboard.level);
+    params.set("level", data.level);
     params.set("view", target);
     return `/grammar?${params.toString()}`;
   };
@@ -73,8 +76,8 @@ export default async function GrammarHome({
         ))}
       </nav>
       <div className="grid gap-10">
-        {view === "learn" ? <GrammarDashboard d={data.dashboard} /> : null}
-        {data.reference ? <ReferenceBrowser level={data.dashboard.level} filters={filters} result={data.reference} /> : null}
+        {data.dashboard ? <GrammarDashboard d={data.dashboard} /> : null}
+        {data.reference ? <ReferenceBrowser level={data.level} filters={filters} result={data.reference} /> : null}
       </div>
     </div>
   );

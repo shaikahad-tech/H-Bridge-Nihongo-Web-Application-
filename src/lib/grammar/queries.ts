@@ -1,3 +1,4 @@
+import { requestCache } from "@/lib/request-cache";
 /** Learner grammar reads backed by published Firestore content and private evidence. */
 import { getFirestore, Timestamp } from "firebase-admin/firestore";
 import type { JlptLevel, Stage } from "./contract";
@@ -26,10 +27,11 @@ type EvidenceBundle = {
 
 export async function loadEvidence(uid: string | null, grammarIds: number[]): Promise<EvidenceBundle> {
   const ids = [...new Set(grammarIds)];
+  const reviews = uid ? getFirestore(getFirebaseAdminApp()).collection("users").doc(uid).collection("reviewItems").where("itemType", "==", "GRAMMAR") : null;
   const [index, attempts, cards] = await Promise.all([
     grammarExerciseIndex(),
-    uid ? listGrammarAttempts(uid) : Promise.resolve([]),
-    uid ? getFirestore(getFirebaseAdminApp()).collection("users").doc(uid).collection("reviewItems").where("itemType", "==", "GRAMMAR").get() : Promise.resolve(null),
+    uid ? listGrammarAttempts(uid, ids) : Promise.resolve([]),
+    reviews ? (ids.length === 1 ? getFirestore(getFirebaseAdminApp()).collection("users").doc(uid!).collection("reviewItems").where("itemRef", "in", [`grammar:${ids[0]}`, String(ids[0]), ids[0]]) : reviews).get() : Promise.resolve(null),
   ]);
   const wanted = new Set(ids);
   const available = new Map<number, Record<Stage, number>>();
@@ -50,6 +52,7 @@ export async function loadEvidence(uid: string | null, grammarIds: number[]): Pr
   const review = new Map<number, { suspended: boolean; intervalDays: number; mastery: number; dueAt: Date }>();
   for (const doc of cards?.docs ?? []) {
     const raw = doc.data();
+    if (raw.itemType !== "GRAMMAR") continue;
     const id = Number(String(raw.itemRef ?? "").replace(/^grammar:/, ""));
     if (!wanted.has(id)) continue;
     const due = raw.dueAt instanceof Timestamp ? raw.dueAt.toDate() : raw.dueAt instanceof Date ? raw.dueAt : new Date(raw.dueAt);
@@ -97,9 +100,8 @@ function overlayTracks(tracks: TrackView[], bundle: EvidenceBundle): TrackView[]
 
 async function diagnosticFor(uid: string | null, level: JlptLevel, track: TrackView): Promise<DiagnosticSummary | null> {
   if (!uid || !track.diagnostic) return null;
-  const items = await diagnosticItems(level, track.diagnostic.slug);
-  const attempts = (await listGrammarAttempts(uid)).filter((item) => item.context === "diagnostic")
-    .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  const [items, attempts] = await Promise.all([diagnosticItems(level, track.diagnostic.slug), listGrammarAttempts(uid, "diagnostic")]);
+  attempts.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
   const latest = new Map<string, boolean>();
   for (const item of attempts) if (!latest.has(item.exerciseId)) latest.set(item.exerciseId, item.isCorrect);
   const result = diagnosticResult(items.map((item) => ({ exerciseId: item.exerciseId,
@@ -109,12 +111,14 @@ async function diagnosticFor(uid: string | null, level: JlptLevel, track: TrackV
 }
 
 export async function getGrammarDashboard(uid: string | null, levelParam?: JlptLevel): Promise<GrammarDashboard> {
-  const defaultLevel = (await readUserSettings().catch(() => null))?.currentLevel ?? "N5";
-  const level = levelParam ?? defaultLevel;
-  const published = await firestoreGrammarDashboard(level);
+  const preferred = readUserSettings().then(s => s?.currentLevel ?? "N5" as const).catch(() => "N5" as const);
+  const level = levelParam ?? await preferred;
+  const [published, defaultLevel] = await Promise.all([firestoreGrammarDashboard(level), preferred]);
   if (!uid) return { ...published, defaultLevel };
   const ids = published.tracks.flatMap((track) => track.lessons.flatMap((lesson) => lesson.points.map((point) => point.id)));
-  const [bundle, dueGrammar] = await Promise.all([loadEvidence(uid, ids), countDueReviewCards(uid, "GRAMMAR")]);
+  const diagTrack = published.tracks.find(track => track.diagnostic);
+  const [bundle, dueGrammar, diagnostic] = await Promise.all([loadEvidence(uid, ids), countDueReviewCards(uid, "GRAMMAR"),
+    diagTrack ? diagnosticFor(uid, level, diagTrack) : null]);
   const tracks = overlayTracks(published.tracks, bundle);
   const available = tracks.filter((track) => track.available && track.lessons.length);
   const weak = weakAreas(tracks.flatMap((track) => track.lessons.flatMap((lesson) => lesson.points))
@@ -122,8 +126,6 @@ export async function getGrammarDashboard(uid: string | null, levelParam?: JlptL
     .map((point) => ({ slug: point.slug, title: point.title,
       attempts: (bundle.attempts.get(point.id) ?? []).map((attempt) => ({ isCorrect: attempt.isCorrect, stage: attempt.stage })) })))
     .map((item) => ({ ...item, contrastLabel: null }));
-  const diagTrack = tracks.find((track) => track.diagnostic);
-  const diagnostic = diagTrack ? await diagnosticFor(uid, level, diagTrack) : null;
   const levels = published.levels.map((item) => item.level === level ? { ...item,
     complete: tracks.flatMap((track) => track.lessons.flatMap((lesson) => lesson.points)).filter((point) => point.progress.complete).length,
     total: tracks.flatMap((track) => track.lessons.flatMap((lesson) => lesson.points)).length } : item);
@@ -131,7 +133,7 @@ export async function getGrammarDashboard(uid: string | null, levelParam?: JlptL
     next: nextAction(dueGrammar, available.map(toStatus)), weak, diagnostic };
 }
 
-export async function getGrammarPoint(uid: string | null, slug: string): Promise<PointLookup> {
+export const getGrammarPoint = requestCache(async (uid: string | null, slug: string): Promise<PointLookup> => {
   const merged = mergedSlugs()[slug];
   if (merged) return { kind: "redirect", slug: merged };
   const lookup = await firestoreGrammarPoint(slug);
@@ -143,7 +145,7 @@ export async function getGrammarPoint(uid: string | null, slug: string): Promise
     grammarPracticeItems(ids, uid ?? "guest"), pointProgress(uid, lookup.page.id),
   ]);
   return { kind: "found", page: { ...lookup.page, practice, progress } };
-}
+});
 
 export async function listGrammarReference(uid: string | null, filters: ReferenceFilters) {
   if (!uid) return firestoreGrammarReference(filters);
@@ -156,7 +158,7 @@ export async function listGrammarReference(uid: string | null, filters: Referenc
   return firestoreGrammarReference(filters, (item) => states.get(item.slug) ?? item.state);
 }
 
-export async function getGrammarTrack(uid: string | null, trackSlug: string): Promise<GrammarTrackPage | null> {
+export const getGrammarTrack = requestCache(async (uid: string | null, trackSlug: string): Promise<GrammarTrackPage | null> => {
   const published = await Promise.all(LEVEL_ORDER.map(firestoreGrammarDashboard));
   const level = published.find((item) => item.tracks.some((track) => track.slug === trackSlug))?.level;
   if (!level) return null;
@@ -170,7 +172,7 @@ export async function getGrammarTrack(uid: string | null, trackSlug: string): Pr
     next: i < dashboard.tracks.length - 1 ? { slug: dashboard.tracks[i + 1]!.slug, title: dashboard.tracks[i + 1]!.title } : null,
     resume: point ? { lesson: point.lesson, point: point.point.slug, title: point.point.title } : null,
     diagnostic: track.diagnostic ? dashboard.diagnostic : null };
-}
+});
 
 export async function diagnosticItems(level: JlptLevel, lessonSlug: string) {
   const index = await grammarExerciseIndex();
@@ -191,7 +193,7 @@ export async function practiceItems(where: { grammarId: number } | { lessonSlug:
   return grammarPracticeItems(ids, seed);
 }
 
-export async function getTrackPractice(uid: string | null, trackSlug: string, lessonSlug: string): Promise<TrackPracticePage | null> {
+export const getTrackPractice = requestCache(async (uid: string | null, trackSlug: string, lessonSlug: string): Promise<TrackPracticePage | null> => {
   const page = await getGrammarTrack(uid, trackSlug);
   if (!page) return null;
   const track = page.track;
@@ -203,14 +205,15 @@ export async function getTrackPractice(uid: string | null, trackSlug: string, le
   if (track.available) {
     if (descriptor.kind === "REVIEW") {
       const day = new Date().toISOString().slice(0, 10);
-      for (const slug of track.review?.points ?? []) {
+      const picks = await Promise.all((track.review?.points ?? []).map(async (slug) => {
         const point = track.lessons.flatMap((lesson) => lesson.points).find((item) => item.slug === slug);
-        if (!point) continue;
+        if (!point) return undefined;
         const own = seededShuffle(await practiceItems({ grammarId: point.id }, `${uid ?? "guest"}:${day}`), `${slug}:${day}`);
         const pick = (["contrast", "guided-production", "recognition"] as Stage[])
           .map((stage) => own.find((item) => item.stage === stage)).find(Boolean);
-        if (pick) items.push(pick);
-      }
+        return pick;
+      }));
+      items = picks.filter((item): item is PracticeItemView => !!item);
       items = seededShuffle(items, `${uid ?? "guest"}:${day}`);
     } else items = await practiceItems({ lessonSlug, level: page.level }, `${uid ?? "guest"}:${lessonSlug}`);
   }
@@ -221,4 +224,4 @@ export async function getTrackPractice(uid: string | null, trackSlug: string, le
     context: descriptor.kind === "REVIEW" ? "track-review" : descriptor.kind === "PRACTICE" ? "mixed" : "diagnostic",
     items, diagnostic: descriptor.kind === "DIAGNOSTIC" ? page.diagnostic : null,
     passPercent: descriptor.kind === "DIAGNOSTIC" ? track.diagnostic?.passPercent ?? 80 : null };
-}
+});

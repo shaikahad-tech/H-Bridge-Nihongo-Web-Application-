@@ -1,3 +1,4 @@
+import { requestCache } from "@/lib/request-cache";
 import { createHash } from "node:crypto";
 import { getFirestore } from "firebase-admin/firestore";
 import { z } from "zod";
@@ -18,7 +19,7 @@ async function read(path: "all" | "refs" | { course: string; lesson: string }) {
   return JSON.parse(envelope.payload) as unknown;
 }
 
-export async function readStudySummary(): Promise<CourseSummary[]> {
+export const readStudySummary = requestCache(async (): Promise<CourseSummary[]> => {
   const raw = await read("all");
   if (!raw) throw new Error("Study catalogue summary is missing");
   return z.array(z.object({ id: z.string(), slug: z.string(), title: z.string(),
@@ -27,15 +28,15 @@ export async function readStudySummary(): Promise<CourseSummary[]> {
       lessons: z.array(z.object({ id: z.string(), slug: z.string(), title: z.string(), objective: z.string().nullable(),
         kind: z.string(), estMinutes: z.number(), taught: z.number().int(), started: z.number().int(), mastered: z.number().int() })) }))
   })).parse(raw) as CourseSummary[];
-}
+});
 
-export async function readStudyRefs(): Promise<Record<string, string[]>> {
+export const readStudyRefs = requestCache(async (): Promise<Record<string, string[]>> => {
   const raw = await read("refs");
   if (!raw) throw new Error("Study lesson reference index is missing");
   return z.record(z.string(), z.array(z.string())).parse(raw);
-}
+});
 
-export async function readStudyLesson(course: string, lesson: string): Promise<LessonDetail | null> {
+export const readStudyLesson = requestCache(async (course: string, lesson: string): Promise<LessonDetail | null> => {
   if (!/^[a-z0-9-]{1,200}$/.test(course) || !/^[a-z0-9-]{1,200}$/.test(lesson)) return null;
   const raw = await read({ course, lesson });
   if (!raw) return null;
@@ -44,4 +45,4 @@ export async function readStudyLesson(course: string, lesson: string): Promise<L
   }).passthrough().parse(raw);
   if (value.courseSlug !== course || value.slug !== lesson) throw new Error("Study lesson path mismatch");
   return value as unknown as LessonDetail;
-}
+});

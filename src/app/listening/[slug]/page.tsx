@@ -18,7 +18,8 @@ interface Params {
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const routeParams = await params;
-  const { data } = await safeQuery(() => getPublishedListening(decodeURIComponent(routeParams.slug)), null);
+  const userId = await getCurrentFirebaseUid().catch(() => null);
+  const { data } = await safeQuery(() => getPublishedListening(decodeURIComponent(routeParams.slug), userId), null);
   return { title: data?.title ?? "Listening" };
 }
 

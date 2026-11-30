@@ -1,3 +1,4 @@
+import { requestCache } from "@/lib/request-cache";
 import { publicCatalog } from "./public-catalog-cache";
 import { z } from "zod";
 import type { JlptLevel } from "@/lib/types";
@@ -37,11 +38,11 @@ export function validateReadingDashboard(raw: unknown): ReadingDashboardData {
   }).passthrough().parse(raw) as unknown as ReadingDashboardData;
 }
 
-export async function firestoreReaderPassage(slug: string): Promise<ReaderPassage | null> {
+export const firestoreReaderPassage = requestCache(async (slug: string): Promise<ReaderPassage | null> => {
   if (!/^[a-z0-9-]{1,200}$/.test(slug)) return null;
   const raw = await read(`items/${encodeURIComponent(slug)}`);
   return raw ? validateReadingPassage(raw) : null;
-}
+});
 
 export async function firestoreReadingDashboard(level: JlptLevel): Promise<ReadingDashboardData> {
   const raw = await read(`dashboards/${level}`);

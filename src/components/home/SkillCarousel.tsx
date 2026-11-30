@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { NAV } from "@/lib/nav";
 
@@ -26,16 +26,23 @@ function SkillRow({ group }: { group: number }) {
   const initial = paths.length === 3 ? 1 : 0;
   const [active, setActive] = useState(initial);
   const rail = useRef<HTMLDivElement | null>(null);
-  const attachRail = useCallback((el: HTMLDivElement | null) => {
-    rail.current = el;
-    if (el) el.scrollLeft = initial * (el.children[0] as HTMLElement).offsetWidth;
+  const slideWidth = useRef(0);
+  useLayoutEffect(() => {
+    const el = rail.current;
+    const slide = el?.firstElementChild as HTMLElement | null;
+    if (!el || !slide) return;
+    slideWidth.current = slide.offsetWidth;
+    el.scrollLeft = initial * slideWidth.current;
+    const observer = new ResizeObserver(() => { slideWidth.current = slide.offsetWidth; });
+    observer.observe(slide);
+    return () => observer.disconnect();
   }, [initial]);
   function move(i: number) {
     const el = rail.current;
-    if (el) el.scrollTo({ left: i * (el.children[0] as HTMLElement).offsetWidth, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+    if (el) el.scrollTo({ left: i * (slideWidth.current || 1), behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
   }
   return <div className="skill-stage">
-    <div className="skill-rail" ref={attachRail} onScroll={({ currentTarget: el }) => setActive(Math.max(0, Math.min(paths.length - 1, Math.round(el.scrollLeft / (el.children[0] as HTMLElement).offsetWidth))))}>
+    <div className="skill-rail" ref={rail} onScroll={({ currentTarget: el }) => setActive(Math.max(0, Math.min(paths.length - 1, Math.round(el.scrollLeft / (slideWidth.current || 1)))))}>
       {paths.map((path, i) => {
         const skill = NAV.find(n => n.href === path)!;
         return <Link key={path} href={path} className="skill-slide" data-active={i === active}>

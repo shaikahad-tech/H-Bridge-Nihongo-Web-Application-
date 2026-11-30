@@ -190,8 +190,8 @@ export async function getFirestoreMockResult(uid: string, id: string): Promise<M
   return mock?.status === "FINISHED" ? mock.result ?? null : null;
 }
 
-export async function listFirestoreMocks(uid: string): Promise<{ id: string; level: JlptLevel; set: number; status: StoredMock["status"]; preview: boolean; startedAt: Date; result: MockResult | null }[]> {
-  const snapshot = await mocks(uid).get();
+export async function listFirestoreMocks(uid: string, level: JlptLevel): Promise<{ id: string; level: JlptLevel; set: number; status: StoredMock["status"]; preview: boolean; startedAt: Date; result: MockResult | null }[]> {
+  const snapshot = await mocks(uid).where("level", "==", level).get();
   return snapshot.docs.map((doc) => {
     const data = doc.data() as StoredMock;
     return { id: doc.id, level: data.level, set: data.set, status: data.status,

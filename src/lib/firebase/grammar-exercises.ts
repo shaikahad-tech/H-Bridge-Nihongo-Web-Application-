@@ -1,3 +1,4 @@
+import { requestCache } from "@/lib/request-cache";
 import { createHash } from "node:crypto";
 import { getFirestore } from "firebase-admin/firestore";
 import { z } from "zod";
@@ -39,22 +40,28 @@ type Index = z.infer<typeof indexSchema>;
 export type GrammarExercise = z.infer<typeof exerciseSchema>;
 
 async function read(ref: FirebaseFirestore.DocumentReference): Promise<unknown | null> {
-  const doc = await ref.get();
+  return decode(await ref.get());
+}
+
+function decode(doc: FirebaseFirestore.DocumentSnapshot): unknown | null {
   if (!doc.exists) return null;
   const value = envelope.parse(doc.data());
-  if (digest(value.payload) !== value.hash) throw new Error(`Grammar private catalogue integrity failure: ${ref.path}`);
+  if (digest(value.payload) !== value.hash) throw new Error(`Grammar private catalogue integrity failure: ${doc.ref.path}`);
   return JSON.parse(value.payload) as unknown;
 }
 
-export async function grammarExerciseIndex(): Promise<Index> {
+export const grammarExerciseIndex = requestCache(async (): Promise<Index> => {
   const value = await read(root().collection("indexes").doc("exercises"));
   if (!value) throw new Error("Grammar exercise index is missing");
   return indexSchema.parse(value);
-}
+});
 
 export async function readGrammarExercise(id: string): Promise<GrammarExercise | null> {
   if (id.startsWith("__") || !/^[^/\x00-\x1f]{1,300}$/u.test(id)) return null;
-  const value = await read(root().collection("exercises").doc(id));
+  return parseExercise(id, await read(root().collection("exercises").doc(id)));
+}
+
+function parseExercise(id: string, value: unknown): GrammarExercise | null {
   if (!value) return null;
   const parsed = exerciseSchema.parse(value);
   if (parsed.id !== id || parsed.publicItem.id !== id ||
@@ -63,7 +70,12 @@ export async function readGrammarExercise(id: string): Promise<GrammarExercise |
 }
 
 export async function grammarPracticeItems(ids: string[], seed: string): Promise<PracticeItemView[]> {
-  const docs = await Promise.all(ids.map(readGrammarExercise));
+  const valid = ids.filter(id => !id.startsWith("__") && /^[^/\x00-\x1f]{1,300}$/u.test(id));
+  if (!valid.length) return [];
+  const refs = [...new Set(valid)].map(id => root().collection("exercises").doc(id));
+  const snapshots = await db().getAll(...refs);
+  const byId = new Map(snapshots.map(doc => [doc.id, parseExercise(doc.id, decode(doc))]));
+  const docs = valid.map(id => byId.get(id) ?? null);
   return docs.filter((doc): doc is GrammarExercise => doc !== null).map((doc) => ({
     ...doc.publicItem, stage: STAGE_FROM_DB[doc.stage] ?? "recognition",
     options: seededShuffle(doc.publicItem.options, `${seed}:${doc.id}`),
@@ -74,9 +86,19 @@ export interface GrammarAttemptRecord {
   grammarId: number; exerciseId: string; stage: Stage; isCorrect: boolean;
   context: string; createdAt: string; contrastRelationId: number | null;
 }
-export async function listGrammarAttempts(uid: string): Promise<GrammarAttemptRecord[]> {
-  const docs = await db().collection("users").doc(uid).collection("grammarAttempts").get();
-  return docs.docs.map((doc) => doc.data() as GrammarAttemptRecord);
+export async function listGrammarAttempts(uid: string, ids: number[] | "diagnostic"): Promise<GrammarAttemptRecord[]> {
+  const attempts = db().collection("users").doc(uid).collection("grammarAttempts");
+  const queries = [];
+  if (ids === "diagnostic") {
+    queries.push(attempts.where("context", "==", "diagnostic"));
+  } else {
+    for (let i = 0; i < ids.length; i += 30) {
+      queries.push(attempts.where("grammarId", "in", ids.slice(i, i + 30)));
+    }
+  }
+  const pages = await Promise.all(queries.map(q => q.select("grammarId", "exerciseId", "stage",
+    "isCorrect", "context", "createdAt", "contrastRelationId").get()));
+  return pages.flatMap(page => page.docs.map(doc => doc.data() as GrammarAttemptRecord));
 }
 
 export async function submitFirestoreGrammar(uid: string, exerciseId: string,

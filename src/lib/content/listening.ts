@@ -1,3 +1,4 @@
+import { requestCache } from "@/lib/request-cache";
 import { shuffled } from "@/lib/reading/scoring";
 import type { JlptLevel } from "@/lib/types";
 import { listListeningAttempts } from "@/lib/firebase/listening-attempts";
@@ -75,7 +76,10 @@ export async function listeningProgress(slugs: string[]) {
   const latest = new Map<string, { correct: number; total: number; at: string }>();
   if (!slugs.length) return latest;
   const allowed = new Set(slugs);
-  for (const attempt of await listListeningAttempts()) {
+  const batches = [];
+  const keys = [...allowed];
+  for (let i = 0; i < keys.length; i += 30) batches.push(listListeningAttempts(keys.slice(i, i + 30)));
+  for (const attempt of (await Promise.all(batches)).flat()) {
     if (!allowed.has(attempt.slug)) continue;
     const prior = latest.get(attempt.slug);
     if (!prior || attempt.createdAt > prior.at) latest.set(attempt.slug, {
@@ -85,12 +89,12 @@ export async function listeningProgress(slugs: string[]) {
   return latest;
 }
 
-export async function getPublishedListening(slug: string, userId: string | null = null): Promise<ListeningDetail | null> {
+export const getPublishedListening = requestCache(async (slug: string, userId: string | null = null): Promise<ListeningDetail | null> => {
   const published = await getFirestoreListening(slug, userId);
   if (!published || !userId) return published;
-  const latest = (await listListeningAttempts()).filter((item) => item.slug === slug).sort((a, b) => b.createdAt.localeCompare(a.createdAt))[0];
+  const latest = (await listListeningAttempts(slug)).sort((a, b) => b.createdAt.localeCompare(a.createdAt))[0];
   return latest ? { ...published, last: { correct: latest.grade.correct, total: latest.grade.total, at: latest.createdAt } } : published;
-}
+});
 
 export const listeningKey = firestoreListeningKey;
 export const getListening = getPublishedListening;

@@ -49,7 +49,7 @@ export function KanjiWriter({
     (async () => {
       try {
         const code = literal.codePointAt(0)!.toString(16).padStart(5, "0");
-        const r = await fetch(`https://cdn.jsdelivr.net/npm/@madcat/kanjivg/dist/main/${code}.svg`);
+        const r = await fetch(`https://cdn.jsdelivr.net/npm/@madcat/kanjivg@5.0.0/dist/main/${code}.svg`);
         if (!r.ok) throw new Error();
         const svg = await r.text();
         const strokes = [...svg.matchAll(/<path[^>]*\sd="([^"]+)"/g)].map((m) => m[1]!);

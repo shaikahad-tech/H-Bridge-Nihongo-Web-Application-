@@ -27,7 +27,7 @@ export async function getSpeakingItem(slug: string, uid: string | null): Promise
   if (!item) return null;
   if (!uid) return item;
   const [attempts, review] = await Promise.all([
-    listFirestoreSpeakingAttempts(uid), getReviewCard(uid, `speaking:${slug}`),
+    listFirestoreSpeakingAttempts(uid, slug), getReviewCard(uid, `speaking:${slug}`),
   ]);
   const mine = attempts.filter((attempt) => attempt.slug === slug);
   const last = mine[0];

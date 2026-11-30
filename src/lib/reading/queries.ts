@@ -46,18 +46,23 @@ export async function readingLevel(userId: string | null, raw?: string | null): 
 export async function getReaderPassage(slug: string, userId: string | null): Promise<ReaderPassage | null> {
     const item = await firestoreReaderPassage(slug);
     if (!item) return null;
-    const settings = await readUserSettings().catch(() => null);
-    if (!userId) return { ...item, furiganaDefault: settings?.furiganaByDefault ?? item.furiganaDefault };
-    const [attempts, review] = await Promise.all([
-      listFirestoreReadingAttempts(userId),
-      getFirestore(getFirebaseAdminApp()).collection("users").doc(userId).collection("reviewItems")
-        .where("itemType", "==", "VOCABULARY").get(),
+    if (!userId) return item;
+    const words = [...new Set([...item.glossary, ...item.lookups].flatMap(word =>
+      word.vocabularyId === null ? [] : [`vocabulary:${word.vocabularyId}`]))];
+    const cards = getFirestore(getFirebaseAdminApp()).collection("users").doc(userId).collection("reviewItems");
+    const queries = [];
+    for (let i = 0; i < words.length; i += 30) {
+      queries.push(cards.where("itemRef", "in", words.slice(i, i + 30)).select("itemRef", "suspended").get());
+    }
+    const [mine, review, settings] = await Promise.all([
+      listFirestoreReadingAttempts(userId, "slug", slug),
+      Promise.all(queries),
+      readUserSettings().catch(() => null),
     ]);
-    const mine = attempts.filter((attempt) => attempt.slug === slug);
     const best = mine.reduce<ReaderPassage["history"]["best"]>((acc, attempt) =>
       !acc || attempt.result.correct / Math.max(1, attempt.result.total) > acc.correct / Math.max(1, acc.total)
         ? { correct: attempt.result.correct, total: attempt.result.total } : acc, null);
-    const inReview = review.docs.flatMap((doc) => {
+    const inReview = review.flatMap(page => page.docs).flatMap((doc) => {
       const data = doc.data();
       const id = typeof data.itemRef === "string" ? /^vocabulary:(\d+)$/.exec(data.itemRef)?.[1] : null;
       return data.suspended === false && id ? [Number(id)] : [];
@@ -84,8 +89,8 @@ export interface LibraryFilters {
 export async function getReadingDashboard(userId: string | null, level: JlptLevel, filters: LibraryFilters = {}): Promise<ReadingDashboardData> {
     const [dashboard, allAttempts, allMocks] = await Promise.all([
       firestoreReadingDashboard(level),
-      userId ? listFirestoreReadingAttempts(userId) : [],
-      userId ? listFirestoreMocks(userId) : [],
+      userId ? listFirestoreReadingAttempts(userId, "level", level) : [],
+      userId ? listFirestoreMocks(userId, level) : [],
     ]);
     const attempts = allAttempts.filter((attempt) => attempt.level === level);
     const mine = allMocks.filter((mock) => mock.level === level)

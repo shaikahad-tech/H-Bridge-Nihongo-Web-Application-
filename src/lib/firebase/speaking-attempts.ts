@@ -98,8 +98,10 @@ export async function submitFirestoreSpeaking(uid: string, input: Submission): P
   return { ok: true, result };
 }
 
-export async function listFirestoreSpeakingAttempts(uid: string) {
-  const snapshot = await collection(uid).get();
+export async function listFirestoreSpeakingAttempts(uid: string, slug?: string) {
+  const attempts = collection(uid);
+  const snapshot = await (slug ? attempts.where("slug", "==", slug) : attempts)
+    .select("slug", "level", "kind", "finishedAt", "seconds", "allChecks", "isCorrect").get();
   return snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() as {
     slug: string; level: string; kind: string; finishedAt: string; seconds: number;
     allChecks: boolean; isCorrect: boolean | null;
