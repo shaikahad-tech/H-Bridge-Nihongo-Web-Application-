@@ -54,7 +54,7 @@ export default async function VocabDetailPage({ params }: { params: Promise<{ id
       <div className="sticker p-7">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h1 lang="ja" className="jp-serif text-[length:var(--text-display)] leading-none">
+            <h1 lang="ja" className="jp-serif break-words text-[clamp(1.75rem,5vw,2.5rem)] leading-tight">
               {data.word}
             </h1>
             <p
@@ -161,7 +161,6 @@ export default async function VocabDetailPage({ params }: { params: Promise<{ id
 
       {/* Provenance / classification honesty (steps 5, 9, 30) */}
       {data.jlptConflict ||
-      data.needsReview ||
       (data.jlptSources && Object.keys(data.jlptSources).length) ? (
         <div className="mt-5 rounded-lg border border-border bg-muted p-4 text-[length:var(--text-sm)]">
           <div className="mb-1 flex items-center gap-1.5 font-display font-semibold">
@@ -184,7 +183,7 @@ export default async function VocabDetailPage({ params }: { params: Promise<{ id
           ) : null}
           <p className="mt-1 text-[length:var(--text-2xs)] text-muted-foreground">
             Source{data.source.length > 1 ? "s" : ""}: {data.source.join(", ") || "—"}.
-            {data.needsReview ? " Flagged for manual review (not in JMdict)." : ""} No official JLPT
+            No official JLPT
             list exists; levels are community-sourced.
           </p>
         </div>

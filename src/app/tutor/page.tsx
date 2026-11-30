@@ -19,8 +19,7 @@ export default async function TutorPage() {
   if (!uid) redirect("/login");
   // Whether the LLM is configured is a server-side fact; surface it honestly
   // rather than letting the learner wonder why answers look mechanical.
-  const live =
-    Boolean(process.env.ANTHROPIC_API_KEY) && (process.env.LLM_PROVIDER ?? "anthropic") !== "none";
+  const live = Boolean(process.env.GEMINI_API_KEY || process.env.ANTHROPIC_API_KEY);
 
   const { data, ok } = await safeQuery(async () => {
     const [settings, items, grammar] = await Promise.all([
@@ -71,7 +70,7 @@ export default async function TutorPage() {
             </span>
           ) : (
             <span className="inline-flex items-center gap-1.5 rounded-full bg-muted px-3 py-1 text-[length:var(--text-xs)] text-muted-foreground">
-              <WifiOff size={13} /> Offline mode — set ANTHROPIC_API_KEY for full answers
+              <WifiOff size={13} /> Tutor is temporarily unavailable
             </span>
           )
         }

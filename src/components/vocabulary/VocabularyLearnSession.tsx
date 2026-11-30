@@ -49,7 +49,7 @@ export function VocabularyLearnSession({ items }: { items: VocabularyStudyItem[]
         <div className="p-6 sm:p-8">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
-              <h1 lang="ja" className="jp-serif text-[length:var(--text-display)] leading-none">
+              <h1 lang="ja" className="jp-serif break-words text-[clamp(1.75rem,5vw,2.5rem)] leading-tight">
                 {item.word}
               </h1>
               {revealed ? (

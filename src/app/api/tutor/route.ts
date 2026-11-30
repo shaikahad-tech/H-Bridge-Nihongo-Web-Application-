@@ -41,13 +41,7 @@ export async function POST(req: Request) {
     const resp = await getProvider().tutor({ kind, message, context, facts, level });
     return NextResponse.json(resp);
   } catch {
-    return NextResponse.json(
-      {
-        text: "The tutor had trouble responding just now. Please try again.",
-        grounded: false,
-        provider: "error",
-      },
-      { status: 200 },
-    );
+    const { FallbackProvider } = await import("@/lib/llm");
+    return NextResponse.json(await new FallbackProvider().tutor({ kind, message, context, facts, level }));
   }
 }

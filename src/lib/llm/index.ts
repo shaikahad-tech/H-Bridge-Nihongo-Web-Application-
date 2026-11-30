@@ -1,4 +1,5 @@
 import Anthropic from "@anthropic-ai/sdk";
+import { z } from "zod";
 import type { LLMProvider, TutorRequest, TutorResponse } from "./types";
 import type { KanjiFacts, GrammarFacts } from "./grounding";
 
@@ -44,9 +45,35 @@ class AnthropicProvider implements LLMProvider {
   }
 }
 
+class GeminiProvider implements LLMProvider {
+  name = "gemini";
+
+  constructor(private apiKey: string) {}
+
+  async tutor(req: TutorRequest): Promise<TutorResponse> {
+    const input = [req.context ? `Context:\n${req.context}` : "", req.level ? `Learner level: ${req.level}.` : "",
+      `Task: ${req.kind}.`, req.message ? `Learner says: ${req.message}` : ""].filter(Boolean).join("\n\n");
+    const response = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-goog-api-key": this.apiKey },
+      body: JSON.stringify({ systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
+        contents: [{ role: "user", parts: [{ text: input }] }], generationConfig: { maxOutputTokens: 700 } }),
+      cache: "no-store",
+      signal: AbortSignal.timeout(25000),
+    });
+    if (!response.ok) throw new Error(`Gemini request failed: ${response.status}`);
+    const result = z.object({ candidates: z.array(z.object({ content: z.object({
+      parts: z.array(z.object({ text: z.string().optional() }).passthrough()),
+    }).optional() }).passthrough()).optional() }).passthrough().parse(await response.json());
+    const text = result.candidates?.[0]?.content?.parts.map(part => part.text ?? "").join("").trim();
+    if (!text) throw new Error("Gemini returned no text");
+    return { text, grounded: Boolean(req.context), provider: this.name };
+  }
+}
+
 /** Deterministic, content-grounded tutor that needs no API key — so the app is
  *  LLM-*enhanced*, never LLM-*dependent*. Composes answers from graph facts. */
-class FallbackProvider implements LLMProvider {
+export class FallbackProvider implements LLMProvider {
   name = "offline";
 
   async tutor(req: TutorRequest): Promise<TutorResponse> {
@@ -164,6 +191,7 @@ class FallbackProvider implements LLMProvider {
 
 export function getProvider(): LLMProvider {
   const provider = process.env.LLM_PROVIDER ?? "anthropic";
+  if (provider === "gemini" && process.env.GEMINI_API_KEY) return new GeminiProvider(process.env.GEMINI_API_KEY);
   const key = process.env.ANTHROPIC_API_KEY;
   if (provider === "anthropic" && key) {
     return new AnthropicProvider(key, process.env.LLM_MODEL ?? "claude-sonnet-4-6");

@@ -24,7 +24,7 @@ export function VocabularyRecallCheck({
         Can you remember this word before looking?
       </p>
       <div className="mt-4 flex flex-wrap items-center gap-3">
-        <span lang="ja" className="jp-serif text-[length:var(--text-3xl)] leading-none">
+        <span lang="ja" className="jp-serif break-words text-[length:var(--text-xl)] leading-tight">
           {word}
         </span>
         <WordAudioButton text={word} audioUrl={audioUrl} className="min-h-9 px-3" />
