@@ -8,6 +8,7 @@ import { AppFrame } from "@/components/shell/AppFrame";
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://hbridgeedu.vercel.app"),
   verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
+  other: { "msvalidate.01": "27A43F90269B982236F650A13736D683" },
   twitter: { card: "summary" },
   title: {
     default: "JLPT N5–N1 Grammar, Kanji & Vocabulary Study | H-Bridge",
