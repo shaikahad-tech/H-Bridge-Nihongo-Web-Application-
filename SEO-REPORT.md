@@ -63,3 +63,7 @@ The URL-prefix property `https://hbridgeedu.vercel.app/` is verified in Google S
 Bing Webmaster Tools verified the same site using its HTML meta tag, without importing ongoing Search Console access. Bing accepted `https://hbridgeedu.vercel.app/sitemap.xml` and listed it as Processing. The live sitemap contains 29 URLs. Schema.org Validator found Organization and WebSite on the home page and BreadcrumbList on the N5 guide, each with zero errors and warnings. Google's Rich Results Test crawled the N5 guide and found one valid breadcrumb item; the home page had no rich-result item, consistent with its general Organization and WebSite markup.
 
 Search Console had no query rows yet. Its mobile and desktop Core Web Vitals reports both said there was not enough usage data in the last 90 days. Select future lessons from real query-page pairs only after that data appears; recheck sitemap processing and indexing separately.
+
+## Entry-page change, 1 December 2026
+
+The plain public root page was removed at the operator's request. `/` now sends signed-out visitors to `/login` and signed-in learners to `/dashboard`. The JLPT guides remain public and linked from sign-in; the sitemap now contains 28 indexable URLs. Earlier 29-URL counts above describe the previous release.

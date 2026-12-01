@@ -203,7 +203,7 @@ export function ReviewSession({ cards }: { cards: ReviewCard[] }) {
             <RotateCcw size={15} /> Load more due
           </button>
           <Link
-            href="/"
+            href="/dashboard"
             className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card shadow-sm px-4 py-2 text-[length:var(--text-sm)] font-semibold transition-transform active:scale-95 hover:bg-muted"
           >
             <Home size={15} /> Home

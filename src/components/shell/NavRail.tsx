@@ -12,7 +12,7 @@ import { ThemeToggle } from "./ThemeToggle";
 import { springDefault } from "@/lib/motion";
 
 function isActive(pathname: string, href: string) {
-  return href === "/" ? pathname === "/" : pathname.startsWith(href);
+  return pathname.startsWith(href);
 }
 
 /** One quiet tone for every nav item — the active state carries the emphasis. */
@@ -28,7 +28,7 @@ export function NavRail() {
           is dark ink on light and white on dark; the swap is CSS on
           [data-theme] (Tailwind's `dark:` tracks the OS, not this toggle). */}
       <Link
-        href="/"
+        href="/dashboard"
         aria-label="H-Bridge — home"
         className="flex h-[var(--header-height)] items-center px-5"
       >

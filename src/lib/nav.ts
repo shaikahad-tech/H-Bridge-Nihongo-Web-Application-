@@ -28,7 +28,7 @@ export interface NavItem {
 /** The platform's information architecture — one source of truth for the rail,
  *  the bottom nav, the command palette, and section titles. */
 export const NAV: NavItem[] = [
-  { href: "/", label: "Home", labelJa: "ホーム", icon: Home, group: "study", primary: true },
+  { href: "/dashboard", label: "Home", labelJa: "ホーム", icon: Home, group: "study", primary: true },
   {
     href: "/review",
     label: "Review",
@@ -65,8 +65,7 @@ export const NAV_GROUPS: { id: NavItem["group"]; label: string }[] = [
 ];
 
 export function sectionTitle(pathname: string): { label: string; labelJa: string } {
-  if (pathname === "/") return { label: "Home", labelJa: "ホーム" };
-  const match = NAV.filter((n) => n.href !== "/").find((n) => pathname.startsWith(n.href));
+  const match = NAV.find((n) => pathname.startsWith(n.href));
   return match
     ? { label: match.label, labelJa: match.labelJa }
     : { label: "H-Bridge", labelJa: "日本語" };

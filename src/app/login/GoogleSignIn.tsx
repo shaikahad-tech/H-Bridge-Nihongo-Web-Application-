@@ -45,7 +45,7 @@ async function finishSignIn(user: User) {
   const response = await fetch("/api/auth/session", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ idToken: await user.getIdToken(), refreshToken: user.refreshToken, legalVersion: LEGAL_VERSION }) });
   if (!response.ok) throw new Error("Sign in could not be completed. Please try again.");
   await auth.signOut();
-  window.location.replace("/");
+  window.location.replace("/dashboard");
 }
 
 

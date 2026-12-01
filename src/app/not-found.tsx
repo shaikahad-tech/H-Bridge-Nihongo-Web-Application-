@@ -11,7 +11,7 @@ export default function NotFound() {
         That page doesn’t exist. Let’s get you back to studying.
       </p>
       <Link
-        href="/"
+        href="/dashboard"
         className="mt-6 inline-flex rounded-full border border-border bg-accent shadow-sm px-5 py-2.5 text-[length:var(--text-sm)] font-semibold text-[color:var(--color-accent-foreground)] hover:shadow-md"
       >
         Back to Home

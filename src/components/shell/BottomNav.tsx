@@ -18,7 +18,7 @@ export function BottomNav() {
       aria-label="Primary"
     >
       {items.map((item) => {
-        const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
+        const active = pathname.startsWith(item.href);
         const Icon = item.icon;
         return (
           <Link

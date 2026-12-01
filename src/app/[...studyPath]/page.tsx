@@ -51,14 +51,14 @@ export default async function StudyResource({params}:Props){
   const {studyPath}=await params;
   const {title,description,level,subject,point}=content(studyPath);
   const key=studyPath.join("/"), hub="/jlpt/"+level.toLowerCase();
-  const crumbs=[["Home","/"],...(subject?[[level,hub]]:[]),...(point?[["Grammar",hub+"/grammar"]]:[]),[title,"/"+key]];
+  const crumbs=[...(subject?[[level,hub]]:[]),...(point?[["Grammar",hub+"/grammar"]]:[]),[title,"/"+key]];
   const schema={"@context":"https://schema.org","@type":"BreadcrumbList",itemListElement:crumbs.map(([name,url],i)=>({"@type":"ListItem",position:i+1,name,item:base+url}))};
   return <main className="mx-auto max-w-3xl space-y-7 px-6 py-12 leading-7 [&_a]:underline [&_h2]:text-xl [&_h2]:font-semibold">
-    <nav aria-label="Breadcrumb" className="flex flex-wrap gap-3">{crumbs.map(([name,url])=><Link key={url} href={url!}>{name}</Link>)}</nav>
-    <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,"\\u003c")}}/>
+    {crumbs.length>1 && <nav aria-label="Breadcrumb" className="flex flex-wrap gap-3">{crumbs.map(([name,url])=><Link key={url} href={url!}>{name}</Link>)}</nav>}
+    {crumbs.length>1 && <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,"\\u003c")}}/>}
     <h1 className="text-4xl font-semibold leading-tight">{title}</h1><p>{description}</p>
     {key.startsWith("jlpt/") && <p>Level labels are community study groupings. Sample words and patterns may appear at other levels.</p>}
-    {key.startsWith("jlpt/") && !subject && <><nav className="flex gap-5">{subjects.map(s=><Link key={s} href={hub+"/"+s}>{level} {s}</Link>)}</nav><h2>Test sections</h2><p>{examSections[level]}</p><a href="https://www.jlpt.jp/e/guideline/testsections.html">Official test sections and time limits</a></>}
+    {key.startsWith("jlpt/") && !subject && <><nav aria-label="JLPT levels" className="flex flex-wrap gap-5">{levels.map(l=><Link key={l} href={"/jlpt/"+l}>{l.toUpperCase()}</Link>)}</nav><nav className="flex gap-5">{subjects.map(s=><Link key={s} href={hub+"/"+s}>{level} {s}</Link>)}</nav><h2>Test sections</h2><p>{examSections[level]}</p><a href="https://www.jlpt.jp/e/guideline/testsections.html">Official test sections and time limits</a></>}
     {subject==="grammar" && !point && <ul>{GRAMMAR_JLPT.filter(g=>g.jlpt===level).map(g=><li key={g.slug}><Link href={hub+"/grammar/"+g.slug}>{g.title}</Link> · {g.summary}</li>)}</ul>}
     {subject==="kanji" && <dl>{KANJI.filter(k=>k.jlpt===level).map(k=><div key={k.literal} className="border-b py-3"><dt lang="ja">{k.literal} · {[...(k.on ?? []),...(k.kun ?? [])].join("、")}</dt><dd>{k.meanings.join(", ")}. {k.mnemonic}</dd></div>)}</dl>}
     {subject==="vocabulary" && <dl>{VOCAB.filter(v=>v.jlpt===level).map(v=><div key={v.word+v.reading} className="border-b py-3"><dt lang="ja">{v.word} · {v.reading}</dt><dd>{v.meanings.join(", ")}</dd></div>)}</dl>}

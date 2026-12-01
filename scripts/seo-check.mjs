@@ -5,7 +5,7 @@ import grammar from "../src/lib/content/data/grammar-jlpt.ts";
 const {base,paths}=study;
 const root=(process.env.NEXT_DIST_DIR||".next")+"/server/app";
 const titles=new Set(), descriptions=new Set(), headings=new Set();
-const doc=p=>new JSDOM(fs.readFileSync(root+(p==="/"?"/index":p)+".html","utf8")).window.document;
+const doc=p=>new JSDOM(fs.readFileSync(root+p+".html","utf8")).window.document;
 const sitemap=fs.readFileSync(root+"/sitemap.xml.body","utf8");
 const seen=new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]));
 for(const p of paths){

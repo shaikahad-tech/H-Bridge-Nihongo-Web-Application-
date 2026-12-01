@@ -15,7 +15,7 @@ export function TopBar() {
   return (
     <header className="sticky top-0 z-10 flex h-[var(--header-height)] items-center gap-3 border-b border-border bg-background studio-toolbar">
       <Link
-        href="/"
+        href="/dashboard"
         className="jp-display inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-surface-1 text-[length:var(--text-md)] leading-none md:hidden"
       >
         日
