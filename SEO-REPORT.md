@@ -55,3 +55,11 @@ Rankings cannot be guaranteed. Indexing can take days to weeks and ranking impro
 ## Release checkpoint, 1 December 2026
 
 Production deployment H3Gqii7p7WTZXrxptA4cxbDa7k6i is READY at https://hbridgeedu.vercel.app/. Public checks returned 200 for home, robots.txt, sitemap.xml, login, N5 hub and the expanded は lesson. All 29 sitemap URLs returned 200 and none contained noindex. Login contained noindex. An unsigned dashboard request reached login. The Google HTML verification token is present in the raw production home response, but Search Console still displayed the ownership dialog during the browser check, so property verification and sitemap submission remain unconfirmed. Preview remains behind Vercel authentication. No real query or Core Web Vitals field data was available at release.
+
+## Search-console checkpoint, 1 December 2026
+
+The URL-prefix property `https://hbridgeedu.vercel.app/` is verified in Google Search Console. Google accepted `sitemap.xml`; its initial listing showed type Unknown and zero discovered pages while processing. The live URL inspection said the home page is available to Google and can be indexed. A manual indexing request returned “Quota exceeded,” so no manual request was confirmed.
+
+Bing Webmaster Tools verified the same site using its HTML meta tag, without importing ongoing Search Console access. Bing accepted `https://hbridgeedu.vercel.app/sitemap.xml` and listed it as Processing. The live sitemap contains 29 URLs. Schema.org Validator found Organization and WebSite on the home page and BreadcrumbList on the N5 guide, each with zero errors and warnings. Google's Rich Results Test crawled the N5 guide and found one valid breadcrumb item; the home page had no rich-result item, consistent with its general Organization and WebSite markup.
+
+Search Console had no query rows yet. Its mobile and desktop Core Web Vitals reports both said there was not enough usage data in the last 90 days. Select future lessons from real query-page pairs only after that data appears; recheck sitemap processing and indexing separately.
