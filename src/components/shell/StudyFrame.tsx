@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 
 import { NavRail } from "./NavRail";
 import { TopBar } from "./TopBar";
@@ -42,9 +43,9 @@ export default function StudyFrame({ children }: { children: React.ReactNode }) 
         <main className="studio-sheet relative z-[1] w-full flex-1 px-4 pb-28 pt-6 md:px-8 md:pb-12">
           {children}
           <footer className="mt-16 flex flex-wrap gap-x-5 gap-y-2 border-t border-border pt-5 text-xs text-muted-foreground" aria-label="Legal information">
-            <a href="/terms" className="hover:text-foreground hover:underline">Terms</a>
-            <a href="/privacy" className="hover:text-foreground hover:underline">Privacy</a>
-            <a href="/cookies" className="hover:text-foreground hover:underline">Cookies</a>
+            <Link href="/terms" className="hover:text-foreground hover:underline">Terms</Link>
+            <Link href="/privacy" className="hover:text-foreground hover:underline">Privacy</Link>
+            <Link href="/cookies" className="hover:text-foreground hover:underline">Cookies</Link>
           </footer>
         </main>
       </div>

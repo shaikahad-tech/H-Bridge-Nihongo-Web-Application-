@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Image from "next/image";
 import { GoogleSignIn } from "./GoogleSignIn";
 
@@ -23,9 +24,9 @@ export default function LoginPage() {
         </div>
       </div>
       <footer className="mx-auto flex max-w-6xl flex-wrap gap-x-5 gap-y-2 border-t border-[#e3dfda] py-5 text-xs text-[#5f5b56]" aria-label="Legal information">
-        <a href="/terms" className="hover:underline">Terms</a>
-        <a href="/privacy" className="hover:underline">Privacy</a>
-        <a href="/cookies" className="hover:underline">Cookies</a>
+        <Link href="/terms" className="hover:underline">Terms</Link>
+        <Link href="/privacy" className="hover:underline">Privacy</Link>
+        <Link href="/cookies" className="hover:underline">Cookies</Link>
       </footer>
     </main>
   );
