@@ -51,3 +51,7 @@ The build checks all 29 canonical sitemap entries and all 90 grammar references.
 - By day 90: revisit queries in positions 8–20, low CTR, competing pages, mobile usability and referring domains. Prioritize pages where learners gain something specific. Request inclusion in relevant resource directories under their rules. Re-audit indexing, lab performance and field vitals.
 
 Rankings cannot be guaranteed. Indexing can take days to weeks and ranking improvements weeks to months. Use impressions and distinct long-tail queries as early indicators.
+
+## Release checkpoint, 1 December 2026
+
+Production deployment H3Gqii7p7WTZXrxptA4cxbDa7k6i is READY at https://hbridgeedu.vercel.app/. Public checks returned 200 for home, robots.txt, sitemap.xml, login, N5 hub and the expanded は lesson. All 29 sitemap URLs returned 200 and none contained noindex. Login contained noindex. An unsigned dashboard request reached login. The Google HTML verification token is present in the raw production home response, but Search Console still displayed the ownership dialog during the browser check, so property verification and sitemap submission remain unconfirmed. Preview remains behind Vercel authentication. No real query or Core Web Vitals field data was available at release.
